@@ -223,6 +223,9 @@ background-image:radial-gradient(circle at 50% 55%,rgba(255,255,255,.28),transpa
 #set header{display:flex;justify-content:space-between;align-items:center}
 #set h2{margin:0;font-size:26px}
 #set h3{font-size:17px;margin:20px 0 8px}
+:root[data-bg=honey]{--cy:light-dark(#ffc83d,#a77a0c)}:root[data-bg=mint]{--cy:light-dark(#4fd69c,#1f8a5c)}:root[data-bg=lime]{--cy:light-dark(#b5e04a,#5f8a12)}:root[data-bg=sky]{--cy:light-dark(#6aa8ff,#2a5fb8)}:root[data-bg=lavender]{--cy:light-dark(#b39dfa,#5f4bb0)}:root[data-bg=pink]{--cy:light-dark(#ff8fc7,#a8406f)}:root[data-bg=coral]{--cy:light-dark(#ff8a6b,#b04a32)}:root[data-bg=steel]{--cy:light-dark(#a9b8bd,#4d5f65)}
+.bgs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}.bgs button{width:40px;height:40px;border-radius:12px;border:3px solid var(--line);cursor:pointer;padding:0;position:relative}.bgs button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--panel) inset}
+
 #set .x{border:0;background:var(--soft);border-radius:10px;width:44px;height:44px;font-size:22px;cursor:pointer}
 .rg{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px;min-height:44px}
 .rg input{accent-color:var(--cy-ink);width:100%}
@@ -574,6 +577,7 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
   <label class="rg">Music <input type="range" id="volM" min="0" max="100"><span id="volMv"></span></label>
   <label class="ck"><input type="checkbox" id="quiet"> Quieter clicks, for fast clickers</label>
   <h3>Look</h3>
+  <p class="empty" style="margin:0">Background color</p><div class="bgs" id="bgs" role="group" aria-label="Background color"></div>
   <label class="ck"><input type="checkbox" id="pixFont"> Pixel font for titles and numbers</label>
   <label class="ck"><input type="checkbox" id="pixIco"> Pixel icons for parts, upgrades and awards</label>
   <h3>Save code</h3>
@@ -589,7 +593,7 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
 <div id="dlg" class="ov"><div class="box"><b style="font-size:20px">Wipe everything?</b><p>This deletes all points, parts, tools, trophies and skills. Use New Season instead if you want to keep your trophies.</p><button class="btn danger" id="yes">Wipe it all</button><button class="btn" id="no">Keep building</button></div></div>
 
 <script>
-try{if(localStorage.getItem('cog-font')==='classic')document.documentElement.classList.add('classic');if(localStorage.getItem('cog-icons')==='pixel')document.documentElement.classList.add('pixi')}catch(e){}
+try{if(localStorage.getItem('cog-font')==='classic')document.documentElement.classList.add('classic');if(localStorage.getItem('cog-icons')==='pixel')document.documentElement.classList.add('pixi');const bg=localStorage.getItem('cog-bg');if(bg&&bg!=='cyan')document.documentElement.dataset.bg=bg}catch(e){}
 {
 // ---------- art ----------
 function gearPath(cx,cy,R,r,n,hole){
@@ -1742,6 +1746,12 @@ $('volS').oninput=e=>{snd.vol('sv',+e.target.value);$('volSv').textContent=e.tar
 $('volS').onchange=()=>snd.click();
 $('volM').oninput=e=>{snd.vol('mv',+e.target.value);$('volMv').textContent=e.target.value+'%'};
 $('quiet').onchange=e=>{snd.quiet(e.target.checked);snd.click()};
+const BGS=[["cyan", "Cyan", "#21c3d4", "#0f8492"], ["honey", "Honey", "#ffc83d", "#a77a0c"], ["mint", "Mint", "#4fd69c", "#1f8a5c"], ["lime", "Lime", "#b5e04a", "#5f8a12"], ["sky", "Sky", "#6aa8ff", "#2a5fb8"], ["lavender", "Lavender", "#b39dfa", "#5f4bb0"], ["pink", "Pink", "#ff8fc7", "#a8406f"], ["coral", "Coral", "#ff8a6b", "#b04a32"], ["steel", "Steel", "#a9b8bd", "#4d5f65"]];
+function setBg(k){const r=document.documentElement;if(k==='cyan')delete r.dataset.bg;else r.dataset.bg=k;try{localStorage.setItem('cog-bg',k)}catch(e){}
+  const c=BGS.find(b=>b[0]===k)||BGS[0],m=document.querySelector('meta[name=theme-color]');if(m)m.content=c[2];renderBgs()}
+function renderBgs(){const cur=document.documentElement.dataset.bg||'cyan';$('bgs').innerHTML=BGS.map(([k,n,l])=>`<button style="background:${l}" data-k="${k}" aria-label="${n}" title="${n}" aria-pressed="${k===cur}"></button>`).join('');
+  $('bgs').querySelectorAll('button').forEach(b=>b.onclick=()=>{setBg(b.dataset.k);snd.click()})}
+renderBgs();{const m=document.querySelector('meta[name=theme-color]'),c=BGS.find(b=>b[0]===(document.documentElement.dataset.bg||'cyan'));if(m&&c)m.content=c[2]}
 $('pixIco').onchange=e=>{const c=e.target.checked;document.documentElement.classList.toggle('pixi',c);try{localStorage.setItem('cog-icons',c?'pixel':'smooth')}catch(x){}snd.click()};
 $('pixFont').onchange=e=>{const c=!e.target.checked;document.documentElement.classList.toggle('classic',c);try{localStorage.setItem('cog-font',c?'classic':'pixel')}catch(x){}snd.click()};
 $('copySave').onclick=async()=>{const t=$('saveOut');t.value=enc(st);
