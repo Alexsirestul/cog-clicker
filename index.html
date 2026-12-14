@@ -15,16 +15,19 @@
 <style>@media (display-mode:standalone),(display-mode:fullscreen){html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}textarea,input{-webkit-user-select:text;user-select:text}}</style>
 <meta name="claude:search" content="A robotics idle clicker game inspired by the FTC BioBuzz season. Click a big cog to earn points, buy twenty robot parts, tools and upgrades, and watch a turret shooter robot build itself and launch pollen and nectar. Start new seasons with goals to earn trophies for a hexagon skill tree, unlock achievements, and back up progress with a save code. Golden cogs give timed boosts, with synthesized drill sounds and chill beep-boop music, like classic cookie-clicking games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Silkscreen:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light dark;--hf:"Silkscreen","Chakra Petch",sans-serif;
 --bg:light-dark(#f2f6f7,#0e1618);--panel:light-dark(#ffffff,#152124);--soft:light-dark(#e6eff1,#1c2c30);--line:light-dark(#dbe5e7,#24363a);
 --ink:light-dark(#0f1e22,#e8f3f5);--mute:light-dark(#5a6c71,#93a8ad);--well:light-dark(#e6eff1,#d3e1e4);
 --cy:light-dark(#21c3d4,#0f8492);--cy-ink:light-dark(#08717e,#6fe6f3);--dark:#0f1e22}
+:root:not(.classic),:root:not(.classic) *{font-synthesis:none}
+:root:not(.classic) :is(h1,h2,h3,.num,.nm,b,.tabs button,.hbtn button,.seg button){letter-spacing:-.02em}
+:root.classic{--hf:"Chakra Petch",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.num,.nm,b{font-family:"Chakra Petch",Inter,sans-serif}
+h1,h2,h3,.num,.nm,b{font-family:var(--hf)}
 button{font:inherit;color:inherit}
 main{display:grid;grid-template-columns:minmax(0,1fr);min-height:100vh}
 @media(min-width:860px){main{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);height:100vh}#left,#shop{overflow-y:auto}}
@@ -105,7 +108,7 @@ background-image:radial-gradient(circle at 50% 55%,rgba(255,255,255,.28),transpa
 @keyframes swap{0%{transform:scale(.6) rotate(-40deg)}100%{transform:none}}
 #cog:focus-visible{outline:4px solid #fff;outline-offset:6px}
 #cog svg{width:100%;height:100%;display:block;filter:drop-shadow(0 12px 18px rgba(15,30,34,.35))}
-.pop{position:absolute;pointer-events:none;font:700 22px "Chakra Petch",sans-serif;color:#fff;text-shadow:0 2px 0 var(--dark);animation:up 1s ease-out forwards;z-index:3}
+.pop{position:absolute;pointer-events:none;font:700 22px var(--hf);color:#fff;text-shadow:0 2px 0 var(--dark);animation:up 1s ease-out forwards;z-index:3}
 @keyframes up{to{transform:translateY(-90px);opacity:0}}
 #gold{position:absolute;width:76px;height:76px;border:0;padding:0;background:none;cursor:pointer;display:none;z-index:4;animation:pulse 1.4s ease-in-out infinite}
 #gold svg{width:100%;height:100%;filter:drop-shadow(0 0 10px #fff6a8)}
@@ -156,14 +159,14 @@ background-image:radial-gradient(circle at 50% 55%,rgba(255,255,255,.28),transpa
 .hd small{font-size:13px;color:var(--mute)}
 .hd h2 small{font:500 13px Inter,sans-serif;margin-left:8px}
 .hbtn{display:flex;gap:6px}
-.hbtn button{border:0;background:var(--soft);border-radius:10px;min-height:40px;padding:0 12px;font:700 14px "Chakra Petch",sans-serif;cursor:pointer;color:var(--ink);display:flex;align-items:center;gap:6px}
+.hbtn button{border:0;background:var(--soft);border-radius:10px;min-height:40px;padding:0 12px;font:700 14px var(--hf);cursor:pointer;color:var(--ink);display:flex;align-items:center;gap:6px}
 .hbtn button:hover{background:var(--line)}
 .hbtn button svg{width:20px;height:20px}
 .hbtn .dot{display:inline-block;width:8px;height:8px;border-radius:4px;background:#d7263d}
 #book .box{background:var(--bg);color:var(--ink);border-radius:18px;padding:18px clamp(14px,3vw,26px) 24px;width:min(100%,820px)}
 #book header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
 #book .x{border:0;background:var(--soft);border-radius:10px;width:44px;height:44px;font-size:22px;cursor:pointer;color:var(--ink)}
-#book .seg button{font:700 16px "Chakra Petch",sans-serif;padding:0 16px;min-height:42px}
+#book .seg button{font:700 16px var(--hf);padding:0 16px;min-height:42px}
 #ups{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:8px}
 .uprow{display:flex;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap}
 .lnk{border:0;background:var(--soft);border-radius:8px;min-height:38px;padding:0 14px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink)}
@@ -173,7 +176,7 @@ background-image:radial-gradient(circle at 50% 55%,rgba(255,255,255,.28),transpa
 .bar{position:sticky;top:0;z-index:3;background:var(--bg);padding:10px 0;margin:18px 0 6px;box-shadow:0 10px 10px -10px rgba(15,30,34,.18)}
 .up{aspect-ratio:1;border:2px solid var(--line);background:light-dark(#fff,#d3e1e4);border-radius:12px;cursor:pointer;display:grid;place-items:center;padding:8px;position:relative;transition:transform .1s,border-color .1s}
 .up svg{width:100%;height:100%}
-.up i{position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;font:700 10px/16px "Chakra Petch";font-style:normal;color:var(--dark);text-align:center}
+.up i{position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;font:700 10px/16px var(--hf);font-style:normal;color:var(--dark);text-align:center}
 .up.no{opacity:.4}
 .up:hover,.up:focus-visible,.up.sel{border-color:var(--cy-ink);outline:none;transform:translateY(-2px)}
 #upInfo{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;min-height:84px;margin-top:10px;background:var(--soft);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.4}
@@ -187,7 +190,7 @@ background-image:radial-gradient(circle at 50% 55%,rgba(255,255,255,.28),transpa
 .seg button{border:0;background:none;border-radius:8px;padding:0 14px;min-height:36px;cursor:pointer;font-size:14px;font-weight:600;color:var(--mute)}
 .seg button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .tabs{flex-wrap:wrap}
-.tabs button{font:700 15px "Chakra Petch",sans-serif;padding:0 11px;min-height:40px}
+.tabs button{font:700 15px var(--hf);padding:0 11px;min-height:40px}
 #buySeg button{padding:0 10px}
 .tabs .dot{display:inline-block;width:8px;height:8px;border-radius:4px;background:#d7263d;margin-left:5px;vertical-align:2px}
 .up .nw{position:absolute;left:3px;top:3px;background:#d7263d;color:#fff;font:700 9px/14px Inter,sans-serif;padding:0 4px;border-radius:4px}
@@ -236,7 +239,7 @@ background-image:radial-gradient(circle at 50% 55%,rgba(255,255,255,.28),transpa
 .part .nm{display:block;font-weight:700;font-size:18px;line-height:1.15}
 .part .ds{display:block;font-size:13px;color:var(--mute);line-height:1.35;margin:2px 0}
 .part .cost{font-weight:600;font-size:14px;color:var(--cy-ink)}
-.part .own{font:700 26px "Chakra Petch",sans-serif;color:var(--mute);opacity:.6;min-width:2ch;text-align:end}
+.part .own{font:700 26px var(--hf);color:var(--mute);opacity:.6;min-width:2ch;text-align:end}
 .part.locked{opacity:.55;cursor:default;box-shadow:none;background:transparent;border:2px dashed var(--line)}
 .part.locked .ic svg{filter:brightness(0) opacity(.3)}
 .tool{grid-template-columns:52px minmax(0,1fr)}
@@ -261,6 +264,37 @@ footer p{flex-basis:100%;font-size:13px;color:var(--mute);margin:4px 0 0}
 .lab.done{border-color:var(--cy-ink);cursor:default}
 .lab.run{border-color:#e0b400;cursor:default}
 .lab .tm{font-weight:500;color:var(--mute)}
+/* start screen */
+#start{position:fixed;inset:0;z-index:15;background-color:#0e1618;display:grid;place-items:center;overflow:auto;transition:opacity .45s,visibility .45s;
+background-image:radial-gradient(circle at 50% 38%,rgba(33,195,212,.24),transparent 60%),var(--gx),var(--gy);background-size:100% 100%,24px 24px,24px 24px}
+#start.off{opacity:0;visibility:hidden;pointer-events:none}
+#srain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.sbox{position:relative;text-align:center;color:#e8f3f5;padding:28px 18px;display:flex;flex-direction:column;align-items:center;width:min(100%,460px)}
+.scog{width:min(42vw,180px);aspect-ratio:1;filter:drop-shadow(0 0 28px rgba(33,195,212,.5))}
+.scog svg{width:100%;height:100%;display:block;animation:sspin 16s linear infinite}
+@keyframes sspin{to{transform:rotate(360deg)}}
+.sbox h1{font:700 clamp(38px,9vw,62px)/1.05 var(--hf);margin:16px 0 4px;color:#fff;text-shadow:0 0 24px rgba(33,195,212,.6);overflow-wrap:anywhere}
+.sbox .tag{color:#8ff0fa;margin:0 0 24px;font-size:15px}
+.smenu{display:grid;gap:12px;width:min(100%,300px)}
+.smenu button,.sback{min-height:58px;border:0;border-radius:14px;font:700 23px var(--hf);cursor:pointer;background:#1b3237;color:#e8f3f5;box-shadow:0 5px 0 #08121a;transition:transform .08s,box-shadow .08s}
+.smenu button:hover{background:#24434a}
+.smenu button:active,.sback:active{transform:translateY(4px);box-shadow:0 1px 0 #08121a}
+.smenu .go{background:#21c3d4;color:#0f1e22;box-shadow:0 5px 0 #0b6f7c}.smenu .go:hover{background:#45d3e2}
+.smenu button:focus-visible,.sback:focus-visible,.svs button:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+.sfoot{margin-top:22px;font-size:13px;color:#93a8ad}
+#sSlots h2{font:700 30px var(--hf);margin:0 0 4px}
+#sSlots .tag{margin-bottom:16px}
+.svl{display:grid;gap:10px;width:min(100%,420px);text-align:start;margin-bottom:18px}
+.svs{background:#152a2e;border:2px solid #24363a;border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.svs.cur{border-color:#21c3d4;background:#16343a}
+.svs .si{flex:1 1 180px}
+.svs .n{font:700 13px var(--hf);color:#6fe6f3;letter-spacing:.5px}
+.svs b{display:block;font:700 19px var(--hf);overflow-wrap:anywhere}
+.svs small{display:block;color:#93a8ad;font-size:13px}
+.svs .sa{display:flex;gap:6px}
+.svs button{min-height:42px;border:0;border-radius:10px;padding:0 14px;font:700 15px var(--hf);cursor:pointer;background:#21c3d4;color:#0f1e22}
+.svs button.del{background:#24363a;color:#e8f3f5}.svs button.del.arm{background:#d7263d;color:#fff}
+.sback{min-height:48px;font-size:18px;padding:0 28px}
 /* prototype bench */
 .bh{margin:4px 0 12px;font-size:14px;line-height:1.45}.bh b{font-size:16px}
 .bshelf{display:grid;gap:8px;margin-bottom:14px}
@@ -372,7 +406,7 @@ footer p{flex-basis:100%;font-size:13px;color:var(--mute);margin:4px 0 0}
 .pre button:hover{background:#24434a}
 .pre button i{display:inline-flex;border-radius:99px;overflow:hidden}
 .pre button i u{width:10px;height:20px;display:block}
-#pnum{font:700 18px "Chakra Petch",sans-serif;background:#152a2e;color:#fff;border:2px solid #3d5d63;border-radius:10px;padding:6px 10px;width:9em}
+#pnum{font:700 18px var(--hf);background:#152a2e;color:#fff;border:2px solid #3d5d63;border-radius:10px;padding:6px 10px;width:9em}
 #pnum:focus{border-color:#21c3d4;outline:none}
 #pctl .btn{background:#2c4a50;color:#e8f3f5}
 /* skill tree */
@@ -393,7 +427,7 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
 #tsvg .nd.sel polygon.h,#tsvg .nd:focus-visible polygon.h{stroke:#ffd23f;stroke-width:5;outline:none}
 #tsvg .nd:focus{outline:none}
 #tsvg .cb{fill:#ffd23f}
-#tsvg .ct{font:700 12px "Chakra Petch",sans-serif;fill:#0f1e22;text-anchor:middle}
+#tsvg .ct{font:700 12px var(--hf);fill:#0f1e22;text-anchor:middle}
 #tsvg .lbl{font:600 11px Inter,sans-serif;fill:#a8c0c5;text-anchor:middle;paint-order:stroke;stroke:#0f1e22;stroke-width:5px;stroke-linejoin:round}
 #tinfo{background:#1b3237;border-radius:12px;padding:12px 16px;min-height:86px;font-size:14px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 #tinfo b{font-size:18px}
@@ -464,6 +498,7 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
     <footer>
       <button id="saveBtn">Save now</button>
       <button id="setOpen">Settings and save code</button>
+      <button id="menuBtn">Main menu</button>
       <p>Progress saves in this browser every 10 seconds. Use a save code to move it to another device. Unofficial fan game, not affiliated with FIRST or goBILDA.</p>
     </footer>
   </section>
@@ -494,6 +529,20 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
   <h3 class="sh" id="synHead">Synergies</h3>
   <div id="syn"></div>
 </div></div>
+<div id="start" role="dialog" aria-label="Main menu">
+  <canvas id="srain" aria-hidden="true"></canvas>
+  <div class="sbox" id="sMain">
+    <div class="scog" id="sCog"></div>
+    <h1 id="sTitle">Cog Clicker</h1><p class="tag" id="sTag">An FTC BioBuzz fan game</p>
+    <div class="smenu"><button class="go" id="sPlay">Start</button><button id="sOpt">Options</button><button id="sSaves">Saves</button></div>
+    <p class="sfoot" id="sFoot"></p>
+  </div>
+  <div class="sbox" id="sSlots" hidden>
+    <h2>Saves</h2><p class="tag">Three save slots. Each one is a separate team with its own progress.</p>
+    <div class="svl" id="svl"></div>
+    <button class="sback" id="sBack">Back</button>
+  </div>
+</div>
 <div id="book" class="ov" role="dialog" aria-label="Awards and stats"><div class="box">
   <header><span class="seg" role="tablist"><button id="bkAch" aria-pressed="true">Awards</button><button id="bkStats" aria-pressed="false">Stats</button></span><button class="x" id="bookX" aria-label="Close">×</button></header>
   <div id="achPane"><p id="achHead"></p><div id="achGrid"></div><div id="achInfo"></div></div>
@@ -518,6 +567,8 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
   <label class="rg">Sound effects <input type="range" id="volS" min="0" max="100"><span id="volSv"></span></label>
   <label class="rg">Music <input type="range" id="volM" min="0" max="100"><span id="volMv"></span></label>
   <label class="ck"><input type="checkbox" id="quiet"> Quieter clicks, for fast clickers</label>
+  <h3>Look</h3>
+  <label class="ck"><input type="checkbox" id="pixFont"> Pixel font for titles and numbers</label>
   <h3>Save code</h3>
   <p class="empty">Copy this code to back up your game or move it to another device or browser.</p>
   <textarea id="saveOut" readonly rows="3" aria-label="Your save code"></textarea>
@@ -531,6 +582,7 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
 <div id="dlg" class="ov"><div class="box"><b style="font-size:20px">Wipe everything?</b><p>This deletes all points, parts, tools, trophies and skills. Use New Season instead if you want to keep your trophies.</p><button class="btn danger" id="yes">Wipe it all</button><button class="btn" id="no">Keep building</button></div></div>
 
 <script>
+try{if(localStorage.getItem('cog-font')==='classic')document.documentElement.classList.add('classic')}catch(e){}
 {
 // ---------- art ----------
 function gearPath(cx,cy,R,r,n,hole){
@@ -878,7 +930,10 @@ const RANKS=[[0,'Garage Build'],[1e3,'Scrimmage'],[1e5,'League Meet'],[1e7,'Leag
 const SEASON_REQ=1e11;
 
 // ---------- state ----------
-const KEY='ftc-cog-clicker-v1';
+// three save slots; slot 1 keeps the original storage key so old saves still load
+const SLOT_KEYS=['ftc-cog-clicker-v1','ftc-cog-clicker-s2','ftc-cog-clicker-s3'];
+let slot=0;try{slot=+localStorage.getItem('cog-slot')||0}catch(e){}if(!(slot>=0&&slot<3))slot=0;
+const KEY=SLOT_KEYS[slot];
 const fresh=()=>({pts:0,total:0,life:0,clicks:0,lclicks:0,sClick:0,lClick:0,owned:{},ups:[],tools:[],skills:[],trophies:0,btro:0,season:1,gold:0,sGold:0,shots:0,time:0,ltime:0,best:0,ach:[],goals:0,goalState:0,flags:{},cfg:{slots:[null,null,null],swaps:3,swapT:0},lab:{done:[],cur:null,end:0},paint:{},team:'',bench:{build:null,shelf:[]},protos:0,ods:0,deals:0,bought:0,skin:null,skinsGot:[],last:Date.now()});
 let st=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s){st=Object.assign(st,s);if(!s.life)st.life=st.total;if(!s.lclicks)st.lclicks=st.clicks}}catch(e){}
@@ -1463,7 +1518,7 @@ function robotSVG(full){
    L('hex',[...W.map(x=>[x,352,7]),[FX,FY,4.5]].map(([x,y,r])=>`<polygon points="${hexPts(x,y,r)}" fill="${DK}" stroke="${G}" stroke-width="1.5"/>`).join('')),
    L('servo',`<rect x="256" y="200" width="26" height="20" rx="3" fill="${DK}"/><circle cx="264" cy="206" r="3.5" fill="${WH}"/><path d="M264 206L292 150" stroke="${G}" stroke-width="3"/><path d="M292 152Q262 118 214 134" fill="none" stroke="${GL}" stroke-width="9" stroke-linecap="round"/>`),
    L('hinge',`<circle cx="292" cy="152" r="7" fill="${G}" stroke="${GD}" stroke-width="2"/><rect x="286" y="158" width="12" height="8" rx="2" fill="${GL}" stroke="${GD}" stroke-width="1.5"/>`),
-   L('printer',`<rect x="152" y="303" width="96" height="24" rx="3" fill="${CY}" stroke="${ACD}" stroke-width="2"/><text x="200" y="320" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="15" fill="${ACT}">${esc(teamNum())}</text><path d="M18 340A24 24 0 0 1 60 330" fill="none" stroke="${CY}" stroke-width="5" stroke-linecap="round"/><path d="M208 132l8-6" stroke="${CY}" stroke-width="5" stroke-linecap="round"/>`),
+   L('printer',`<rect x="152" y="303" width="96" height="24" rx="3" fill="${CY}" stroke="${ACD}" stroke-width="2"/><text x="200" y="320" text-anchor="middle" style="font-family:var(--hf)" font-weight="700" font-size="15" fill="${ACT}">${esc(teamNum())}</text><path d="M18 340A24 24 0 0 1 60 330" fill="none" stroke="${CY}" stroke-width="5" stroke-linecap="round"/><path d="M208 132l8-6" stroke="${CY}" stroke-width="5" stroke-linecap="round"/>`),
    L('crew',[[352,RD],[371,CY],[390,BL]].slice(0,crew).map(([x,c])=>`<circle cx="${x}" cy="350" r="7" fill="${c}"/><path d="M${x-9} 392v-22a9 9 0 0 1 18 0v22z" fill="${c}"/>`).join('')),
    `<g id="balls"></g>`
   ].join('');
@@ -1559,22 +1614,22 @@ const rc=$('rain'),rx=rc.getContext('2d'),drops=[];let spawnAcc=0;
 function sizeRain(){const d=devicePixelRatio||1;rc.width=rc.clientWidth*d;rc.height=rc.clientHeight*d;rx.setTransform(d,0,0,d,0,0)}
 new ResizeObserver(sizeRain).observe(rc);
 const rainRate=()=>{const n=PARTS.reduce((a,p)=>a+own(p.id),0);return n?Math.min(24,.4+.8*Math.sqrt(n)):0};
-function drawDrop(d){
-  rx.save();rx.translate(d.x,d.y);rx.rotate(d.r);rx.globalAlpha=d.a;rx.fillStyle=rx.strokeStyle=d.c;const z=d.s;
+function drawDrop(d,x=rx){
+  x.save();x.translate(d.x,d.y);x.rotate(d.r);x.globalAlpha=d.a;x.fillStyle=x.strokeStyle=d.c;const z=d.s;
   if(d.k===0){ // screw
-    rx.fillRect(-z*.12,-z*.1,z*.24,z*.75);rx.lineWidth=z*.07;
-    for(let i=0;i<4;i++){rx.beginPath();rx.moveTo(-z*.2,z*(.05+i*.16));rx.lineTo(z*.2,z*(.12+i*.16));rx.stroke()}
-    rx.beginPath();rx.ellipse(0,-z*.18,z*.3,z*.13,0,0,Math.PI*2);rx.fill();
+    x.fillRect(-z*.12,-z*.1,z*.24,z*.75);x.lineWidth=z*.07;
+    for(let i=0;i<4;i++){x.beginPath();x.moveTo(-z*.2,z*(.05+i*.16));x.lineTo(z*.2,z*(.12+i*.16));x.stroke()}
+    x.beginPath();x.ellipse(0,-z*.18,z*.3,z*.13,0,0,Math.PI*2);x.fill();
   }else if(d.k===1){ // hex nut
-    rx.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3;rx[i?'lineTo':'moveTo'](Math.cos(a)*z*.42,Math.sin(a)*z*.42)}rx.closePath();
-    rx.moveTo(z*.18,0);rx.arc(0,0,z*.18,0,Math.PI*2,true);rx.fill('evenodd');
+    x.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3;x[i?'lineTo':'moveTo'](Math.cos(a)*z*.42,Math.sin(a)*z*.42)}x.closePath();
+    x.moveTo(z*.18,0);x.arc(0,0,z*.18,0,Math.PI*2,true);x.fill('evenodd');
   }else if(d.k===2){ // washer
-    rx.beginPath();rx.arc(0,0,z*.4,0,Math.PI*2);rx.moveTo(z*.17,0);rx.arc(0,0,z*.17,0,Math.PI*2,true);rx.fill('evenodd');
+    x.beginPath();x.arc(0,0,z*.4,0,Math.PI*2);x.moveTo(z*.17,0);x.arc(0,0,z*.17,0,Math.PI*2,true);x.fill('evenodd');
   }else{ // hex-head bolt
-    rx.fillRect(-z*.11,0,z*.22,z*.7);
-    rx.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3;rx[i?'lineTo':'moveTo'](Math.cos(a)*z*.28,-z*.08+Math.sin(a)*z*.14)}rx.closePath();rx.fill();
+    x.fillRect(-z*.11,0,z*.22,z*.7);
+    x.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3;x[i?'lineTo':'moveTo'](Math.cos(a)*z*.28,-z*.08+Math.sin(a)*z*.14)}x.closePath();x.fill();
   }
-  rx.restore();
+  x.restore();
 }
 function rain(dt){
   const w=rc.clientWidth,h=rc.clientHeight;
@@ -1587,7 +1642,7 @@ function rain(dt){
   for(let i=drops.length-1;i>=0;i--){const d=drops[i];d.y+=d.v*dt;d.x+=d.vx*dt;d.r+=d.vr*dt;
     if(d.y>h+30){drops.splice(i,1);continue}drawDrop(d)}
 }
-function frame(t){const dt=Math.min((t-lastT)/1000,1);lastT=t;acc+=dt;comboTick(dt);if(!still&&!document.hidden){rain(dt);robotAnim(dt)}
+function frame(t){const dt=Math.min((t-lastT)/1000,1);lastT=t;acc+=dt;comboTick(dt);if(startOn&&!still&&!document.hidden)srain(dt);if(!still&&!document.hidden){rain(dt);robotAnim(dt)}
   if(!still){const speed=6+Math.log10(1+pps())*14+kick*60;kick*=.9;rot=(rot+speed*dt)%360;spin.style.transform=`rotate(${rot}deg)`}
   if(acc>=.1){tick(acc);acc=0}
   requestAnimationFrame(frame)}
@@ -1671,7 +1726,7 @@ const snd=(()=>{
 // ---------- settings ----------
 const enc=o=>'COG1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 function openSet(){save();$('saveOut').value=enc(st);
-  $('volS').value=snd.set.sv;$('volM').value=snd.set.mv;$('volSv').textContent=snd.set.sv+'%';$('volMv').textContent=snd.set.mv+'%';$('quiet').checked=!!snd.set.qc;
+  $('volS').value=snd.set.sv;$('volM').value=snd.set.mv;$('volSv').textContent=snd.set.sv+'%';$('volMv').textContent=snd.set.mv+'%';$('quiet').checked=!!snd.set.qc;$('pixFont').checked=!document.documentElement.classList.contains('classic');
   loadArm=false;$('loadSave').textContent='Load save code';$('set').classList.add('on');$('setX').focus()}
 $('setBtn').onclick=openSet;$('setOpen').onclick=openSet;
 $('setX').onclick=()=>$('set').classList.remove('on');
@@ -1680,6 +1735,7 @@ $('volS').oninput=e=>{snd.vol('sv',+e.target.value);$('volSv').textContent=e.tar
 $('volS').onchange=()=>snd.click();
 $('volM').oninput=e=>{snd.vol('mv',+e.target.value);$('volMv').textContent=e.target.value+'%'};
 $('quiet').onchange=e=>{snd.quiet(e.target.checked);snd.click()};
+$('pixFont').onchange=e=>{const c=!e.target.checked;document.documentElement.classList.toggle('classic',c);try{localStorage.setItem('cog-font',c?'classic':'pixel')}catch(x){}snd.click()};
 $('copySave').onclick=async()=>{const t=$('saveOut');t.value=enc(st);
   try{await navigator.clipboard.writeText(t.value);toast('Save code copied.')}catch(e){t.focus();t.select();toast('Select the code and copy it.')}};
 let loadArm=false;
@@ -1699,8 +1755,38 @@ $('no').onclick=()=>$('dlg').classList.remove('on');
 $('yes').onclick=()=>{st=fresh();M=mods();deal=null;dealKey='';benchKey='';benchSel=[];upKey=null;toolKey='';lastSeason='';achKey='';labKey='';cfgBtnKey='';buffs=[];save();$('dlg').classList.remove('on');tick(0);toast('Fresh robot. Start with a Standoff.')};
 
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+// ---------- start screen and save slots ----------
+let startOn=true;const sdrops=[];let sAcc=0;const sx=$('srain').getContext('2d');
+function sizeS(){const c=$('srain'),d=devicePixelRatio||1;c.width=c.clientWidth*d;c.height=c.clientHeight*d;sx.setTransform(d,0,0,d,0,0)}
+new ResizeObserver(sizeS).observe($('srain'));
+function srain(dt){const c=$('srain'),w=c.clientWidth,h=c.clientHeight;sAcc+=dt*7;
+  while(sAcc>=1&&sdrops.length<90){sAcc--;const dp=Math.random();sdrops.push({x:Math.random()*w,y:-24,s:12+dp*22,v:40+dp*120,vx:(Math.random()-.5)*16,r:Math.random()*6.3,vr:(Math.random()-.5)*3,a:.15+dp*.35,k:Math.floor(Math.random()*4),c:Math.random()<.35?'#21c3d4':'#8a99a0'})}
+  sx.clearRect(0,0,w,h);
+  for(let i=sdrops.length-1;i>=0;i--){const d=sdrops[i];d.y+=d.v*dt;d.x+=d.vx*dt;d.r+=d.vr*dt;if(d.y>h+30){sdrops.splice(i,1);continue}drawDrop(d,sx)}}
+const ago=t=>{const s=(Date.now()-t)/1000;return s<90?'just now':s<3600?`${Math.round(s/60)} min ago`:s<86400?`${Math.round(s/3600)} h ago`:`${Math.round(s/86400)} days ago`};
+function peek(i){if(i===slot)return st;try{return JSON.parse(localStorage.getItem(SLOT_KEYS[i]))}catch(e){return null}}
+function renderStart(){const t=st.team;$('sTitle').textContent=t||'Cog Clicker';$('sTag').textContent=t?'Cog Clicker · an FTC BioBuzz fan game':'An FTC BioBuzz fan game';
+  $('sCog').innerHTML=cogIcon(skinNow());const played=(st.life||0)>0;$('sPlay').textContent=played?'Continue':'Start';
+  $('sFoot').textContent=`Save slot ${slot+1}`+(played?` · season ${st.season} · ${fmt(st.pts)} points`:' · new game')}
+function renderSlots(){save();
+  $('svl').innerHTML=SLOT_KEYS.map((k,i)=>{const d=peek(i),has=d&&(d.life>0||d.clicks>0),cur=i===slot;
+    return `<div class="svs${cur?' cur':''}"><span class="si"><span class="n">SLOT ${i+1}${cur?' · PLAYING':''}</span>${has?`<b>${esc(d.team||'Unnamed team')}</b><small>Season ${d.season||1} · ${fmt(Math.floor(d.pts||0))} points · ${fmt(Math.floor(d.life||0))} all-time</small><small>Last played ${ago(d.last||Date.now())}</small>`:'<b>Empty slot</b><small>Start a brand-new team here.</small>'}</span>
+      <span class="sa"><button data-go="${i}">${cur?'Play':has?'Load':'New game'}</button>${has?`<button class="del" data-del="${i}">Delete</button>`:''}</span></div>`}).join('');
+  $('svl').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const i=+b.dataset.go;snd.click(.5);if(i===slot){hideStart();return}
+    save();try{localStorage.setItem('cog-slot',i);sessionStorage.setItem('cog-skip','1')}catch(e){}location.reload()});
+  $('svl').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const i=+b.dataset.del;
+    if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Tap to delete';return}
+    if(i===slot)$('yes').onclick();else try{localStorage.removeItem(SLOT_KEYS[i])}catch(e){}
+    snd.boop();toast(`Slot ${i+1} deleted.`);renderSlots();renderStart()})}
+function showSlots(on){$('sMain').hidden=on;$('sSlots').hidden=!on;if(on){renderSlots();$('sBack').focus()}else $('sSaves').focus()}
+function showStart(){startOn=true;renderStart();showSlots(false);$('start').classList.remove('off');$('sPlay').focus()}
+function hideStart(){if(!startOn)return;startOn=false;$('start').classList.add('off');sx.clearRect(0,0,9999,9999);sdrops.length=0;
+  if(awayRep)setTimeout(showAway,350);setTimeout(()=>$('cog').focus({preventScroll:true}),460)}
+$('sPlay').onclick=()=>{snd.click(.6);hideStart()};$('sOpt').onclick=()=>{snd.click(.4);openSet()};$('sSaves').onclick=()=>{snd.click(.4);showSlots(true)};
+$('sBack').onclick=()=>{snd.click(.3);showSlots(false)};$('menuBtn').onclick=()=>{save();showStart()};
 tabDots();tick(0);
-if(awayRep)setTimeout(showAway,300);
+let skip=false;try{skip=!!sessionStorage.getItem('cog-skip');sessionStorage.removeItem('cog-skip')}catch(e){}
+if(skip){startOn=false;$('start').classList.add('off');if(awayRep)setTimeout(showAway,300);toast(`Playing save slot ${slot+1}.`)}else showStart();
 }
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
