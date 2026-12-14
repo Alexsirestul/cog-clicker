@@ -944,7 +944,15 @@ let slot=0;try{slot=+localStorage.getItem('cog-slot')||0}catch(e){}if(!(slot>=0&
 const KEY=SLOT_KEYS[slot];
 const fresh=()=>({pts:0,total:0,life:0,clicks:0,lclicks:0,sClick:0,lClick:0,owned:{},ups:[],tools:[],skills:[],trophies:0,btro:0,season:1,gold:0,sGold:0,shots:0,time:0,ltime:0,best:0,ach:[],goals:0,goalState:0,flags:{},cfg:{slots:[null,null,null],swaps:3,swapT:0},lab:{done:[],cur:null,end:0},paint:{},team:'',bench:{build:null,shelf:[]},protos:0,ods:0,deals:0,bought:0,skin:null,skinsGot:[],last:Date.now()});
 let st=fresh();
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s){st=Object.assign(st,s);if(!s.life)st.life=st.total;if(!s.lclicks)st.lclicks=st.clicks}}catch(e){}
+// fill in anything an older or hand-edited save is missing, so the game never trips over it
+function fixSave(o){const f=fresh();for(const k in f){const d=f[k],v=o[k];
+    if(Array.isArray(d)){if(!Array.isArray(v))o[k]=d}
+    else if(d&&typeof d==='object'){o[k]=Object.assign(d,v&&typeof v==='object'&&!Array.isArray(v)?v:{})}
+    else if(typeof d==='number'&&(typeof v!=='number'||!isFinite(v)))o[k]=d}
+  if(!Array.isArray(o.cfg.slots)||o.cfg.slots.length!==3)o.cfg.slots=[null,null,null];
+  if(!Array.isArray(o.lab.done))o.lab.done=[];if(!Array.isArray(o.bench.shelf))o.bench.shelf=[];
+  return o}
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object'){if(!s.life)s.life=s.total;if(!s.lclicks)s.lclicks=s.clicks;st=fixSave(Object.assign(st,s))}}catch(e){}
 const troTotal=()=>st.trophies+(st.btro||0);
 const nParts=()=>PARTS.reduce((a,p)=>a+own(p.id),0);
 const own=id=>st.owned[id]||0;
@@ -1488,7 +1496,7 @@ function newSeason(){
   const g=trophyGain();if(st.total<SEASON_REQ||g<1)return;
   const keepTools=M.keep?st.tools:[];
   st.trophies+=g;st.season++;st.pts=0;st.total=0;st.clicks=0;st.sClick=0;st.sGold=0;st.time=0;st.goalState=0;st.owned={};st.ups=[];st.tools=keepTools;st.bench={build:null,shelf:[]};
-  buffs=[];M=mods();
+  buffs=[];deal=null;dealKey='';dealT=now()+90000;combo=0;odEnd=0;M=mods();
   if(M.kit)st.owned={standoff:10,spacer:10,uch:10};
   confirmSeason=false;upKey=null;toolKey='';save();snd.fanfare();drawTree();tick(0);toast(`Season ${st.season} begins with ${troTotal()} trophies.`)}
 function openTree(){confirmSeason=false;$('tree').classList.add('on');drawTree();$('treeX').focus()}
@@ -1570,7 +1578,11 @@ function robotFlash(p){renderRobot();const g=$('r-'+p.id);if(!g)return;
 // ---------- loop ----------
 let lastSeason='';
 let achAcc=0,autoAcc=0,autoPop=0,autoSum=0,statAcc=9;
+let lastWall=Date.now();
+function awayGain(sec){const away=Math.min(sec,(M.off?24:8)*3600),g=basePps()*away*(M.off?1:.5);if(g<=0)return;
+  earn(g);if(sec>3600)st.flags.night=1;toast(`While you were away the robot earned ${fmt(g)} points.`)}
 function tick(dt){
+  {const w=Date.now(),gap=(w-lastWall)/1000;lastWall=w;if(gap-dt>90)awayGain(gap-dt)}
   earn(pps()*dt);
   st.time=(st.time||0)+dt;st.ltime=(st.ltime||0)+dt;st.best=Math.max(st.best||0,basePps());
   if(M.auto&&dt){autoAcc+=M.auto*dt;const n=Math.floor(autoAcc);if(n){autoAcc-=n;const v=perClick()*n*M.autox;earn(v);st.sClick+=v;st.lClick+=v;autoSum+=v;kick+=.15}
@@ -1655,7 +1667,7 @@ function frame(t){const dt=Math.min((t-lastT)/1000,1);lastT=t;acc+=dt;comboTick(
   if(acc>=.1){tick(acc);acc=0}
   requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
-setInterval(()=>{if(document.hidden)tick(1)},1000);
+setInterval(()=>{if(document.hidden)tick(Math.min(60,Math.max(0,(Date.now()-lastWall)/1000)))},1000);
 
 
 // ---------- sound: everything is synthesized with Web Audio, no files ----------
@@ -1757,7 +1769,7 @@ $('loadSave').onclick=()=>{let o;
   try{o=JSON.parse(decodeURIComponent(escape(atob($('saveIn').value.trim().replace(/^COG1:/,'')))))}catch(e){o=null}
   if(!o||typeof o.owned!=='object'||typeof o.pts!=='number'){snd.boop();toast('That save code doesn\'t look right.');return}
   if(!loadArm){loadArm=true;$('loadSave').textContent='Tap again to replace your game';return}
-  st=Object.assign(fresh(),o);M=mods();deal=null;dealKey='';benchKey='';benchSel=[];upKey=null;toolKey='';lastSeason='';achKey='';skinShown='';robotKey='';labKey='';cfgBtnKey='';buffs=[];
+  st=fixSave(Object.assign(fresh(),o));M=mods();deal=null;combo=0;odEnd=0;dealKey='';benchKey='';benchSel=[];upKey=null;toolKey='';lastSeason='';achKey='';skinShown='';robotKey='';labKey='';cfgBtnKey='';buffs=[];
   save();$('set').classList.remove('on');tick(0);snd.chime();toast(`Save loaded: season ${st.season}, ${fmt(st.pts)} points.`)};
 
 // ---------- save ----------
@@ -1766,7 +1778,7 @@ setInterval(save,10000);addEventListener('beforeunload',save);
 $('saveBtn').onclick=()=>{save();toast('Saved.')};
 $('resetBtn').onclick=()=>{$('set').classList.remove('on');$('dlg').classList.add('on')};
 $('no').onclick=()=>$('dlg').classList.remove('on');
-$('yes').onclick=()=>{st=fresh();M=mods();deal=null;dealKey='';benchKey='';benchSel=[];upKey=null;toolKey='';lastSeason='';achKey='';labKey='';cfgBtnKey='';buffs=[];save();$('dlg').classList.remove('on');tick(0);toast('Fresh robot. Start with a Standoff.')};
+$('yes').onclick=()=>{st=fresh();M=mods();deal=null;combo=0;odEnd=0;skinShown='';robotKey='';dealKey='';benchKey='';benchSel=[];upKey=null;toolKey='';lastSeason='';achKey='';labKey='';cfgBtnKey='';buffs=[];save();$('dlg').classList.remove('on');tick(0);toast('Fresh robot. Start with a Standoff.')};
 
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
 // ---------- start screen and save slots ----------
