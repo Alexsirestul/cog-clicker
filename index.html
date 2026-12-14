@@ -506,12 +506,20 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
 }
 /* ---------- what's new ---------- */
 #wn .box{position:relative;overflow:hidden;padding:0;width:min(100%,520px);border-radius:20px;background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.45)}
-#wn .wh{position:relative;padding:26px 22px 20px;text-align:center;color:#3a2600;
- background-color:#ffcf3f;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0 34V66' fill='none' stroke='%23b8860b' stroke-opacity='.55' stroke-width='2'/%3E%3C/svg%3E"),linear-gradient(160deg,#ffe27a,#f5b70f 60%,#e09a00)}
-#wn .wh small{display:inline-block;background:#3a2600;color:#ffe27a;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-#wn .wh h2{font-size:clamp(26px,7vw,38px);margin:10px 0 2px;line-height:1.05;text-shadow:0 3px 0 rgba(255,255,255,.5)}
+#wn .wh{position:relative;padding:26px 22px 24px;text-align:center;color:var(--wi);background:var(--wbg)}
+#wn .wstripe{position:absolute;left:0;right:0;bottom:0;height:8px}
+#wn .wh small{display:inline-block;background:var(--tb);color:var(--tc);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+#wn .wh h2{font-size:clamp(26px,7vw,38px);margin:10px 0 2px;line-height:1.05;text-shadow:var(--ws)}
 #wn .wh p{margin:4px 0 0;font-weight:600;font-size:15px}
-#wn .wh svg.big{width:76px;height:76px;animation:wbob 2.4s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(120,70,0,.35))}
+#wn .wspin{display:inline-block;animation:wbob 2.4s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(120,70,0,.35))}
+#wn .wpieces{display:inline-flex;gap:6px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.35))}
+#wn .wpieces svg{animation:whop 1.4s ease-in-out infinite}
+#wn .wpieces svg:nth-child(1){animation-delay:0.00s}#wn .wpieces svg:nth-child(2){animation-delay:0.14s}#wn .wpieces svg:nth-child(3){animation-delay:0.28s}#wn .wpieces svg:nth-child(4){animation-delay:0.42s}#wn .wpieces svg:nth-child(5){animation-delay:0.56s}
+@keyframes whop{0%,60%,100%{transform:none}30%{transform:translateY(-12px) rotate(-10deg)}}
+#wn .wnav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 22px 12px;font-size:13px;color:var(--mute)}
+#wn .wnav:empty{display:none}
+#wn .wnav button{min-height:40px;padding:0 12px;border-radius:10px;border:0;background:var(--soft);color:var(--ink);font-weight:600;cursor:pointer}
+#wn .wnav button:disabled{opacity:.35;cursor:default}
 @keyframes wbob{50%{transform:translateY(-8px) rotate(14deg)}}
 #wn .wb{padding:16px 22px 22px;max-height:min(52vh,460px);overflow-y:auto}
 #wn h3{display:flex;align-items:center;gap:8px;font-size:15px;margin:14px 0 6px}
@@ -520,11 +528,12 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
 #wn .t-new{background:#1a9c55}#wn .t-bal{background:#c8952f}#wn .t-fix{background:#1b5fc4}#wn .t-gift{background:#d7263d}
 #wn ul{margin:0;padding-left:20px;font-size:14px;line-height:1.45}
 #wn li{margin:4px 0}
-#wn .go{display:block;width:calc(100% - 44px);margin:0 22px 22px;min-height:50px;border:0;border-radius:14px;background:linear-gradient(160deg,#ffe27a,#f0b400);color:#3a2600;font-family:var(--hf);font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 4px 0 #b8860b}
-#wn .go:active{transform:translateY(2px);box-shadow:0 2px 0 #b8860b}
+#wn .go{display:block;width:calc(100% - 44px);margin:0 22px 22px;min-height:50px;border:0;border-radius:14px;background:var(--gb);color:var(--gc);font-family:var(--hf);font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 4px 0 var(--gs)}
+#wn .go:active{transform:translateY(2px);box-shadow:0 2px 0 var(--gs)}
 #wn .cf{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:cfall linear forwards;z-index:2}
+#wn .cf.sh{width:18px;height:18px;background:none}
 @keyframes cfall{to{transform:translateY(var(--d)) rotate(var(--r));opacity:.2}}
-@media (prefers-reduced-motion:reduce){#gshop,#gshop .gh svg,#wn .wh svg.big{animation:none;transition:none}#wn .cf{display:none}}
+@media (prefers-reduced-motion:reduce){#gshop,#gshop .gh svg,#wn .wspin,#wn .wpieces svg{animation:none;transition:none}#wn .cf{display:none}}
 </style>
 </head>
 <body>
@@ -605,6 +614,7 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
 <div id="wn" class="ov" role="dialog" aria-label="What's new"><div class="box">
   <div class="wh" id="wnHead"></div>
   <div class="wb" id="wnBody"></div>
+  <div class="wnav" id="wnNav"></div>
   <button class="go" id="wnGo">Let's go!</button>
 </div></div>
 
@@ -2063,26 +2073,58 @@ addEventListener('scroll',navMark,{passive:true});navMark();
 // older saves: one shard for every golden cog caught before shards existed
 let gift=0;if(!st.flags.sog){st.flags.sog=1;gift=Math.min(st.gold||0,150);if(gift){st.shards=(st.shards||0)+gift;st.shardsAll=(st.shardsAll||0)+gift}}
 
-// ---------- what's new (shown once per update) ----------
-const UPDATE={id:'good-ol-seasons',name:'The Good Ol\' Seasons',tag:'Build your robot for any FTC season, old or new',
- lines:[['new','What it adds',[
+// ---------- update notes: every update gets its own look ----------
+const HEX_TILE=`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0 34V66' fill='none' stroke='%23b8860b' stroke-opacity='.55' stroke-width='2'/%3E%3C/svg%3E")`;
+const FIELD_TILE=`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' fill='%23808a8f'/%3E%3Cpath d='M0 .5h64M.5 0v64' stroke='%23555f64' stroke-width='3'/%3E%3Cpath d='M6 6l4 4M40 20l4 4M18 44l4 4M52 50l4 4' stroke='%23737d82' stroke-width='2'/%3E%3C/svg%3E")`;
+const shardSvg=s=>`<svg viewBox="0 0 64 64" width="${s}" height="${s}" aria-hidden="true">${ICON.shard.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`;
+const PIECES=[{s:'c',c:'#ffd23f',r:7},{s:'c',c:'#8b4fd6',r:9},{s:'c',c:'#2fbf71',r:9},{s:'r',c:'#2f6fe4',r:10},{s:'r',c:'#ffd23f',r:10},{s:'h',c:'#f4f7f8',r:10},{s:'k',c:'#e63946',r:10},{s:'c',c:'#e63946',r:9}];
+const pieceIcon=(p,sz)=>`<svg viewBox="0 0 30 30" width="${sz}" height="${sz}" aria-hidden="true">${pieceSVG({...p,x:15,y:16})}</svg>`;
+const UPDATES=[
+ {id:'good-ol-seasons',name:'The Good Ol\' Seasons',tag:'Build your robot for any FTC season, old or new',
+  theme:{bg:`linear-gradient(180deg,rgba(20,30,34,.15),rgba(20,30,34,.55)),${FIELD_TILE}`,ink:'#fff',shadow:'0 3px 0 #1f272b',chip:'Retro update',chipBg:'#e63946',chipInk:'#fff',
+   stripe:'linear-gradient(90deg,#ffd23f 0 20%,#8b4fd6 20% 40%,#2f6fe4 40% 60%,#f4f7f8 60% 80%,#e63946 80%)',
+   goBg:'linear-gradient(160deg,#5b95ff,#1f5fd6)',goInk:'#fff',goSh:'#123a80',
+   icon:()=>`<span class="wpieces">${[PIECES[0],PIECES[1],PIECES[3],PIECES[5],PIECES[6]].map(p=>pieceIcon(p,46)).join('')}</span>`,
+   conf:i=>pieceIcon(PIECES[i%PIECES.length],18)},
+  lines:[['new','What it adds',[
    'Robot styles: rebuild your robot for one of five FTC seasons with the new Style button next to Paint.',
    'BioBuzz launches pollen and nectar, DECODE fires purple and green artifacts, INTO THE DEEP scores samples with slides and a claw, CENTERSTAGE places pixels with angled slides, and POWER PLAY stacks cones with a lift on a turret.',
    'Each style draws its own mechanism and scores its own game pieces. Your paint colors work on every style.',
    'New achievement: Fresh Look, for trying a different season.']],
-  ['bal','Balance changes',[
-   'None. Styles are only for looks, so every style earns exactly the same.']],
-  ['fix','Also changed',[
-   'The subtitle now reads "An FTC fan game".',
-   'Game piece achievements, stats and contracts now use the pieces your robot style scores.']]]};
-function showNews(){const U=UPDATE;
-  $('wnHead').innerHTML=`<svg class="big" viewBox="0 0 64 64" aria-hidden="true">${ICON.shard.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg><small>New update</small><h2>${U.name}</h2><p>${U.tag}</p>`;
-  $('wnBody').innerHTML=(gift?`<h3><span class="t-gift">GIFT</span>Welcome bonus</h3><ul><li>You caught ${gift} golden cog${gift>1?'s':''} before shards existed, so here ${gift>1?'are':'is'} <strong>${gift} golden shard${gift>1?'s':''}</strong> to start shopping.</li></ul>`:'')+
+  ['bal','Balance changes',['None. Styles are only for looks, so every style earns exactly the same.']],
+  ['fix','Also changed',['The subtitle now reads "An FTC fan game".','Game piece achievements, stats and contracts now use the pieces your robot style scores.']]]},
+ {id:'shards-of-gold',name:'Shards of Gold',tag:'The golden update',
+  theme:{bg:`${HEX_TILE},linear-gradient(160deg,#ffe27a,#f5b70f 60%,#e09a00)`,ink:'#3a2600',shadow:'0 3px 0 rgba(255,255,255,.5)',chip:'New update',chipBg:'#3a2600',chipInk:'#ffe27a',
+   goBg:'linear-gradient(160deg,#ffe27a,#f0b400)',goInk:'#3a2600',goSh:'#b8860b',
+   icon:()=>`<span class="wspin">${shardSvg(76)}</span>`,
+   conf:i=>i%3?'':shardSvg(18),confCols:['#ffd23f','#f0b400','#fff3a6','#ffffff','#d99a00']},
+  lines:[['new','What it adds',[
+   'Golden shards: a new currency. Every golden cog you catch drops 2.',
+   'The Shard Shop: 10 permanent upgrades with 5 tiers each. They never reset, not even when you start a new season.',
+   'Open the Shard Shop with the gold button next to Awards and Stats. It slides over the upgrades on a computer and over the whole screen on a phone.',
+   'Phones get a navigation bar at the bottom to jump between the cog, the robot and the upgrades.',
+   'Two new achievements: Shiny Things and Solid Gold.',
+   'Update notes like this one, so you always know what changed.']],
+  ['bal','Balance changes',['Completed sponsor contracts now also pay 3 golden shards.','Two new achievements means two more chances at the +1% production bonus.']],
+  ['fix','Also fixed',['Offline earnings now count when your phone wakes the app from the background.','Contracts no longer silently fail when you start a new season.']]]}
+];
+const UPDATE=UPDATES[0];
+let wnIdx=0;
+function showNews(i=0){wnIdx=i;const U=UPDATES[i],T=U.theme,box=$('wn').querySelector('.box');
+  [['--wbg',T.bg],['--wi',T.ink],['--ws',T.shadow],['--tb',T.chipBg],['--tc',T.chipInk],['--gb',T.goBg],['--gc',T.goInk],['--gs',T.goSh]].forEach(([k,v])=>box.style.setProperty(k,v));
+  box.dataset.u=U.id;
+  $('wnHead').innerHTML=`${T.icon()}<small>${i?'Earlier update':T.chip}</small><h2>${U.name}</h2><p>${U.tag}</p>${T.stripe?`<i class="wstripe" style="background:${T.stripe}"></i>`:''}`;
+  $('wnBody').innerHTML=(gift&&i===0?`<h3><span class="t-gift">GIFT</span>Welcome bonus</h3><ul><li>You caught ${gift} golden cog${gift>1?'s':''} before shards existed, so here ${gift>1?'are':'is'} <strong>${gift} golden shard${gift>1?'s':''}</strong> to start shopping.</li></ul>`:'')+
     U.lines.map(([k,t,a])=>`<h3><span class="t-${k}">${k==='new'?'NEW':k==='bal'?'BALANCE':'FIXED'}</span>${t}</h3><ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('');
-  const box=$('wn').querySelector('.box');box.querySelectorAll('.cf').forEach(c=>c.remove());
-  if(!still)for(let i=0;i<46;i++){const c=document.createElement('i');c.className='cf';const cols=['#ffd23f','#21c3d4','#d7263d','#1a9c55','#f0b400','#ffffff','#1b5fc4'];
-    c.style.cssText=`left:${Math.random()*100}%;background:${cols[i%cols.length]};--d:${300+Math.random()*420}px;--r:${Math.random()*720-360}deg;animation-duration:${1.6+Math.random()*1.8}s;animation-delay:${Math.random()*.6}s`;box.appendChild(c)}
-  $('wn').classList.add('on');snd.fanfare();$('wnGo').focus();try{localStorage.setItem('cog-update-seen',U.id)}catch(e){}}
+  $('wnNav').innerHTML=UPDATES.length>1?`<button id="wnOld" ${i>=UPDATES.length-1?'disabled':''}>← Older</button><span>Update ${UPDATES.length-i} of ${UPDATES.length}</span><button id="wnNew" ${i?'':'disabled'}>Newer →</button>`:'';
+  if($('wnOld')){$('wnOld').onclick=()=>{snd.click(.3);showNews(wnIdx+1)};$('wnNew').onclick=()=>{snd.click(.3);showNews(wnIdx-1)}}
+  box.querySelectorAll('.cf').forEach(c=>c.remove());$('wnBody').scrollTop=0;
+  if(!still){const cols=T.confCols||['#ffd23f','#21c3d4','#d7263d','#1a9c55','#f0b400','#ffffff','#1b5fc4'];
+    for(let n=0;n<46;n++){const c=document.createElement('i'),h=T.conf?T.conf(n):'';c.className='cf'+(h?' sh':'');if(h)c.innerHTML=h;else c.style.background=cols[n%cols.length];
+      c.style.left=Math.random()*100+'%';c.style.setProperty('--d',300+Math.random()*420+'px');c.style.setProperty('--r',Math.random()*720-360+'deg');
+      c.style.animationDuration=1.6+Math.random()*1.8+'s';c.style.animationDelay=Math.random()*.6+'s';box.appendChild(c)}}
+  if(!$('wn').classList.contains('on')){$('wn').classList.add('on');snd.fanfare();$('wnGo').focus()}
+  if(i===0)try{localStorage.setItem('cog-update-seen',U.id)}catch(e){}}
 const closeNews=()=>$('wn').classList.remove('on');
 $('wnOpen').onclick=()=>{$('set').classList.remove('on');showNews()};
 $('wnGo').onclick=()=>{snd.click(.4);closeNews()};$('wn').onclick=e=>{if(e.target===$('wn'))closeNews()};
