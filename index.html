@@ -18,6 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Silkscreen:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 html,body,*{touch-action:manipulation}
+:root.pixi .px{filter:url(#pix)}:root.pixi #rsvg .px,:root.pixi #psvg .px{filter:none}
 html,body{-webkit-text-size-adjust:100%}
 
 :root{color-scheme:light dark;--hf:"Silkscreen","Chakra Petch",sans-serif;
@@ -514,6 +515,7 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
   <div id="season"></div>
 </div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="pix" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="0" y="0" width="64" height="64" color-interpolation-filters="sRGB"><feFlood x="2" y="2" width="1" height="1" flood-color="#000"/><feComposite x="0" y="0" width="4" height="4"/><feTile result="t"/><feComposite in="SourceGraphic" in2="t" operator="in"/><feMorphology operator="dilate" radius="1.5"/></filter>
 <linearGradient id="g-alu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f7f8"/><stop offset=".55" stop-color="#b8c4c8"/><stop offset="1" stop-color="#e3e9eb"/></linearGradient>
 <linearGradient id="g-ti" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef3f5"/><stop offset=".5" stop-color="#8d9ea5"/><stop offset="1" stop-color="#c9d3ff"/></linearGradient>
 <linearGradient id="g-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe59a"/><stop offset=".5" stop-color="#c8952f"/><stop offset="1" stop-color="#f0c868"/></linearGradient>
@@ -572,6 +574,7 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
   <label class="ck"><input type="checkbox" id="quiet"> Quieter clicks, for fast clickers</label>
   <h3>Look</h3>
   <label class="ck"><input type="checkbox" id="pixFont"> Pixel font for titles and numbers</label>
+  <label class="ck"><input type="checkbox" id="pixIco"> Pixel icons for parts, upgrades and awards</label>
   <h3>Save code</h3>
   <p class="empty">Copy this code to back up your game or move it to another device or browser.</p>
   <textarea id="saveOut" readonly rows="3" aria-label="Your save code"></textarea>
@@ -585,7 +588,7 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
 <div id="dlg" class="ov"><div class="box"><b style="font-size:20px">Wipe everything?</b><p>This deletes all points, parts, tools, trophies and skills. Use New Season instead if you want to keep your trophies.</p><button class="btn danger" id="yes">Wipe it all</button><button class="btn" id="no">Keep building</button></div></div>
 
 <script>
-try{if(localStorage.getItem('cog-font')==='classic')document.documentElement.classList.add('classic')}catch(e){}
+try{if(localStorage.getItem('cog-font')==='classic')document.documentElement.classList.add('classic');if(localStorage.getItem('cog-icons')==='pixel')document.documentElement.classList.add('pixi')}catch(e){}
 {
 // ---------- art ----------
 function gearPath(cx,cy,R,r,n,hole){
@@ -645,7 +648,7 @@ const skinNow=()=>st.skin&&skinOk(st.skin)?st.skin:skinAuto();
 const GOLD=`<svg viewBox="0 0 100 100"><path d="${gearPath(50,50,48,38,10,12)}" fill="#ffd23f" fill-rule="evenodd" stroke="#8a5a00" stroke-width="3"/><circle cx="50" cy="50" r="22" fill="none" stroke="#fff3a6" stroke-width="3"/></svg>`;
 
 const G='#8a99a0',GL='#c9d3d6',GD='#4a5a60',DK='#1b2a2e',CY='#21c3d4',BL='#1b5fc4',RD='#d7263d',YL='#ffd23f',WH='#fff',SV='#e8eef0';
-const sv=b=>`<svg viewBox="0 0 64 64">${b}</svg>`;
+const sv=b=>`<svg viewBox="0 0 64 64"><g class="px">${b}</g></svg>`;
 const ICON={
  // parts
  standoff:sv(`<path d="M20 12l6-6h12l6 6-6 6H26z" fill="${SV}" stroke="${GD}" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="32" cy="12" rx="4" ry="2.6" fill="${DK}"/><path d="M20 12v42l6 6V18z" fill="${G}" stroke="${GD}" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 18h12v42H26z" fill="${GL}" stroke="${GD}" stroke-width="2.5" stroke-linejoin="round"/><path d="M38 18l6-6v42l-6 6z" fill="#6d7c82" stroke="${GD}" stroke-width="2.5" stroke-linejoin="round"/><path d="M29 22v34" stroke="#fff" stroke-width="2" opacity=".6"/>`),
@@ -1729,7 +1732,7 @@ const snd=(()=>{
 // ---------- settings ----------
 const enc=o=>'COG1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 function openSet(){save();$('saveOut').value=enc(st);
-  $('volS').value=snd.set.sv;$('volM').value=snd.set.mv;$('volSv').textContent=snd.set.sv+'%';$('volMv').textContent=snd.set.mv+'%';$('quiet').checked=!!snd.set.qc;$('pixFont').checked=!document.documentElement.classList.contains('classic');
+  $('volS').value=snd.set.sv;$('volM').value=snd.set.mv;$('volSv').textContent=snd.set.sv+'%';$('volMv').textContent=snd.set.mv+'%';$('quiet').checked=!!snd.set.qc;$('pixIco').checked=document.documentElement.classList.contains('pixi');$('pixFont').checked=!document.documentElement.classList.contains('classic');
   loadArm=false;$('loadSave').textContent='Load save code';$('set').classList.add('on');$('setX').focus()}
 $('setBtn').onclick=openSet;$('setOpen').onclick=openSet;
 $('setX').onclick=()=>$('set').classList.remove('on');
@@ -1738,6 +1741,7 @@ $('volS').oninput=e=>{snd.vol('sv',+e.target.value);$('volSv').textContent=e.tar
 $('volS').onchange=()=>snd.click();
 $('volM').oninput=e=>{snd.vol('mv',+e.target.value);$('volMv').textContent=e.target.value+'%'};
 $('quiet').onchange=e=>{snd.quiet(e.target.checked);snd.click()};
+$('pixIco').onchange=e=>{const c=e.target.checked;document.documentElement.classList.toggle('pixi',c);try{localStorage.setItem('cog-icons',c?'pixel':'smooth')}catch(x){}snd.click()};
 $('pixFont').onchange=e=>{const c=!e.target.checked;document.documentElement.classList.toggle('classic',c);try{localStorage.setItem('cog-font',c?'classic':'pixel')}catch(x){}snd.click()};
 $('copySave').onclick=async()=>{const t=$('saveOut');t.value=enc(st);
   try{await navigator.clipboard.writeText(t.value);toast('Save code copied.')}catch(e){t.focus();t.select();toast('Select the code and copy it.')}};
