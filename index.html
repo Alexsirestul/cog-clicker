@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Cog Clicker</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#21c3d4">
@@ -17,6 +17,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Silkscreen:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+html,body,*{touch-action:manipulation}
+html,body{-webkit-text-size-adjust:100%}
+
 :root{color-scheme:light dark;--hf:"Silkscreen","Chakra Petch",sans-serif;
 --bg:light-dark(#f2f6f7,#0e1618);--panel:light-dark(#ffffff,#152124);--soft:light-dark(#e6eff1,#1c2c30);--line:light-dark(#dbe5e7,#24363a);
 --ink:light-dark(#0f1e22,#e8f3f5);--mute:light-dark(#5a6c71,#93a8ad);--well:light-dark(#e6eff1,#d3e1e4);
@@ -1788,6 +1791,10 @@ tabDots();tick(0);
 let skip=false;try{skip=!!sessionStorage.getItem('cog-skip');sessionStorage.removeItem('cog-skip')}catch(e){}
 if(skip){startOn=false;$('start').classList.add('off');if(awayRep)setTimeout(showAway,300);toast(`Playing save slot ${slot+1}.`)}else showStart();
 }
+</script>
+<script>
+["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener("touchmove",e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
