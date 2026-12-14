@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Cog Clicker</title>
-<script>try{if(localStorage.getItem('cog-build')==='dev')location.replace('dev.html')}catch(e){}</script>
+<script>try{localStorage.removeItem('cog-build')}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#21c3d4">
 <meta name="mobile-web-app-capable" content="yes">
@@ -576,7 +576,6 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
   <h3>Look</h3>
   <label class="ck"><input type="checkbox" id="pixFont"> Pixel font for titles and numbers</label>
   <label class="ck"><input type="checkbox" id="pixIco"> Pixel icons for parts, upgrades and awards</label>
-  <h3>Build</h3><p class="empty">The developer build has everything unlocked and keeps its own saves, so this game is not touched.</p><button class="btn" id="buildSw">Switch to developer build</button>
   <h3>Save code</h3>
   <p class="empty">Copy this code to back up your game or move it to another device or browser.</p>
   <textarea id="saveOut" readonly rows="3" aria-label="Your save code"></textarea>
@@ -1803,6 +1802,5 @@ if(skip){startOn=false;$('start').classList.add('off');if(awayRep)setTimeout(sho
 document.addEventListener("touchmove",e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
-<script>document.getElementById('buildSw').onclick=()=>{try{localStorage.setItem('cog-build','dev');location.replace('dev.html')}catch(e){}};</script>
 </body>
 </html>
