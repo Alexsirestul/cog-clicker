@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon-64.png">
 <style>@media (display-mode:standalone),(display-mode:fullscreen){html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}textarea,input{-webkit-user-select:text;user-select:text}}</style>
-<meta name="claude:search" content="A robotics idle clicker game inspired by the FTC BioBuzz season. Click a big cog to earn points, buy twenty robot parts, tools and upgrades, and watch a turret shooter robot build itself and launch pollen and nectar. Start new seasons with goals to earn trophies for a hexagon skill tree, unlock achievements, and back up progress with a save code. Golden cogs give timed boosts, with synthesized drill sounds and chill beep-boop music, like classic cookie-clicking games.">
+<meta name="claude:search" content="A robotics idle clicker game inspired by FTC robotics. Click a big cog to earn points, buy twenty robot parts, tools and upgrades, and watch a turret shooter robot build itself and launch pollen and nectar. Start new seasons with goals to earn trophies for a hexagon skill tree, unlock achievements, and back up progress with a save code. Golden cogs give timed boosts, with synthesized drill sounds and chill beep-boop music, like classic cookie-clicking games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Silkscreen:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -390,6 +390,12 @@ background-image:radial-gradient(circle at 50% 38%,rgba(33,195,212,.24),transpar
 @keyframes dealIn{from{transform:translateY(10px);opacity:0}}
 #deal:not([hidden]){animation:dealIn .35s ease-out}
 /* skins and away report */
+#styleGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:14px}
+.stc{display:flex;flex-direction:column;gap:4px;background:#152a2e;border:2px solid #24363a;border-radius:14px;padding:10px 12px 12px;cursor:pointer;color:#e8f3f5;text-align:left;font-size:13px;line-height:1.35}
+.stc svg{width:100%;height:auto;aspect-ratio:1;background:#0c1719;border-radius:10px;margin-bottom:4px}
+.stc b{font-size:16px}.stc small{color:#21c3d4;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em}.stc span{color:#93a8ad}
+.stc.cur{border-color:#ffd23f}.stc.cur small{color:#ffd23f}
+.stc:hover,.stc:focus-visible{border-color:#21c3d4;outline:none}
 #skinGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:14px}
 .skc{display:flex;flex-direction:column;align-items:center;gap:4px;background:#152a2e;border:2px solid #24363a;border-radius:14px;padding:12px 8px;cursor:pointer;color:#e8f3f5;text-align:center;font-size:12px;line-height:1.3}
 .skc svg{width:72px;height:72px}
@@ -533,7 +539,7 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
       <button id="setBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg></button>
     </div>
     <h1 id="title"></h1>
-    <div class="sub" id="subT">An FTC BioBuzz fan game</div>
+    <div class="sub" id="subT">An FTC fan game</div>
     <div id="score"><div id="pts" class="num">0</div><div id="pps">0 points per second</div></div>
     <div id="rank"></div>
     <div id="cogWrap">
@@ -549,10 +555,10 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
   </section>
 
   <section id="robot" aria-label="Your robot">
-    <div class="rh"><h2 id="rname">Your robot</h2><span class="rbtn"><button id="cfgBtn" hidden></button><button id="paintBtn" aria-label="Paint shop: customize your robot's colors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="15" height="7" rx="2"/><path d="M18 6.5h2.5v6H11v3"/><rect x="9" y="15.5" width="4" height="6" rx="1" fill="currentColor"/></svg>Paint</button></span></div>
+    <div class="rh"><h2 id="rname">Your robot</h2><span class="rbtn"><button id="cfgBtn" hidden></button><button id="styleBtn" aria-label="Robot style: pick a season"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5M16 4v5"/></svg>Style</button><button id="paintBtn" aria-label="Paint shop: customize your robot's colors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="15" height="7" rx="2"/><path d="M18 6.5h2.5v6H11v3"/><rect x="9" y="15.5" width="4" height="6" rx="1" fill="currentColor"/></svg>Paint</button></span></div>
     <div id="rinfo"><span id="rcount"></span><span id="rshots"></span></div>
     <svg id="rsvg" viewBox="0 0 400 400" role="img" aria-label="Robot built from the parts you own. Parts you have not bought show as dashed blueprint outlines."></svg>
-    <div id="rlast">Every part you buy gets bolted on here. Add a Sonic Hub flywheel and the turret starts launching pollen and nectar.</div>
+    <div id="rlast"></div>
     <div id="pips"></div>
     <button id="news" aria-live="polite" title="Tap for the next headline"><span class="nl">News</span><span class="nt" id="newsT"></span></button>
   </section>
@@ -632,7 +638,7 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
   <canvas id="srain" aria-hidden="true"></canvas>
   <div class="sbox" id="sMain">
     <div class="scog" id="sCog"></div>
-    <h1 id="sTitle">Cog Clicker</h1><p class="tag" id="sTag">An FTC BioBuzz fan game</p>
+    <h1 id="sTitle">Cog Clicker</h1><p class="tag" id="sTag">An FTC fan game</p>
     <div class="smenu"><button class="go" id="sPlay">Start</button><button id="sOpt">Options</button><button id="sSaves">Saves</button></div>
     <p class="sfoot" id="sFoot"></p>
   </div>
@@ -646,6 +652,10 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
   <header><span class="seg" role="tablist"><button id="bkAch" aria-pressed="true">Awards</button><button id="bkStats" aria-pressed="false">Stats</button></span><button class="x" id="bookX" aria-label="Close">×</button></header>
   <div id="achPane"><p id="achHead"></p><div id="achGrid"></div><div id="achInfo"></div></div>
   <div id="statsPane" hidden></div>
+</div></div>
+<div id="styles" class="ov" role="dialog" aria-label="Robot style"><div class="box dkbox">
+  <header><div><h2>Robot style</h2><div class="tro">Pick the FTC season your robot is built for. It only changes the look and the game pieces, never your points.</div></div><button class="x" id="stylesX" aria-label="Close robot style">×</button></header>
+  <div id="styleGrid"></div>
 </div></div>
 <div id="skins" class="ov" role="dialog" aria-label="Cog skins"><div class="box dkbox">
   <header><div><h2>Cog skins</h2><div class="tro">Skins are just for looks. Your click upgrades still count, whatever you pick.</div></div><button class="x" id="skinsX" aria-label="Close cog skins">×</button></header>
@@ -930,7 +940,7 @@ const DEALS=[
  {make:()=>({t:180,n:15,txt:'Buy 15 parts',v:()=>st.bought||0})},
  {make:()=>({t:300,n:1,txt:'Catch a golden cog',v:()=>st.gold})},
  {make:()=>({t:120,n:2,txt:'Start Overdrive twice',v:()=>st.ods||0})},
- {ok:()=>own('sonic')>0,make:()=>({t:90,n:250,txt:'Launch 250 pollen and nectar',v:()=>st.shots||0})}
+ {ok:()=>own('sonic')>0,make:()=>({t:90,n:250,txt:`${STY().Verb} 250 ${STY().piece}`,v:()=>st.shots||0})}
 ];
 const DEAL_REWARDS=[
  {make:()=>{const a=Math.max(pps()*600,perClick()*400,500);return {txt:`${fmt(a)} points`,go:()=>earn(a)}}},
@@ -993,11 +1003,12 @@ A('full','Fully Assembled','Own at least one of every part at once.','crew',()=>
 [[10,'Tinkerer'],[50,'Engineer'],[100,'Chief Engineer']].forEach(([n,nm],i)=>A('ups'+i,nm,`Have ${n} upgrades installed at once.`,'book',()=>st.ups.length>=n));
 A('tools','Fully Stocked','Own every tool in the Toolbox.','toolbox',()=>st.tools.length>=TOOLS.length);
 [[2,'Rookie No More'],[5,'Veteran Team'],[10,'Dynasty']].forEach(([n,nm],i)=>A('sea'+i,nm,`Reach season ${n}.`,'trophy',()=>st.season>=n));
-[[100,'First Shot'],[1000,'Sharpshooter'],[1e4,'Pollen Cannon'],[1e5,'Field Flooder']].forEach(([n,nm],i)=>A('shot'+i,nm,`Launch ${fmt(n)} pollen and nectar.`,'sonic',()=>(st.shots||0)>=n));
+[[100,'First Shot'],[1000,'Sharpshooter'],[1e4,'Pollen Cannon'],[1e5,'Field Flooder']].forEach(([n,nm],i)=>A('shot'+i,nm,`Score ${fmt(n)} game pieces with your robot.`,'sonic',()=>(st.shots||0)>=n));
 [[1,'Challenge Accepted'],[5,'Overachiever']].forEach(([n,nm],i)=>A('goal'+i,nm,`Complete ${n} season goal${n>1?'s':''}.`,'grant',()=>st.goals>=n));
 A('tree','Skill Tree Topped','Unlock every skill in the skill tree.','bee',()=>st.skills.length>=SK.length);
 A('shard1','Shiny Things','Buy your first upgrade in the Shard Shop.','shard',()=>Object.keys(st.shop||{}).length>0);
 A('shard5','Solid Gold','Max out an upgrade in the Shard Shop.','shard',()=>Object.values(st.shop||{}).some(t=>t>=5));
+A('style','Fresh Look','Rebuild your robot for a different FTC season.','mec',()=>!!st.flags.style);
 A('stack3','Frenzy Stack','Have three golden cog boosts running at once.','star',()=>st.flags.stack);
 A('pen','Penalty Box','Get hit by a Penalty cog.','hang',()=>st.flags.pen);
 A('night','Night Shift','Come back to more than an hour of offline earnings.','odo',()=>st.flags.night);
@@ -1039,7 +1050,7 @@ const SEASON_REQ=1e11;
 const SLOT_KEYS=['ftc-cog-clicker-v1','ftc-cog-clicker-s2','ftc-cog-clicker-s3'];
 let slot=0;try{slot=+localStorage.getItem('cog-slot')||0}catch(e){}if(!(slot>=0&&slot<3))slot=0;
 const KEY=SLOT_KEYS[slot];
-const fresh=()=>({pts:0,total:0,life:0,clicks:0,lclicks:0,sClick:0,lClick:0,owned:{},ups:[],tools:[],skills:[],trophies:0,btro:0,season:1,gold:0,sGold:0,shots:0,time:0,ltime:0,best:0,ach:[],goals:0,goalState:0,flags:{},cfg:{slots:[null,null,null],swaps:3,swapT:0},lab:{done:[],cur:null,end:0},paint:{},team:'',bench:{build:null,shelf:[]},protos:0,ods:0,deals:0,bought:0,shards:0,shardsAll:0,shop:{},skin:null,skinsGot:[],last:Date.now()});
+const fresh=()=>({pts:0,total:0,life:0,clicks:0,lclicks:0,sClick:0,lClick:0,owned:{},ups:[],tools:[],skills:[],trophies:0,btro:0,season:1,gold:0,sGold:0,shots:0,time:0,ltime:0,best:0,ach:[],goals:0,goalState:0,flags:{},cfg:{slots:[null,null,null],swaps:3,swapT:0},lab:{done:[],cur:null,end:0},paint:{},team:'',bench:{build:null,shelf:[]},protos:0,ods:0,deals:0,bought:0,shards:0,shardsAll:0,shop:{},style:'bio',skin:null,skinsGot:[],last:Date.now()});
 let st=fresh();
 // fill in anything an older or hand-edited save is missing, so the game never trips over it
 function fixSave(o){const f=fresh();for(const k in f){const d=f[k],v=o[k];
@@ -1350,7 +1361,7 @@ function renderStats(){
   const cards=[['Points this season',fmt(st.total)],['Points in total',fmt(st.life)],['Best points per second',fmt(st.best||0)],
    ['Time this season',dur(st.time||0)],['Time played',dur(st.ltime||0)],['Seasons',st.season],
    ['Clicks this season',fmt(st.clicks)],['Clicks in total',fmt(st.lclicks||0)],['Points from clicking',fmt(st.lClick||0)],
-   ['Golden cogs caught',fmt(st.gold||0)],['Golden shards earned',fmt(st.shardsAll||0)],['Pollen and nectar launched',fmt(st.shots||0)],['Trophies',troTotal()],
+   ['Golden cogs caught',fmt(st.gold||0)],['Golden shards earned',fmt(st.shardsAll||0)],['Game pieces scored',fmt(st.shots||0)],['Trophies',troTotal()],
    ['Achievements',`${st.ach.length} of ${ACH.length}`],['Upgrades installed',`${st.ups.length} of ${UPS.length}`],['Season goals done',st.goals||0],['Overdrives',fmt(st.ods||0)],['Research done',`${st.lab.done.length} of ${LAB.length}`],['Contracts completed',st.deals||0],['Prototypes built',st.protos||0]];
   $('statsPane').innerHTML=`<div class="sgrid">${cards.map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>
    <h3>Where your points come from</h3>`+(rows.length?rows.map(({p,v})=>`<div class="brk"><span>${p.name}</span><span class="bt"><i style="width:${Math.max(.5,v/tot*100).toFixed(1)}%"></i></span><span>${(v/tot*100).toFixed(1)}%</span></div>`).join(''):'<p class="empty">Buy a part to start producing points.</p>')}
@@ -1508,7 +1519,7 @@ let teamShown=null;
 function renderTeam(){const t=st.team||'';if(t===teamShown)return;teamShown=t;
   const h=$('title');h.classList.toggle('long',t.length>14);
   h.innerHTML=`<button id="teamBtn" title="Set your team name" aria-label="${t?`Team name: ${esc(t)}. Tap to rename`:'Set your team name'}">${esc(t||'Cog Clicker')}${PEN}</button>`;
-  $('subT').textContent=t?'Cog Clicker · an FTC BioBuzz fan game':'An FTC BioBuzz fan game';
+  $('subT').textContent=t?'Cog Clicker · an FTC fan game':'An FTC fan game';
   $('teamBtn').onclick=editTeam}
 function editTeam(){const h=$('title');
   h.innerHTML=`<input id="teamIn" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Team name" aria-label="Team name" value="${esc(st.team||'')}">`;
@@ -1617,21 +1628,80 @@ function openTree(){confirmSeason=false;$('tree').classList.add('on');drawTree()
 $('seasonBtn').onclick=openTree;
 $('treeX').onclick=()=>$('tree').classList.remove('on');
 $('tree').onclick=e=>{if(e.target===$('tree'))$('tree').classList.remove('on')};
-addEventListener('keydown',e=>{if(e.key==='Escape'){['tree','dlg','set','cfg','paint','skins','away','wn'].forEach(i=>$(i).classList.remove('on'));closeBook();closeShop()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){['tree','dlg','set','cfg','paint','skins','away','wn','styles'].forEach(i=>$(i).classList.remove('on'));closeBook();closeShop()}});
 
 
 // ---------- robot build bay ----------
-function robotSVG(full){
+// ---------- robot styles: one look per FTC season ----------
+const itdH=o=>Math.min(150,60+o('slide')*4),csH=o=>Math.min(130,50+o('slide')*3),ppH=o=>Math.min(160,70+o('slide')*4);
+const csTop=o=>{const H=csH(o),dx=2,dy=-26-H,a=28*Math.PI/180;return [248+dx*Math.cos(a)-dy*Math.sin(a),236+dx*Math.sin(a)+dy*Math.cos(a)]};
+const flyWheel=(x,y,c)=>`<g id="fly"><circle cx="${x}" cy="${y}" r="25" fill="${c.DK}" stroke="#3a4a50" stroke-width="2"/><circle cx="${x}" cy="${y}" r="21" fill="none" stroke="${c.CY}" stroke-width="4" stroke-dasharray="7 5"/><circle cx="${x}" cy="${y}" r="11" fill="${c.SV}" stroke="${c.GD}" stroke-width="1.5"/>${[0,1,2,3].map(i=>{const a=i*Math.PI/2+Math.PI/4;return `<circle cx="${(x+7*Math.cos(a)).toFixed(1)}" cy="${(y+7*Math.sin(a)).toFixed(1)}" r="1.8" fill="${c.GD}"/>`}).join('')}</g>`;
+const spool=(x,y,c)=>`<g id="fly"><circle cx="${x}" cy="${y}" r="13" fill="${c.DK}" stroke="#3a4a50" stroke-width="2"/><circle cx="${x}" cy="${y}" r="9" fill="none" stroke="${c.CY}" stroke-width="3" stroke-dasharray="4 3"/><circle cx="${x}" cy="${y}" r="4" fill="${c.SV}"/></g>`;
+const slideBase=c=>`<rect x="206" y="204" width="84" height="24" rx="4" fill="${c.PL}" stroke="${c.GD}" stroke-width="2.5"/>`+[222,274].slice(0,c.motors).map(x=>`<circle cx="${x}" cy="216" r="9" fill="#3a4a50" stroke="#56686e" stroke-width="2"/><circle cx="${x}" cy="216" r="4" fill="${c.CY}"/>`).join('');
+const rails=(x,top,h,c)=>`<rect x="${x}" y="${top}" width="12" height="${h}" rx="2" fill="${c.G}" stroke="${c.GD}" stroke-width="2"/><rect x="${x+12}" y="${top-8}" width="12" height="${h-4}" rx="2" fill="${c.SV}" stroke="${c.GD}" stroke-width="2"/><path d="M${x+6} ${top+4}V${top+h-4}M${x+18} ${top-4}V${top+h-12}" stroke="${c.GD}" stroke-width="1" stroke-dasharray="3 5"/>`;
+const STYLES=[
+ {id:'bio',name:'BioBuzz',kind:'Shooter',desc:'A flywheel turret that launches pollen and nectar.',piece:'pollen and nectar',verb:'launched',Verb:'Launch',
+  hint:'Add a Sonic Hub flywheel and the turret starts launching pollen and nectar.',fly:[252,172],cam:[0,0],
+  shot:()=>({x:212,y:132,vx:-150-Math.random()*60,vy:-230-Math.random()*60,s:'c',...(st.shots%2?{c:'#ffd23f',r:5}:{c:NECTAR[Math.random()<.5?0:1],r:7})})},
+ {id:'dec',name:'DECODE',kind:'Hooded shooter',desc:'A hooded shooter that fires purple and green artifacts.',piece:'artifacts',verb:'launched',Verb:'Launch',
+  hint:'Add a Sonic Hub flywheel and the shooter starts firing artifacts.',fly:[244,162],cam:[0,-16],
+  shot:()=>({x:214,y:122,vx:-170-Math.random()*60,vy:-240-Math.random()*50,s:'c',r:7,c:st.shots%3?'#8b4fd6':'#2fbf71'}),
+  draw:c=>({
+   motor:`<path d="M204 228V172q0-52 52-52h32q16 0 16 16v92z" fill="${c.PL}" stroke="${c.GD}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="220" cy="214" r="5" fill="#bfcace"/>`+Array.from({length:c.motors},(_,i)=>`<circle cx="288" cy="${150+i*32}" r="11" fill="#3a4a50" stroke="#56686e" stroke-width="2"/><circle cx="288" cy="${150+i*32}" r="4.5" fill="${c.CY}"/>`).join(''),
+   sonic:flyWheel(244,162,c),
+   gear:`<path d="M196 238L224 188" stroke="${c.GL}" stroke-width="11" stroke-linecap="round"/><path d="M196 238L224 188" stroke="${c.GD}" stroke-width="3" stroke-dasharray="4 4"/>`,
+   servo:`<path d="M206 146Q214 104 260 104" fill="none" stroke="${c.GL}" stroke-width="9" stroke-linecap="round"/><rect x="258" y="94" width="24" height="16" rx="3" fill="${c.DK}"/><circle cx="265" cy="102" r="3" fill="#fff"/>`,
+   hinge:`<circle cx="224" cy="188" r="6" fill="${c.G}" stroke="${c.GD}" stroke-width="2"/><path d="M224 188l16-6" stroke="${c.GL}" stroke-width="5" stroke-linecap="round"/>`})},
+ {id:'itd',name:'INTO THE DEEP',kind:'Slides and claw',desc:'Vertical slides and a claw that score samples in the high basket.',piece:'samples',verb:'scored',Verb:'Score',
+  hint:'Add a Sonic Hub spool and the claw starts scoring samples.',fly:[304,212],cam:[-62,68],
+  shot:()=>{const H=itdH(own);return {x:204,y:212-H,vx:-50-Math.random()*50,vy:-130-Math.random()*50,s:'r',r:8,c:['#ffd23f','#e63946','#2f6fe4'][st.shots%3]}},
+  draw:c=>{const H=itdH(c.o);return {
+   motor:slideBase(c),
+   sonic:spool(304,212,c)+`<path d="M304 199V${236-H}" stroke="#c9d3d6" stroke-width="1.5" opacity=".7"/>`,
+   slide:rails(236,240-H,H,c)+`<rect x="230" y="${224-H}" width="36" height="9" rx="3" fill="${c.GL}" stroke="${c.GD}" stroke-width="2"/>`,
+   gear:`<rect x="292" y="228" width="72" height="10" rx="2" fill="${c.GL}" stroke="${c.GD}" stroke-width="2"/><rect x="304" y="231" width="70" height="6" rx="2" fill="${c.SV}" stroke="${c.GD}" stroke-width="1.5"/><path d="M374 230l10-8M374 236l10 8" stroke="${c.G}" stroke-width="4" stroke-linecap="round"/>`,
+   servo:`<path d="M238 ${220-H}L210 ${212-H}" stroke="${c.GL}" stroke-width="8" stroke-linecap="round"/><rect x="248" y="${206-H}" width="16" height="13" rx="2" fill="${c.DK}"/>`,
+   hinge:`<circle cx="210" cy="${212-H}" r="5" fill="${c.G}" stroke="${c.GD}" stroke-width="2"/><path d="M208 ${212-H}l-14-9M208 ${212-H}l-14 9" stroke="${c.G}" stroke-width="5" stroke-linecap="round"/>`}}},
+ {id:'cs',name:'CENTERSTAGE',kind:'Angled slides',desc:'Tilted slides, an outtake box and a paper drone that place pixels on the backdrop.',piece:'pixels',verb:'placed',Verb:'Place',
+  hint:'Add a Sonic Hub spool and the outtake starts placing pixels.',fly:[304,212],cam:[-62,68],
+  shot:()=>{const [x,y]=csTop(own);return {x,y,vx:50+Math.random()*50,vy:-150-Math.random()*50,s:'h',r:8,c:['#f4f7f8','#2fbf71','#8b4fd6','#ffd23f'][st.shots%4]}},
+  draw:c=>{const H=csH(c.o),R=`transform="rotate(28 248 236)"`;return {
+   motor:slideBase(c),
+   sonic:spool(304,212,c),
+   slide:`<g ${R}>${rails(236,240-H,H,c)}</g>`,
+   servo:`<g ${R}><path d="M234 ${226-H}h34l-4-18h-26z" fill="${c.CY}" stroke="${c.ACD}" stroke-width="2" stroke-linejoin="round"/><path d="M240 ${212-H}h22" stroke="${c.ACD}" stroke-width="1.5"/></g>`,
+   gear:`<rect x="164" y="224" width="40" height="14" rx="7" fill="${c.DK}" stroke="#3a4a50" stroke-width="2"/><path d="M170 231h28" stroke="${c.CY}" stroke-width="3" stroke-dasharray="5 4"/>`,
+   hinge:`<rect x="208" y="190" width="30" height="12" rx="2" fill="${c.G}" stroke="${c.GD}" stroke-width="2"/><path d="M212 188l26-12-8 12z" fill="#fff" stroke="${c.GD}" stroke-width="1.5" stroke-linejoin="round"/>`}}},
+ {id:'pp',name:'POWER PLAY',kind:'Lift and turret',desc:'A tall lift on a spinning turret that stacks cones on junctions.',piece:'cones',verb:'stacked',Verb:'Stack',
+  hint:'Add a Sonic Hub turret gear and the lift starts stacking cones.',fly:[212,226],cam:[-34,74],
+  shot:()=>{const H=ppH(own);return {x:200,y:240-H,vx:-30-Math.random()*40,vy:-60-Math.random()*40,s:'k',r:9,c:st.shots%2?'#e63946':'#2f6fe4'}},
+  draw:c=>{const H=ppH(c.o);return {
+   gear:`<ellipse cx="256" cy="236" rx="50" ry="7" fill="${c.GL}" stroke="${c.GD}" stroke-width="2"/><ellipse cx="256" cy="236" rx="44" ry="4" fill="none" stroke="${c.GD}" stroke-width="3" stroke-dasharray="2 4"/>`,
+   motor:`<rect x="230" y="196" width="56" height="36" rx="5" fill="${c.PL}" stroke="${c.GD}" stroke-width="2.5"/>`+Array.from({length:c.motors},(_,i)=>`<circle cx="${272-i*28}" cy="216" r="9" fill="#3a4a50" stroke="#56686e" stroke-width="2"/><circle cx="${272-i*28}" cy="216" r="4" fill="${c.CY}"/>`).join(''),
+   sonic:`<g id="fly"><path d="${gearPath(212,226,13,10,10,3.5)}" fill="${c.G}" stroke="${c.GD}" stroke-width="1.5" fill-rule="evenodd"/></g>`,
+   slide:rails(244,236-H,H-40,c)+`<rect x="240" y="${222-H}" width="32" height="9" rx="3" fill="${c.GL}" stroke="${c.GD}" stroke-width="2"/>`,
+   servo:`<rect x="198" y="${214-H}" width="50" height="8" rx="3" fill="${c.GL}" stroke="${c.GD}" stroke-width="2"/>`,
+   hinge:`<circle cx="202" cy="${222-H}" r="4" fill="${c.G}"/><path d="M202 ${222-H}l-8 15M202 ${222-H}l8 15" stroke="${c.G}" stroke-width="4" stroke-linecap="round"/>`}}}
+];
+const STY=id=>STYLES.find(s=>s.id===(id||st.style))||STYLES[0];
+function pieceSVG(b){const x=b.x.toFixed(1),y=b.y.toFixed(1),r=b.r,k='stroke="#0f1e22" stroke-width="1.5"';
+  if(b.s==='r')return `<rect x="${(b.x-r).toFixed(1)}" y="${(b.y-r*.6).toFixed(1)}" width="${2*r}" height="${1.2*r}" rx="2" fill="${b.c}" ${k}/>`;
+  if(b.s==='h')return `<polygon points="${hexPts(b.x,b.y,r,Math.PI/6)}" fill="${b.c}" ${k}/>`;
+  if(b.s==='k')return `<path d="M${x} ${(b.y-r*1.4).toFixed(1)}L${(b.x+r*.8).toFixed(1)} ${(b.y+r*.7).toFixed(1)}H${(b.x-r*.8).toFixed(1)}z" fill="${b.c}" ${k} stroke-linejoin="round"/><rect x="${(b.x-r).toFixed(1)}" y="${(b.y+r*.7).toFixed(1)}" width="${2*r}" height="${r*.45}" fill="${b.c}" ${k}/>`;
+  return `<circle cx="${x}" cy="${y}" r="${r}" fill="${b.c}" ${k}/>`}
+function robotSVG(full,sid){
   const o=full?()=>40:own,on=id=>full||o(id)>0;
   const {SV,GL,G,GD,CY,DK,PL,ACD,ACT}=pal();
   const nStand=Math.min(5,Math.max(1,Math.ceil(o('standoff')/8))),nSpacer=Math.min(4,Math.max(1,Math.ceil(o('spacer')/8)));
   const liftH=Math.min(120,36+o('slide')*3),motors=o('motor')>=10?2:1,crew=Math.min(3,Math.max(1,Math.ceil(o('crew')/5)));
+  const S=STY(sid),X=S.draw?S.draw({SV,GL,G,GD,CY,DK,PL,ACD,ACT,o,motors}):{};
   const L=(id,b)=>`<g id="r-${id}" class="rp ${on(id)?'on':'off'}"><title>${PN[id].name}</title>${b}</g>`;
-  const W=[110,290],FX=252,FY=172;
+  const W=[110,290],[FX,FY]=S.fly;
   return [
    `<ellipse cx="200" cy="394" rx="190" ry="6" fill="#000" opacity=".35"/><path d="M8 392h384" stroke="#2c4a50" stroke-width="2"/>`,
    L('chain',`<rect x="110" y="338" width="180" height="28" rx="14" fill="none" stroke="#56686e" stroke-width="6" stroke-dasharray="5 2"/>`),
-   L('slide',`<rect x="318" y="${240-liftH}" width="12" height="${liftH}" rx="2" fill="${G}" stroke="${GD}" stroke-width="2"/><rect x="330" y="${252-liftH}" width="12" height="${liftH-12}" rx="2" fill="${SV}" stroke="${GD}" stroke-width="2"/><path d="M336 ${252-liftH}v-10h10" fill="none" stroke="${GD}" stroke-width="4" stroke-linecap="round"/>`),
+   L('slide',X.slide??`<rect x="318" y="${240-liftH}" width="12" height="${liftH}" rx="2" fill="${G}" stroke="${GD}" stroke-width="2"/><rect x="330" y="${252-liftH}" width="12" height="${liftH-12}" rx="2" fill="${SV}" stroke="${GD}" stroke-width="2"/><path d="M336 ${252-liftH}v-10h10" fill="none" stroke="${GD}" stroke-width="4" stroke-linecap="round"/>`),
+
    L('pulley',`<path d="M48 338L150 252" stroke="${GL}" stroke-width="7" stroke-linecap="round"/><path d="M42 352L92 316" stroke="${DK}" stroke-width="3"/><circle cx="92" cy="316" r="6" fill="${GL}" stroke="${GD}" stroke-width="2"/><g id="roll"><circle cx="40" cy="352" r="17" fill="${DK}"/>${[0,1,2,3,4,5].map(i=>`<rect x="37" y="332" width="6" height="12" rx="3" fill="${CY}" transform="rotate(${i*60} 40 352)"/>`).join('')}<circle cx="40" cy="352" r="5" fill="${GL}"/></g>`),
    L('standoff',`<rect x="74" y="240" width="252" height="12" rx="3" fill="${SV}" stroke="${GD}" stroke-width="2"/>`+[92,300,196,144,248].slice(0,nStand).map(x=>`<rect x="${x}" y="252" width="11" height="48" fill="${GL}" stroke="${GD}" stroke-width="2"/><path d="M${x+3.5} 253v46M${x+7.5} 253v46" stroke="${G}" stroke-width="1.5"/>`).join('')),
    L('uch',`<rect x="64" y="300" width="272" height="30" rx="2" fill="${GL}" stroke="${GD}" stroke-width="3"/><path d="M64 309h272" stroke="${GD}" stroke-width="2"/>`+Array.from({length:11},(_,i)=>`<circle cx="${80+i*24}" cy="319" r="3.5" fill="${GD}"/>`).join('')),
@@ -1639,16 +1709,21 @@ function robotSVG(full){
    L('bearing',[170,230].map(x=>`<circle cx="${x}" cy="319" r="10" fill="${SV}" stroke="${GD}" stroke-width="2"/><circle cx="${x}" cy="319" r="4.5" fill="${DK}"/>`).join('')),
    L('hub',`<rect x="84" y="206" width="76" height="34" rx="4" fill="#26363a" stroke="#3a4a50" stroke-width="2"/><rect x="90" y="212" width="58" height="8" rx="2" fill="${CY}"/>${[92,104,116,128].map(x=>`<rect x="${x}" y="226" width="6" height="9" fill="${G}"/>`).join('')}<circle cx="152" cy="232" r="2.5" fill="#4ade80"/>`),
    L('exp',`<rect x="84" y="172" width="76" height="32" rx="4" fill="#26363a" stroke="#3a4a50" stroke-width="2"/><rect x="90" y="178" width="58" height="8" rx="2" fill="${BL}"/>${[92,104,116,128].map(x=>`<rect x="${x}" y="191" width="6" height="9" fill="${G}"/>`).join('')}<path d="M122 204v4" stroke="${YL}" stroke-width="3"/>`),
-   L('gear',`<rect x="196" y="228" width="112" height="12" rx="2" fill="${GL}" stroke="${GD}" stroke-width="2"/><path d="M198 234h108" stroke="${GD}" stroke-width="4" stroke-dasharray="3 3"/><path d="${gearPath(206,222,9,7,8,3)}" fill="${G}" stroke="${GD}" stroke-width="1.5" fill-rule="evenodd"/>`),
-   L('motor',`<path d="M206 228V160l26-26h70v94z" fill="${PL}" stroke="${GD}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="222" cy="206" r="6" fill="#bfcace"/><circle cx="288" cy="210" r="7" fill="#bfcace"/>`+Array.from({length:motors},(_,i)=>`<circle cx="${290-i*2}" cy="${152+i*28}" r="12" fill="#3a4a50" stroke="#56686e" stroke-width="2"/><circle cx="${290-i*2}" cy="${152+i*28}" r="5" fill="${CY}"/>`).join('')),
-   L('sonic',`<g id="fly"><circle cx="${FX}" cy="${FY}" r="25" fill="${DK}" stroke="#3a4a50" stroke-width="2"/><circle cx="${FX}" cy="${FY}" r="21" fill="none" stroke="${CY}" stroke-width="4" stroke-dasharray="7 5"/><circle cx="${FX}" cy="${FY}" r="11" fill="${SV}" stroke="${GD}" stroke-width="1.5"/>${[0,1,2,3].map(i=>{const a=i*Math.PI/2+Math.PI/4;return `<circle cx="${(FX+7*Math.cos(a)).toFixed(1)}" cy="${(FY+7*Math.sin(a)).toFixed(1)}" r="1.8" fill="${GD}"/>`}).join('')}</g>`),
-   L('cam',`<rect x="276" y="118" width="32" height="18" rx="3" fill="#26363a" stroke="#3a4a50" stroke-width="2"/><circle cx="282" cy="127" r="5" fill="${BL}" stroke="${GL}" stroke-width="1.5"/><path d="M292 136v-2" stroke="${GD}" stroke-width="4"/><circle cx="302" cy="123" r="1.8" fill="${RD}"/>`),
+   L('gear',X.gear??`<rect x="196" y="228" width="112" height="12" rx="2" fill="${GL}" stroke="${GD}" stroke-width="2"/><path d="M198 234h108" stroke="${GD}" stroke-width="4" stroke-dasharray="3 3"/><path d="${gearPath(206,222,9,7,8,3)}" fill="${G}" stroke="${GD}" stroke-width="1.5" fill-rule="evenodd"/>`),
+
+   L('motor',X.motor??`<path d="M206 228V160l26-26h70v94z" fill="${PL}" stroke="${GD}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="222" cy="206" r="6" fill="#bfcace"/><circle cx="288" cy="210" r="7" fill="#bfcace"/>`+Array.from({length:motors},(_,i)=>`<circle cx="${290-i*2}" cy="${152+i*28}" r="12" fill="#3a4a50" stroke="#56686e" stroke-width="2"/><circle cx="${290-i*2}" cy="${152+i*28}" r="5" fill="${CY}"/>`).join('')),
+   L('sonic',X.sonic??`<g id="fly"><circle cx="${FX}" cy="${FY}" r="25" fill="${DK}" stroke="#3a4a50" stroke-width="2"/><circle cx="${FX}" cy="${FY}" r="21" fill="none" stroke="${CY}" stroke-width="4" stroke-dasharray="7 5"/><circle cx="${FX}" cy="${FY}" r="11" fill="${SV}" stroke="${GD}" stroke-width="1.5"/>${[0,1,2,3].map(i=>{const a=i*Math.PI/2+Math.PI/4;return `<circle cx="${(FX+7*Math.cos(a)).toFixed(1)}" cy="${(FY+7*Math.sin(a)).toFixed(1)}" r="1.8" fill="${GD}"/>`}).join('')}</g>`),
+
+
+   L('cam',`<g transform="translate(${S.cam})"><rect x="276" y="118" width="32" height="18" rx="3" fill="#26363a" stroke="#3a4a50" stroke-width="2"/><circle cx="282" cy="127" r="5" fill="${BL}" stroke="${GL}" stroke-width="1.5"/><path d="M292 136v-2" stroke="${GD}" stroke-width="4"/><circle cx="302" cy="123" r="1.8" fill="${RD}"/></g>`),
    L('odo',`<rect x="190" y="328" width="20" height="30" rx="3" fill="${BL}"/><circle cx="200" cy="376" r="14" fill="${DK}" stroke="#3a4a50" stroke-width="2"/><circle cx="200" cy="376" r="5" fill="${GL}"/><rect x="196" y="354" width="8" height="12" fill="${BL}"/>`),
    L('mec',W.map((x,j)=>`<g id="wl${j}"><circle cx="${x}" cy="352" r="37" fill="${DK}" stroke="#3a4a50" stroke-width="2"/>`+Array.from({length:10},(_,i)=>`<rect x="${x-4}" y="317" width="8" height="15" rx="3" fill="${CY}" transform="rotate(${i*36} ${x} 352) rotate(40 ${x} 324)"/>`).join('')+`<circle cx="${x}" cy="352" r="15" fill="${GL}"/>`+[0,1,2,3].map(i=>{const a=i*Math.PI/2+Math.PI/4;return `<circle cx="${(x+9*Math.cos(a)).toFixed(1)}" cy="${(352+9*Math.sin(a)).toFixed(1)}" r="2.2" fill="${GD}"/>`}).join('')+`</g>`).join('')),
    L('hex',[...W.map(x=>[x,352,7]),[FX,FY,4.5]].map(([x,y,r])=>`<polygon points="${hexPts(x,y,r)}" fill="${DK}" stroke="${G}" stroke-width="1.5"/>`).join('')),
-   L('servo',`<rect x="256" y="200" width="26" height="20" rx="3" fill="${DK}"/><circle cx="264" cy="206" r="3.5" fill="${WH}"/><path d="M264 206L292 150" stroke="${G}" stroke-width="3"/><path d="M292 152Q262 118 214 134" fill="none" stroke="${GL}" stroke-width="9" stroke-linecap="round"/>`),
-   L('hinge',`<circle cx="292" cy="152" r="7" fill="${G}" stroke="${GD}" stroke-width="2"/><rect x="286" y="158" width="12" height="8" rx="2" fill="${GL}" stroke="${GD}" stroke-width="1.5"/>`),
-   L('printer',`<rect x="152" y="303" width="96" height="24" rx="3" fill="${CY}" stroke="${ACD}" stroke-width="2"/><text x="200" y="320" text-anchor="middle" style="font-family:var(--hf)" font-weight="700" font-size="15" fill="${ACT}">${esc(teamNum())}</text><path d="M18 340A24 24 0 0 1 60 330" fill="none" stroke="${CY}" stroke-width="5" stroke-linecap="round"/><path d="M208 132l8-6" stroke="${CY}" stroke-width="5" stroke-linecap="round"/>`),
+   L('servo',X.servo??`<rect x="256" y="200" width="26" height="20" rx="3" fill="${DK}"/><circle cx="264" cy="206" r="3.5" fill="${WH}"/><path d="M264 206L292 150" stroke="${G}" stroke-width="3"/><path d="M292 152Q262 118 214 134" fill="none" stroke="${GL}" stroke-width="9" stroke-linecap="round"/>`),
+
+   L('hinge',X.hinge??`<circle cx="292" cy="152" r="7" fill="${G}" stroke="${GD}" stroke-width="2"/><rect x="286" y="158" width="12" height="8" rx="2" fill="${GL}" stroke="${GD}" stroke-width="1.5"/>`),
+
+   L('printer',`<rect x="152" y="303" width="96" height="24" rx="3" fill="${CY}" stroke="${ACD}" stroke-width="2"/><text x="200" y="320" text-anchor="middle" style="font-family:var(--hf)" font-weight="700" font-size="15" fill="${ACT}">${esc(teamNum())}</text><path d="M18 340A24 24 0 0 1 60 330" fill="none" stroke="${CY}" stroke-width="5" stroke-linecap="round"/>${S.id==='bio'?`<path d="M208 132l8-6" stroke="${CY}" stroke-width="5" stroke-linecap="round"/>`:S.id==='dec'?`<path d="M290 124l8 6" stroke="${CY}" stroke-width="5" stroke-linecap="round"/>`:''}`),
    L('crew',[[352,RD],[371,CY],[390,BL]].slice(0,crew).map(([x,c])=>`<circle cx="${x}" cy="350" r="7" fill="${c}"/><path d="M${x-9} 392v-22a9 9 0 0 1 18 0v22z" fill="${c}"/>`).join('')),
    `<g id="balls"></g>`
   ].join('');
@@ -1661,34 +1736,35 @@ function cacheRobot(){rEls={fly:$('fly'),roll:$('roll'),w0:$('wl0'),w1:$('wl1'),
 function canShoot(){return own('sonic')>0}
 function shoot(){if(still||!canShoot())return;const now=performance.now();if(now-lastShot<110)return;lastShot=now;
   st.shots=(st.shots||0)+1;
-  balls.push({x:212,y:132,vx:-150-Math.random()*60,vy:-230-Math.random()*60,...(st.shots%2?{c:'#ffd23f',r:5}:{c:NECTAR[Math.random()<.5?0:1],r:7})})}
+  balls.push(STY().shot())}
 function robotAnim(dt){
   if(!rEls.balls||!rEls.balls.isConnected)cacheRobot();
   const p=pps(),spd=Math.log10(1+p);
   rAng+=dt;
   const set=(el,a,cx,cy)=>el&&el.setAttribute('transform',`rotate(${(a%360).toFixed(1)} ${cx} ${cy})`);
-  if(own('sonic'))set(rEls.fly,-rAng*(200+spd*90),252,172);
+  if(own('sonic')){const [fx,fy]=STY().fly;set(rEls.fly,-rAng*(200+spd*90),fx,fy)}
   if(own('pulley'))set(rEls.roll,-rAng*(140+spd*40),40,352);
   if(own('mec')){const a=-rAng*(20+spd*12);set(rEls.w0,a,110,352);set(rEls.w1,a,290,352)}
   if(canShoot()){shootAcc+=dt*Math.min(3,.25*spd);while(shootAcc>=1){shootAcc--;shoot()}}
   balls=balls.filter(b=>{b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=420*dt;return b.x>-20&&b.y<420});
-  if(rEls.balls)rEls.balls.innerHTML=balls.map(b=>`<circle cx="${b.x.toFixed(1)}" cy="${b.y.toFixed(1)}" r="${b.r}" fill="${b.c}" stroke="#0f1e22" stroke-width="1.5"/>`).join('');
+  if(rEls.balls)rEls.balls.innerHTML=balls.map(pieceSVG).join('');
 }
 let robotKey='',robotOn=null;
 function renderRobot(){
-  const k=[st.season,JSON.stringify(st.paint),...PARTS.map(p=>{const n=own(p.id);return n?Math.min(n,200)>>2|1:0})].join();
+  const k=[st.season,st.style,JSON.stringify(st.paint),...PARTS.map(p=>{const n=own(p.id);return n?Math.min(n,200)>>2|1:0})].join();
   if(k===robotKey)return;robotKey=k;
   $('rsvg').innerHTML=robotSVG();cacheRobot();
   const now=new Set(PARTS.filter(p=>own(p.id)>0).map(p=>p.id));
   if(robotOn)now.forEach(id=>{if(!robotOn.has(id)){const g=$('r-'+id);g.classList.add('new');setTimeout(()=>g.classList.remove('new'),700)}});
   robotOn=now;
+  if(!$('rlast').dataset.p)$('rlast').textContent=`Every part you buy gets bolted on here. ${STY().hint}`;
   $('rcount').textContent=`${now.size} of ${PARTS.length} parts installed`;
   $('rname').textContent=st.paint.num?`Robot ${st.paint.num}`:'Your robot';
   $('pips').innerHTML=PARTS.map(p=>`<i class="${now.has(p.id)?'on':''}" title="${p.name}"></i>`).join('');
 }
 function robotFlash(p){renderRobot();const g=$('r-'+p.id);if(!g)return;
   if(!g.classList.contains('new')){g.classList.add('flash');setTimeout(()=>g.classList.remove('flash'),350)}
-  $('rlast').innerHTML=`Just installed: <b>${p.name}</b> · ${own(p.id)} on the robot`}
+  $('rlast').dataset.p=1;$('rlast').innerHTML=`Just installed: <b>${p.name}</b> · ${own(p.id)} on the robot`}
 // ---------- loop ----------
 let lastSeason='';
 let achAcc=0,autoAcc=0,autoPop=0,autoSum=0,statAcc=9;
@@ -1740,7 +1816,7 @@ function tick(dt){
   renderUps();renderRobot();renderCog();renderCfgBtn();renderTeam();renderShBtn();if(gsOn)renderShop();
   if($('cfg').classList.contains('on')){const l=cfgLine();if($('cfgLine').textContent!==l){const sw=st.cfg.swaps;if(sw!==+$('cfgLine').dataset.sw){$('cfgLine').dataset.sw=sw;renderCfg()}else $('cfgLine').textContent=l}}
   if(labOpen()&&!st.flags.labSeen){st.flags.labSeen=1;if(st.ltime>5){toast('Research Lab unlocked! Open the Lab tab.');snd.chime()}}
-  $('rshots').innerHTML=own('sonic')?` · <b>${fmt(st.shots||0)}</b> pollen and nectar launched`:'';
+  $('rshots').innerHTML=own('sonic')?` · <b>${fmt(st.shots||0)}</b> ${STY().piece} ${STY().verb}`:'';
 }
 let lastT=performance.now(),rot=0,kick=0,acc=0;
 // falling hardware: spawn rate grows with the square root of parts owned
@@ -1988,20 +2064,17 @@ addEventListener('scroll',navMark,{passive:true});navMark();
 let gift=0;if(!st.flags.sog){st.flags.sog=1;gift=Math.min(st.gold||0,150);if(gift){st.shards=(st.shards||0)+gift;st.shardsAll=(st.shardsAll||0)+gift}}
 
 // ---------- what's new (shown once per update) ----------
-const UPDATE={id:'shards-of-gold',name:'Shards of Gold',tag:'The golden update',
+const UPDATE={id:'good-ol-seasons',name:'The Good Ol\' Seasons',tag:'Build your robot for any FTC season, old or new',
  lines:[['new','What it adds',[
-   'Golden shards: a new currency. Every golden cog you catch drops 2.',
-   'The Shard Shop: 10 permanent upgrades with 5 tiers each. They never reset, not even when you start a new season.',
-   'Open the Shard Shop with the gold button next to Awards and Stats. It slides over the upgrades on a computer and over the whole screen on a phone.',
-   'Phones get a navigation bar at the bottom to jump between the cog, the robot and the upgrades.',
-   'Two new achievements: Shiny Things and Solid Gold.',
-   'Update notes like this one, so you always know what changed.']],
+   'Robot styles: rebuild your robot for one of five FTC seasons with the new Style button next to Paint.',
+   'BioBuzz launches pollen and nectar, DECODE fires purple and green artifacts, INTO THE DEEP scores samples with slides and a claw, CENTERSTAGE places pixels with angled slides, and POWER PLAY stacks cones with a lift on a turret.',
+   'Each style draws its own mechanism and scores its own game pieces. Your paint colors work on every style.',
+   'New achievement: Fresh Look, for trying a different season.']],
   ['bal','Balance changes',[
-   'Completed sponsor contracts now also pay 3 golden shards.',
-   'Two new achievements means two more chances at the +1% production bonus.']],
-  ['fix','Also fixed',[
-   'Offline earnings now count when your phone wakes the app from the background.',
-   'Contracts no longer silently fail when you start a new season.']]]};
+   'None. Styles are only for looks, so every style earns exactly the same.']],
+  ['fix','Also changed',[
+   'The subtitle now reads "An FTC fan game".',
+   'Game piece achievements, stats and contracts now use the pieces your robot style scores.']]]};
 function showNews(){const U=UPDATE;
   $('wnHead').innerHTML=`<svg class="big" viewBox="0 0 64 64" aria-hidden="true">${ICON.shard.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg><small>New update</small><h2>${U.name}</h2><p>${U.tag}</p>`;
   $('wnBody').innerHTML=(gift?`<h3><span class="t-gift">GIFT</span>Welcome bonus</h3><ul><li>You caught ${gift} golden cog${gift>1?'s':''} before shards existed, so here ${gift>1?'are':'is'} <strong>${gift} golden shard${gift>1?'s':''}</strong> to start shopping.</li></ul>`:'')+
@@ -2017,8 +2090,17 @@ let newsPending=false;
 function maybeNews(){let seen='';try{seen=localStorage.getItem('cog-update-seen')||''}catch(e){}if(seen===UPDATE.id)return;
   if(!(st.life>0)&&!gift){try{localStorage.setItem('cog-update-seen',UPDATE.id)}catch(e){}return}
   if(awayRep||$('away').classList.contains('on'))newsPending=true;else setTimeout(showNews,500)}
+
+// robot style picker
+function renderStyles(){$('styleGrid').innerHTML=STYLES.map(S=>{const cur=S.id===STY().id;
+  return `<button class="stc${cur?' cur':''}" data-s="${S.id}" aria-pressed="${cur}"><svg viewBox="0 0 400 400" aria-hidden="true">${robotSVG(true,S.id).replace(/ id="[^"]*"/g,'')}</svg><small>${cur?'Your robot · ':''}${S.kind}</small><b>${S.name}</b><span>${S.desc}</span></button>`}).join('');
+  $('styleGrid').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const id=b.dataset.s;if(id===STY().id)return;
+    st.style=id;st.flags.style=1;balls=[];robotKey='';renderRobot();renderStyles();snd.clank();toast(`Robot rebuilt for ${STY().name}.`);tick(0)})}
+$('styleBtn').onclick=()=>{renderStyles();$('styles').classList.add('on');$('stylesX').focus()};
+$('stylesX').onclick=()=>$('styles').classList.remove('on');
+$('styles').onclick=e=>{if(e.target===$('styles'))$('styles').classList.remove('on')};
 function peek(i){if(i===slot)return st;try{return JSON.parse(localStorage.getItem(SLOT_KEYS[i]))}catch(e){return null}}
-function renderStart(){const t=st.team;$('sTitle').textContent=t||'Cog Clicker';$('sTag').textContent=t?'Cog Clicker · an FTC BioBuzz fan game':'An FTC BioBuzz fan game';
+function renderStart(){const t=st.team;$('sTitle').textContent=t||'Cog Clicker';$('sTag').textContent=t?'Cog Clicker · an FTC fan game':'An FTC fan game';
   $('sCog').innerHTML=cogIcon(skinNow());const played=(st.life||0)>0;$('sPlay').textContent=played?'Continue':'Start';
   $('sFoot').textContent=`Save slot ${slot+1}`+(played?` · season ${st.season} · ${fmt(st.pts)} points`:' · new game')}
 function renderSlots(){save();
