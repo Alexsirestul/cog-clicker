@@ -140,6 +140,7 @@ background-image:radial-gradient(circle at 50% 55%,rgba(255,255,255,.28),transpa
 #goal .gs.ok{background:#0f1e22;color:#8ff0fa}#goal .gs.no{opacity:.65}
 .bf.bad{background:linear-gradient(90deg,#ff8f8f var(--p),#ffd6d6 var(--p))}
 .pop.auto{font-size:17px;opacity:.85}
+.pop.gold{color:#ffe27a;font-size:20px;text-shadow:0 2px 0 #8a5a00,0 0 8px rgba(0,0,0,.4)}
 .pop.crit{color:#ffd23f;font-size:30px}
 #cogWrap>#cog,#combo{grid-area:1/1}
 #combo{width:min(calc(74% + 34px),374px);aspect-ratio:1;pointer-events:none;transform:rotate(-90deg);opacity:0;transition:opacity .3s}
@@ -454,6 +455,70 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
 #season .btn.warn{background:#ffd23f}
 @media(max-width:520px){#stats{grid-template-columns:repeat(2,minmax(0,1fr))}.part .ds{font-size:12px}#tsvg .lbl{display:none}}
 @media(prefers-reduced-motion:reduce){.pop,#gold,.spk,.ring{animation:none}.pop,.spk,.ring{display:none}}
+/* ---------- shard shop ---------- */
+#gshop{position:fixed;top:0;bottom:0;right:0;left:0;z-index:11;transform:translateX(104%);transition:transform .38s cubic-bezier(.2,.8,.2,1);visibility:hidden;
+ background-color:#ffcf3f;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0 34V66' fill='none' stroke='%23b8860b' stroke-opacity='.55' stroke-width='2'/%3E%3C/svg%3E"),linear-gradient(160deg,#ffe27a,#f5b70f 60%,#e09a00);
+ color:#3a2600;overflow-y:auto;padding:22px clamp(14px,2.6vw,30px) 40px;box-shadow:-12px 0 30px rgba(0,0,0,.25)}
+#gshop.on{transform:none;visibility:visible}
+#gshop .gh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+#gshop .gh h2{margin:0;font-size:24px;flex:1;color:#3a2600;text-shadow:0 2px 0 rgba(255,255,255,.45)}
+#gshop .gh svg{width:42px;height:42px;flex:none;animation:gspin 6s linear infinite}
+@keyframes gspin{to{transform:rotate(360deg)}}
+#gshop .x{width:44px;height:44px;border-radius:12px;border:0;background:rgba(58,38,0,.14);color:#3a2600;font-size:24px;cursor:pointer}
+#gshop .bal{display:inline-flex;align-items:center;gap:8px;background:#3a2600;color:#ffe27a;border-radius:999px;padding:6px 14px 6px 8px;font-family:var(--hf);font-size:18px;margin:4px 0 8px}
+#gshop .bal svg{width:24px;height:24px}
+#gshop .gp{margin:0 0 14px;font-size:14px;max-width:60ch;color:#4a3300}
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.gc{background:rgba(255,250,232,.93);border:2px solid #c99700;border-radius:16px;padding:12px;display:grid;grid-template-columns:52px 1fr;gap:4px 12px;align-items:start;box-shadow:0 3px 0 #b8860b}
+.gc.max{background:linear-gradient(150deg,#fff6c8,#ffe27a);border-color:#8a5a00}
+.gc .gi{grid-row:span 3;width:52px;height:52px;border-radius:12px;background:#fff3c4;display:grid;place-items:center}
+.gc .gi svg{width:40px;height:40px}
+.gc b{font-size:15px;line-height:1.2;color:#3a2600}
+.gc .gd{font-size:13px;color:#5a4200;line-height:1.35}
+.gc .gt{display:flex;gap:4px;margin:4px 0 2px}
+.gc .gt i{width:16px;height:18px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#e8d9a8}
+.gc .gt i.on{background:linear-gradient(#ffd23f,#d99a00)}
+.gc button{grid-column:1/-1;min-height:44px;border-radius:10px;border:0;background:#3a2600;color:#ffe27a;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:6px}
+.gc button svg{width:20px;height:20px}
+.gc button:disabled{background:#cdb77a;color:#6b5420;cursor:default}
+.gc button.no:not(:disabled){background:#7a6233;color:#f3e3b0}
+#shBtn{background:linear-gradient(160deg,#ffe27a,#f5b70f)!important;color:#3a2600!important}
+#shBtn svg{width:20px;height:20px}
+/* ---------- phone navigation ---------- */
+#mnav{display:none}
+@media(max-width:859px){
+ #mnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:12;background:rgba(15,30,34,.96);backdrop-filter:blur(8px);padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:4px;border-top:2px solid #24363a}
+ #mnav button{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:#93a8ad;font-size:11px;font-weight:600;min-height:52px;border-radius:10px;cursor:pointer;padding:4px 0}
+ #mnav button svg{width:24px;height:24px}
+ #mnav button.on{color:#fff;background:#1c2c30}
+ #mnav button.on svg{color:#21c3d4}
+ #mnav #nvShard svg{color:#ffd23f}
+ #mnav #nvShard.on{background:#3a2600;color:#ffe27a}
+ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+ #toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+ #gshop{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+}
+/* ---------- what's new ---------- */
+#wn .box{position:relative;overflow:hidden;padding:0;width:min(100%,520px);border-radius:20px;background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#wn .wh{position:relative;padding:26px 22px 20px;text-align:center;color:#3a2600;
+ background-color:#ffcf3f;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0 34V66' fill='none' stroke='%23b8860b' stroke-opacity='.55' stroke-width='2'/%3E%3C/svg%3E"),linear-gradient(160deg,#ffe27a,#f5b70f 60%,#e09a00)}
+#wn .wh small{display:inline-block;background:#3a2600;color:#ffe27a;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+#wn .wh h2{font-size:clamp(26px,7vw,38px);margin:10px 0 2px;line-height:1.05;text-shadow:0 3px 0 rgba(255,255,255,.5)}
+#wn .wh p{margin:4px 0 0;font-weight:600;font-size:15px}
+#wn .wh svg.big{width:76px;height:76px;animation:wbob 2.4s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(120,70,0,.35))}
+@keyframes wbob{50%{transform:translateY(-8px) rotate(14deg)}}
+#wn .wb{padding:16px 22px 22px;max-height:min(52vh,460px);overflow-y:auto}
+#wn h3{display:flex;align-items:center;gap:8px;font-size:15px;margin:14px 0 6px}
+#wn h3:first-child{margin-top:0}
+#wn h3 span{font-size:11px;padding:3px 8px;border-radius:6px;color:#fff;letter-spacing:.06em}
+#wn .t-new{background:#1a9c55}#wn .t-bal{background:#c8952f}#wn .t-fix{background:#1b5fc4}#wn .t-gift{background:#d7263d}
+#wn ul{margin:0;padding-left:20px;font-size:14px;line-height:1.45}
+#wn li{margin:4px 0}
+#wn .go{display:block;width:calc(100% - 44px);margin:0 22px 22px;min-height:50px;border:0;border-radius:14px;background:linear-gradient(160deg,#ffe27a,#f0b400);color:#3a2600;font-family:var(--hf);font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 4px 0 #b8860b}
+#wn .go:active{transform:translateY(2px);box-shadow:0 2px 0 #b8860b}
+#wn .cf{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:cfall linear forwards;z-index:2}
+@keyframes cfall{to{transform:translateY(var(--d)) rotate(var(--r));opacity:.2}}
+@media (prefers-reduced-motion:reduce){#gshop,#gshop .gh svg,#wn .wh svg.big{animation:none;transition:none}#wn .cf{display:none}}
 </style>
 </head>
 <body>
@@ -494,7 +559,7 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
   </div>
 
   <section id="shop">
-    <div class="hd"><h2>Upgrades<small id="upCount"></small></h2><span class="hbtn"><button id="awBtn"></button><button id="stBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>Stats</button></span></div>
+    <div class="hd"><h2>Upgrades<small id="upCount"></small></h2><span class="hbtn"><button id="shBtn"></button><button id="awBtn"></button><button id="stBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>Stats</button></span></div>
     <div id="ups"></div>
     <div class="uprow"><button id="upMore" class="lnk" hidden></button><button id="upAll" class="lnk"></button></div>
     <div id="upInfo"></div>
@@ -519,6 +584,24 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
     </footer>
   </section>
 </main>
+<aside id="gshop" aria-label="Shard Shop" aria-hidden="true">
+  <div class="gh"><span id="gsIco"></span><h2>Shard Shop</h2><button class="x" id="gsX" aria-label="Close the Shard Shop">×</button></div>
+  <div class="bal" id="gsBal"></div>
+  <p class="gp">Catch golden cogs and finish sponsor contracts to collect golden shards. Shard upgrades are permanent: they stay through every new season.</p>
+  <div class="gcards" id="gsCards"></div>
+</aside>
+<nav id="mnav" aria-label="Sections">
+  <button id="nvCog" data-go="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2l2 3 3.5-.9.4 3.6 3.3 1.5-1.6 3.2 1.6 3.2-3.3 1.5-.4 3.6L14 19l-2 3-2-3-3.5.9-.4-3.6-3.3-1.5L4.4 12 2.8 8.8l3.3-1.5.4-3.6L10 5z"/><circle cx="12" cy="12" r="3.2"/></svg>Cog</button>
+  <button id="nvRobot" data-go="robot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="8" width="16" height="10" rx="2"/><path d="M12 8V4M9 13h.01M15 13h.01"/><circle cx="12" cy="3" r="1"/><path d="M7 21h10"/></svg>Robot</button>
+  <button id="nvShop" data-go="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h16v6H4zM4 14h7v6H4zM15 14h5v6h-5z"/></svg>Upgrades</button>
+  <button id="nvShard"><svg viewBox="0 0 24 24" fill="currentColor" stroke="#8a5a00" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7z"/></svg>Shards</button>
+</nav>
+<div id="wn" class="ov" role="dialog" aria-label="What's new"><div class="box">
+  <div class="wh" id="wnHead"></div>
+  <div class="wb" id="wnBody"></div>
+  <button class="go" id="wnGo">Let's go!</button>
+</div></div>
+
 
 <div id="tree" class="ov" role="dialog" aria-label="Skill tree"><div class="box dkbox">
   <header><div><h2>Skill tree</h2><div class="tro" id="troLine"></div></div><button class="x" id="treeX" aria-label="Close skill tree">×</button></header>
@@ -586,6 +669,8 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
   <h3>Look</h3>
   <p class="empty" style="margin:0">Background color</p><div class="bgs" id="bgs" role="group" aria-label="Background color"></div>
   <label class="ck"><input type="checkbox" id="pixFont"> Pixel font for titles and numbers</label>
+  <h3>Updates</h3>
+  <button class="btn" id="wnOpen">See what's new</button>
   <h3>Save code</h3>
   <p class="empty">Copy this code to back up your game or move it to another device or browser.</p>
   <textarea id="saveOut" readonly rows="3" aria-label="Your save code"></textarea>
@@ -661,6 +746,7 @@ const GOLD=`<svg viewBox="0 0 100 100"><path d="${gearPath(50,50,48,38,10,12)}" 
 const G='#8a99a0',GL='#c9d3d6',GD='#4a5a60',DK='#1b2a2e',CY='#21c3d4',BL='#1b5fc4',RD='#d7263d',YL='#ffd23f',WH='#fff',SV='#e8eef0';
 const sv=b=>`<svg viewBox="0 0 64 64">${b}</svg>`;
 const ICON={
+ shard:sv(`<path d="M32 3l25 14.5v29L32 61 7 46.5v-29z" fill="#ffd23f" stroke="#8a5a00" stroke-width="3" stroke-linejoin="round"/><path d="M32 14l15 8.7v18.6L32 50l-15-8.7V22.7z" fill="#fff3a6"/><path d="M32 3v11M57 17.5l-10 5.2M57 46.5l-10-5.2M32 61V50M7 46.5l10-5.2M7 17.5l10 5.2" stroke="#c8952f" stroke-width="2.2"/><path d="M24 24l6-3" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`),
  // parts
  standoff:sv(`<path d="M20 12l6-6h12l6 6-6 6H26z" fill="${SV}" stroke="${GD}" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="32" cy="12" rx="4" ry="2.6" fill="${DK}"/><path d="M20 12v42l6 6V18z" fill="${G}" stroke="${GD}" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 18h12v42H26z" fill="${GL}" stroke="${GD}" stroke-width="2.5" stroke-linejoin="round"/><path d="M38 18l6-6v42l-6 6z" fill="#6d7c82" stroke="${GD}" stroke-width="2.5" stroke-linejoin="round"/><path d="M29 22v34" stroke="#fff" stroke-width="2" opacity=".6"/>`),
  spacer:sv(`<ellipse cx="32" cy="44" rx="22" ry="10" fill="${G}" stroke="${GD}" stroke-width="3"/><ellipse cx="32" cy="36" rx="22" ry="10" fill="${SV}" stroke="${GD}" stroke-width="3"/><ellipse cx="32" cy="36" rx="8" ry="3.5" fill="${GD}"/><ellipse cx="32" cy="22" rx="16" ry="7" fill="${CY}" stroke="${GD}" stroke-width="3"/><ellipse cx="32" cy="22" rx="6" ry="2.5" fill="${GD}"/>`),
@@ -910,6 +996,8 @@ A('tools','Fully Stocked','Own every tool in the Toolbox.','toolbox',()=>st.tool
 [[100,'First Shot'],[1000,'Sharpshooter'],[1e4,'Pollen Cannon'],[1e5,'Field Flooder']].forEach(([n,nm],i)=>A('shot'+i,nm,`Launch ${fmt(n)} pollen and nectar.`,'sonic',()=>(st.shots||0)>=n));
 [[1,'Challenge Accepted'],[5,'Overachiever']].forEach(([n,nm],i)=>A('goal'+i,nm,`Complete ${n} season goal${n>1?'s':''}.`,'grant',()=>st.goals>=n));
 A('tree','Skill Tree Topped','Unlock every skill in the skill tree.','bee',()=>st.skills.length>=SK.length);
+A('shard1','Shiny Things','Buy your first upgrade in the Shard Shop.','shard',()=>Object.keys(st.shop||{}).length>0);
+A('shard5','Solid Gold','Max out an upgrade in the Shard Shop.','shard',()=>Object.values(st.shop||{}).some(t=>t>=5));
 A('stack3','Frenzy Stack','Have three golden cog boosts running at once.','star',()=>st.flags.stack);
 A('pen','Penalty Box','Get hit by a Penalty cog.','hang',()=>st.flags.pen);
 A('night','Night Shift','Come back to more than an hour of offline earnings.','odo',()=>st.flags.night);
@@ -951,7 +1039,7 @@ const SEASON_REQ=1e11;
 const SLOT_KEYS=['ftc-cog-clicker-v1','ftc-cog-clicker-s2','ftc-cog-clicker-s3'];
 let slot=0;try{slot=+localStorage.getItem('cog-slot')||0}catch(e){}if(!(slot>=0&&slot<3))slot=0;
 const KEY=SLOT_KEYS[slot];
-const fresh=()=>({pts:0,total:0,life:0,clicks:0,lclicks:0,sClick:0,lClick:0,owned:{},ups:[],tools:[],skills:[],trophies:0,btro:0,season:1,gold:0,sGold:0,shots:0,time:0,ltime:0,best:0,ach:[],goals:0,goalState:0,flags:{},cfg:{slots:[null,null,null],swaps:3,swapT:0},lab:{done:[],cur:null,end:0},paint:{},team:'',bench:{build:null,shelf:[]},protos:0,ods:0,deals:0,bought:0,skin:null,skinsGot:[],last:Date.now()});
+const fresh=()=>({pts:0,total:0,life:0,clicks:0,lclicks:0,sClick:0,lClick:0,owned:{},ups:[],tools:[],skills:[],trophies:0,btro:0,season:1,gold:0,sGold:0,shots:0,time:0,ltime:0,best:0,ach:[],goals:0,goalState:0,flags:{},cfg:{slots:[null,null,null],swaps:3,swapT:0},lab:{done:[],cur:null,end:0},paint:{},team:'',bench:{build:null,shelf:[]},protos:0,ods:0,deals:0,bought:0,shards:0,shardsAll:0,shop:{},skin:null,skinsGot:[],last:Date.now()});
 let st=fresh();
 // fill in anything an older or hand-edited save is missing, so the game never trips over it
 function fixSave(o){const f=fresh();for(const k in f){const d=f[k],v=o[k];
@@ -1012,14 +1100,29 @@ function fxText(f){const o=[];if(f.skin)o.push('Gives your cog a new look.');
   if(f.achp)o.push(`Each achievement gives an extra +${(f.achp*100).toFixed(1).replace('.0','')}% production.`);
   return o.join(' ');
 }
+const G_COST=[10,20,35,60,100];
+const GSHOP=[
+ {id:'gild',name:'Gilded Gears',icon:'gear',tx:t=>`+${pct(.1*t)} production`,fx:t=>({prodx:1+.1*t})},
+ {id:'touch',name:'Golden Touch',icon:'hammer',tx:t=>`+${pct(.25*t)} click earnings`,fx:t=>({clickx:1+.25*t})},
+ {id:'lucky',name:'Lucky Bolt',icon:'star',tx:t=>`golden cogs ${pct(.08*t)} more often`,fx:t=>({gf:1+.08*t})},
+ {id:'shine',name:'Long Shine',icon:'heat',tx:t=>`golden cog effects last ${pct(.1*t)} longer`,fx:t=>({gd:1+.1*t})},
+ {id:'magnet',name:'Shard Magnet',icon:'shard',tx:t=>`+${t*25}% shards from golden cogs`,fx:()=>({})},
+ {id:'disc',name:'Bulk Discount',icon:'money',tx:t=>`parts cost ${2*t}% less`,fx:t=>({pc:1-.02*t})},
+ {id:'kit',name:'Head Start',icon:'toolbox',tx:t=>`start each season with ${15*t} Standoffs, ${10*t} Spacers and ${5*t} U-Channels`,fx:()=>({})},
+ {id:'night',name:'Night Shift',icon:'battery',tx:t=>`+${pct(.2*t)} offline earnings`,fx:t=>({offr:1+.2*t})},
+ {id:'over',name:'Overclock',icon:'motor',tx:t=>`Overdrive lasts ${pct(.1*t)} longer`,fx:t=>({ovd:1+.1*t})},
+ {id:'grant',name:'Research Grant',icon:'flask',tx:t=>`research ${pct(.1*t)} faster`,fx:t=>({labx:1+.1*t})}
+];
+const gTier=id=>(st.shop&&st.shop[id])||0;
 function mods(){
-  const m={click:1,cpct:0,glob:1,part:{},pc:1,uc:1,gf:1,off:0,kit:0,keep:0,tp:.01,prodx:1,auto:0,gd:1,nopen:0,achb:.01,achp:0,clickx:1,crit:0,combo:0,ovd:1,swapf:1,cfgs:0,critx:10,odx:3,labx:1,autox:1};
+  const m={click:1,cpct:0,glob:1,part:{},pc:1,uc:1,gf:1,off:0,kit:0,keep:0,tp:.01,prodx:1,auto:0,gd:1,nopen:0,achb:.01,achp:0,clickx:1,crit:0,combo:0,ovd:1,swapf:1,cfgs:0,critx:10,odx:3,labx:1,autox:1,offr:1};
   const add=f=>{if(f.parts)for(const k in f.parts)m.part[k]=(m.part[k]||1)*f.parts[k];
     if(f.click)m.click*=f.click;if(f.cpct)m.cpct+=f.cpct;if(f.glob)m.glob+=f.glob;if(f.pc)m.pc*=f.pc;if(f.uc)m.uc*=f.uc;if(f.gf)m.gf*=f.gf;
     if(f.off)m.off=1;if(f.kit)m.kit=1;if(f.keep)m.keep=1;if(f.tp)m.tp=f.tp;
     if(f.prodx)m.prodx*=f.prodx;if(f.auto)m.auto+=f.auto;if(f.gd)m.gd*=f.gd;if(f.nopen)m.nopen=1;if(f.achb)m.achb=f.achb;if(f.achp)m.achp+=f.achp;
     if(f.clickx)m.clickx*=f.clickx;if(f.crit)m.crit+=f.crit;if(f.combo)m.combo+=f.combo;if(f.ovd)m.ovd*=f.ovd;if(f.swapf)m.swapf*=f.swapf;if(f.cfgs)m.cfgs=1;
-    if(f.critx)m.critx=Math.max(m.critx,f.critx);if(f.odx)m.odx=Math.max(m.odx,f.odx);if(f.labx)m.labx*=f.labx;if(f.autox)m.autox*=f.autox};
+    if(f.critx)m.critx=Math.max(m.critx,f.critx);if(f.odx)m.odx=Math.max(m.odx,f.odx);if(f.labx)m.labx*=f.labx;if(f.autox)m.autox*=f.autox;if(f.offr)m.offr*=f.offr};
+  GSHOP.forEach(g=>{const t=gTier(g.id);if(t)add(g.fx(t))});
   st.ups.forEach(id=>{const u=UPS.find(x=>x.id===id);if(u)add(u.fx)});
   st.tools.forEach(id=>{const t=TOOLS.find(x=>x.id===id);if(t)add(t.fx)});
   st.skills.forEach(id=>{const s=SK.find(x=>x.id===id);if(s)add(s.fx)});
@@ -1051,7 +1154,7 @@ const trophyGain=()=>Math.max(0,Math.floor(Math.cbrt(st.life/1e9))-st.trophies);
 
 // offline earnings, plus an away report for longer breaks
 let awayRep=null;
-{const real=(Date.now()-st.last)/1000,away=Math.min(real,(M.off?24:8)*3600);const g=basePps()*away*(M.off?1:.5);
+{const real=(Date.now()-st.last)/1000,away=Math.min(real,(M.off?24:8)*3600);const g=basePps()*away*(M.off?1:.5)*M.offr;
   if(away>60&&g>0){earn(g);if(away>3600)st.flags.night=1}
   if(real>=300&&st.ltime>0){const L=st.lab,c=st.cfg,r=L.cur&&LAB.find(x=>x.id===L.cur);
     const sw=c.swaps<3?Math.min(3-c.swaps,Math.floor((Date.now()-c.swapT)/(600000/M.swapf))):0;
@@ -1206,8 +1309,9 @@ $('gold').onclick=()=>{clearTimeout(goldHide);clearInterval(twinkle);sparks(...g
   let r=Math.random()*pool.reduce((a,x)=>a+x.w,0),fx=pool[0];for(const x of pool){if((r-=x.w)<0){fx=x;break}}
   if(fx.bad){st.flags.pen=1;snd.boop()}
   const secs=fx.bad?fx.secs:fx.secs*M.gd;
-  if(fx.id==='check'){const g=Math.min(st.pts*.15,basePps()*900)+13;earn(g);toast(`Sponsor check! +${fmt(g)} points.`)}
-  else{addBuff({...fx,secs});toast(fx.msg)}
+  const sh=shardDrop(2),shT=` +${sh} golden shard${sh>1?'s':''}.`;popAt(...goldCenter(),'+'+sh+' shards','gold');
+  if(fx.id==='check'){const g=Math.min(st.pts*.15,basePps()*900)+13;earn(g);toast(`Sponsor check! +${fmt(g)} points.`+shT)}
+  else{addBuff({...fx,secs});toast(fx.msg+shT)}
   goldT=setTimeout(spawnGold,goldDelay());tick(0)};
 
 // ---------- achievements ----------
@@ -1246,7 +1350,7 @@ function renderStats(){
   const cards=[['Points this season',fmt(st.total)],['Points in total',fmt(st.life)],['Best points per second',fmt(st.best||0)],
    ['Time this season',dur(st.time||0)],['Time played',dur(st.ltime||0)],['Seasons',st.season],
    ['Clicks this season',fmt(st.clicks)],['Clicks in total',fmt(st.lclicks||0)],['Points from clicking',fmt(st.lClick||0)],
-   ['Golden cogs caught',fmt(st.gold||0)],['Pollen and nectar launched',fmt(st.shots||0)],['Trophies',troTotal()],
+   ['Golden cogs caught',fmt(st.gold||0)],['Golden shards earned',fmt(st.shardsAll||0)],['Pollen and nectar launched',fmt(st.shots||0)],['Trophies',troTotal()],
    ['Achievements',`${st.ach.length} of ${ACH.length}`],['Upgrades installed',`${st.ups.length} of ${UPS.length}`],['Season goals done',st.goals||0],['Overdrives',fmt(st.ods||0)],['Research done',`${st.lab.done.length} of ${LAB.length}`],['Contracts completed',st.deals||0],['Prototypes built',st.protos||0]];
   $('statsPane').innerHTML=`<div class="sgrid">${cards.map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>
    <h3>Where your points come from</h3>`+(rows.length?rows.map(({p,v})=>`<div class="brk"><span>${p.name}</span><span class="bt"><i style="width:${Math.max(.5,v/tot*100).toFixed(1)}%"></i></span><span>${(v/tot*100).toFixed(1)}%</span></div>`).join(''):'<p class="empty">Buy a part to start producing points.</p>')}
@@ -1422,7 +1526,7 @@ const pick=a=>{const L=a.filter(x=>!x.ok||x.ok());return L[Math.floor(Math.rando
 function offerDeal(){const d=pick(DEALS).make(),r=pick(DEAL_REWARDS).make();
   deal={...d,rw:r,who:SPONSORS[Math.floor(Math.random()*SPONSORS.length)],st:'offer',exp:now()+45000};snd.chime()}
 function dealDone(won){const d=deal;deal=null;dealT=now()+(150+Math.random()*150)*1000;
-  if(won){d.rw.go();st.deals=(st.deals||0)+1;M=mods();snd.fanfare();toast(`Contract complete! ${d.who} sends ${d.rw.txt}.`);const c=$('deal');sparks(wrap.clientWidth/2,wrap.clientHeight-20,24,140,true)}
+  if(won){d.rw.go();st.deals=(st.deals||0)+1;M=mods();snd.fanfare();shardDrop(3,0);toast(`Contract complete! ${d.who} sends ${d.rw.txt}, plus 3 golden shards.`);const c=$('deal');sparks(wrap.clientWidth/2,wrap.clientHeight-20,24,140,true)}
   else if(won===false){snd.boop();toast(`Contract missed. ${d.who} says maybe next time.`)}}
 function dealTick(){const el=$('deal');
   if(!dealOpen()){el.hidden=true;return}
@@ -1461,7 +1565,7 @@ function showAway(){const a=awayRep;if(!a)return;awayRep=null;
     (a.sw?row('hub',`${a.sw} config swap${a.sw>1?'s':''} recharged`,'Ready to try a new robot setup.'):'')+
     (a.gold>0?row('star',`About ${fmt(a.gold)} golden cog${a.gold>1?'s':''} went uncaught`,'The pit crew is devastated. They only appear while the game is open.'):'');
   $('away').classList.add('on');snd.chime();$('awayGo').focus()}
-const closeAway=()=>$('away').classList.remove('on');
+const closeAway=()=>{$('away').classList.remove('on');if(newsPending){newsPending=false;setTimeout(showNews,300)}};
 $('awayX').onclick=closeAway;$('awayGo').onclick=closeAway;$('away').onclick=e=>{if(e.target===$('away'))closeAway()};$('paintX').onclick=()=>$('paint').classList.remove('on');
 $('paint').onclick=e=>{if(e.target===$('paint'))$('paint').classList.remove('on')};
 
@@ -1507,12 +1611,13 @@ function newSeason(){
   st.trophies+=g;st.season++;st.pts=0;st.total=0;st.clicks=0;st.sClick=0;st.sGold=0;st.time=0;st.goalState=0;st.owned={};st.ups=[];st.tools=keepTools;st.bench={build:null,shelf:[]};
   buffs=[];deal=null;dealKey='';dealT=now()+90000;combo=0;odEnd=0;M=mods();
   if(M.kit)st.owned={standoff:10,spacer:10,uch:10};
+  {const t=gTier('kit');if(t){const o=st.owned;o.standoff=(o.standoff||0)+15*t;o.spacer=(o.spacer||0)+10*t;o.uch=(o.uch||0)+5*t}}
   confirmSeason=false;upKey=null;toolKey='';save();snd.fanfare();drawTree();tick(0);toast(`Season ${st.season} begins with ${troTotal()} trophies.`)}
 function openTree(){confirmSeason=false;$('tree').classList.add('on');drawTree();$('treeX').focus()}
 $('seasonBtn').onclick=openTree;
 $('treeX').onclick=()=>$('tree').classList.remove('on');
 $('tree').onclick=e=>{if(e.target===$('tree'))$('tree').classList.remove('on')};
-addEventListener('keydown',e=>{if(e.key==='Escape'){['tree','dlg','set','cfg','paint','skins','away'].forEach(i=>$(i).classList.remove('on'));closeBook()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){['tree','dlg','set','cfg','paint','skins','away','wn'].forEach(i=>$(i).classList.remove('on'));closeBook();closeShop()}});
 
 
 // ---------- robot build bay ----------
@@ -1588,7 +1693,7 @@ function robotFlash(p){renderRobot();const g=$('r-'+p.id);if(!g)return;
 let lastSeason='';
 let achAcc=0,autoAcc=0,autoPop=0,autoSum=0,statAcc=9;
 let lastWall=Date.now();
-function awayGain(sec){const away=Math.min(sec,(M.off?24:8)*3600),g=basePps()*away*(M.off?1:.5);if(g<=0)return;
+function awayGain(sec){const away=Math.min(sec,(M.off?24:8)*3600),g=basePps()*away*(M.off?1:.5)*M.offr;if(g<=0)return;
   earn(g);if(sec>3600)st.flags.night=1;toast(`While you were away the robot earned ${fmt(g)} points.`)}
 function tick(dt){
   {const w=Date.now(),gap=(w-lastWall)/1000;lastWall=w;if(gap-dt>90)awayGain(gap-dt)}
@@ -1632,7 +1737,7 @@ function tick(dt){
   if(book==='ach')renderAch();
   else if(book==='stats'){statAcc+=dt;if(statAcc>=1||!dt){statAcc=0;renderStats()}}
   renderGoal();
-  renderUps();renderRobot();renderCog();renderCfgBtn();renderTeam();
+  renderUps();renderRobot();renderCog();renderCfgBtn();renderTeam();renderShBtn();if(gsOn)renderShop();
   if($('cfg').classList.contains('on')){const l=cfgLine();if($('cfgLine').textContent!==l){const sw=st.cfg.swaps;if(sw!==+$('cfgLine').dataset.sw){$('cfgLine').dataset.sw=sw;renderCfg()}else $('cfgLine').textContent=l}}
   if(labOpen()&&!st.flags.labSeen){st.flags.labSeen=1;if(st.ltime>5){toast('Research Lab unlocked! Open the Lab tab.');snd.chime()}}
   $('rshots').innerHTML=own('sonic')?` · <b>${fmt(st.shots||0)}</b> pollen and nectar launched`:'';
@@ -1778,7 +1883,7 @@ $('loadSave').onclick=()=>{let o;
   try{o=JSON.parse(decodeURIComponent(escape(atob($('saveIn').value.trim().replace(/^COG1:/,'')))))}catch(e){o=null}
   if(!o||typeof o.owned!=='object'||typeof o.pts!=='number'){snd.boop();toast('That save code doesn\'t look right.');return}
   if(!loadArm){loadArm=true;$('loadSave').textContent='Tap again to replace your game';return}
-  st=fixSave(Object.assign(fresh(),o));M=mods();deal=null;combo=0;odEnd=0;dealKey='';benchKey='';benchSel=[];upKey=null;toolKey='';lastSeason='';achKey='';skinShown='';robotKey='';labKey='';cfgBtnKey='';buffs=[];
+  st=fixSave(Object.assign(fresh(),o));gsKey='';shKey='';M=mods();deal=null;combo=0;odEnd=0;dealKey='';benchKey='';benchSel=[];upKey=null;toolKey='';lastSeason='';achKey='';skinShown='';robotKey='';labKey='';cfgBtnKey='';buffs=[];
   save();$('set').classList.remove('on');tick(0);snd.chime();toast(`Save loaded: season ${st.season}, ${fmt(st.pts)} points.`)};
 
 // ---------- save ----------
@@ -1787,7 +1892,7 @@ setInterval(save,10000);addEventListener('beforeunload',save);
 $('saveBtn').onclick=()=>{save();toast('Saved.')};
 $('resetBtn').onclick=()=>{$('set').classList.remove('on');$('dlg').classList.add('on')};
 $('no').onclick=()=>$('dlg').classList.remove('on');
-$('yes').onclick=()=>{st=fresh();M=mods();deal=null;combo=0;odEnd=0;skinShown='';robotKey='';dealKey='';benchKey='';benchSel=[];upKey=null;toolKey='';lastSeason='';achKey='';labKey='';cfgBtnKey='';buffs=[];save();$('dlg').classList.remove('on');tick(0);toast('Fresh robot. Start with a Standoff.')};
+$('yes').onclick=()=>{st=fresh();gsKey='';shKey='';M=mods();deal=null;combo=0;odEnd=0;skinShown='';robotKey='';dealKey='';benchKey='';benchSel=[];upKey=null;toolKey='';lastSeason='';achKey='';labKey='';cfgBtnKey='';buffs=[];save();$('dlg').classList.remove('on');tick(0);toast('Fresh robot. Start with a Standoff.')};
 
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
 // ---------- start screen and save slots ----------
@@ -1847,6 +1952,71 @@ function newsNext(){if(!newsQ.length){newsQ=newsPool().sort(()=>Math.random()-.5
   clearTimeout(newsTimer);newsTimer=setTimeout(newsNext,12000)}
 $('news').onclick=()=>{snd.click(.2);newsNext()};
 {const mq=matchMedia('(max-width:859px)'),place=()=>{const n=$('news');if(mq.matches)$('stats').after(n);else $('robot').appendChild(n)};place();mq.addEventListener('change',place)}
+// ---------- golden shards + shard shop ----------
+const SHARD_ICO=`<svg viewBox="0 0 64 64" aria-hidden="true">${ICON.shard.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`;
+function shardDrop(base,mag=1){const m=mag?gTier('magnet')*.25:0,x=base*(1+m);let n=Math.floor(x);if(Math.random()<x-n)n++;st.shards=(st.shards||0)+n;st.shardsAll=(st.shardsAll||0)+n;gsKey='';return n}
+let gsKey='',gsOn=false;
+function placeShop(){const g=$('gshop');if(matchMedia('(min-width:860px)').matches){const r=$('shop').getBoundingClientRect();g.style.left=Math.max(0,r.left)+'px'}else g.style.left='0'}
+function openShop(){placeShop();gsOn=true;gsKey='';renderShop();const g=$('gshop');g.classList.add('on');g.setAttribute('aria-hidden','false');snd.chime();setTimeout(()=>$('gsX').focus({preventScroll:true}),60);navMark()}
+function closeShop(){if(!gsOn)return;gsOn=false;const g=$('gshop');g.classList.remove('on');g.setAttribute('aria-hidden','true');navMark()}
+function buyG(g){const t=gTier(g.id);if(t>=5)return;const c=G_COST[t];
+  if((st.shards||0)<c){snd.boop();toast(`Need ${c-(st.shards||0)} more golden shards.`);return}
+  st.shards-=c;st.shop=Object.assign({},st.shop,{[g.id]:t+1});M=mods();gsKey='';snd.fanfare();
+  toast(t+1>=5?`${g.name} maxed out!`:`${g.name} upgraded to tier ${t+1}.`);renderShop();tick(0)}
+function renderShop(){const k=(st.shards||0)+'|'+JSON.stringify(st.shop||{});if(k===gsKey)return;gsKey=k;
+  $('gsBal').innerHTML=`${SHARD_ICO}${fmt(st.shards||0)} golden shards`;
+  $('gsCards').innerHTML=GSHOP.map(g=>{const t=gTier(g.id),max=t>=5,c=G_COST[t];
+    return `<div class="gc${max?' max':''}"><span class="gi">${ICON[g.icon]}</span><b>${g.name}</b>
+      <span class="gt" aria-label="Tier ${t} of 5">${[0,1,2,3,4].map(i=>`<i class="${i<t?'on':''}"></i>`).join('')}</span>
+      <span class="gd">${t?`Now: ${g.tx(t)}.`:'Not bought yet.'}${max?'':` Next: ${g.tx(t+1)}.`}</span>
+      <button data-g="${g.id}" ${max?'disabled':''} class="${!max&&(st.shards||0)<c?'no':''}">${max?'Maxed out':`${SHARD_ICO}${c} · Buy tier ${t+1}`}</button></div>`}).join('');
+  $('gsCards').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>buyG(GSHOP.find(x=>x.id===b.dataset.g)))}
+let shKey='';
+function renderShBtn(){const k=st.shards||0;if(k===shKey)return;shKey=k;$('shBtn').innerHTML=`${SHARD_ICO}${fmt(k)}`;$('shBtn').setAttribute('aria-label',`Shard Shop, ${k} golden shards`)}
+$('gsIco').innerHTML=SHARD_ICO;
+$('shBtn').onclick=()=>gsOn?closeShop():openShop();$('gsX').onclick=closeShop;
+addEventListener('resize',()=>{if(gsOn)placeShop()});
+// phone navigation bar
+function navMark(){const ids=['field','robot','shop'];let cur='field';
+  if(!gsOn){for(const id of ids){const r=$(id).getBoundingClientRect();if(r.top<innerHeight*.45)cur=id}}
+  ['nvCog','nvRobot','nvShop'].forEach((b,i)=>$(b).classList.toggle('on',!gsOn&&ids[i]===cur));$('nvShard').classList.toggle('on',gsOn)}
+document.querySelectorAll('#mnav [data-go]').forEach(b=>b.onclick=()=>{closeShop();snd.click(.2);const el=$(b.dataset.go);
+  if(b.dataset.go==='field')scrollTo({top:0,behavior:still?'auto':'smooth'});else el.scrollIntoView({behavior:still?'auto':'smooth'})});
+$('nvShard').onclick=()=>gsOn?closeShop():openShop();
+addEventListener('scroll',navMark,{passive:true});navMark();
+// older saves: one shard for every golden cog caught before shards existed
+let gift=0;if(!st.flags.sog){st.flags.sog=1;gift=Math.min(st.gold||0,150);if(gift){st.shards=(st.shards||0)+gift;st.shardsAll=(st.shardsAll||0)+gift}}
+
+// ---------- what's new (shown once per update) ----------
+const UPDATE={id:'shards-of-gold',name:'Shards of Gold',tag:'The golden update',
+ lines:[['new','What it adds',[
+   'Golden shards: a new currency. Every golden cog you catch drops 2.',
+   'The Shard Shop: 10 permanent upgrades with 5 tiers each. They never reset, not even when you start a new season.',
+   'Open the Shard Shop with the gold button next to Awards and Stats. It slides over the upgrades on a computer and over the whole screen on a phone.',
+   'Phones get a navigation bar at the bottom to jump between the cog, the robot and the upgrades.',
+   'Two new achievements: Shiny Things and Solid Gold.',
+   'Update notes like this one, so you always know what changed.']],
+  ['bal','Balance changes',[
+   'Completed sponsor contracts now also pay 3 golden shards.',
+   'Two new achievements means two more chances at the +1% production bonus.']],
+  ['fix','Also fixed',[
+   'Offline earnings now count when your phone wakes the app from the background.',
+   'Contracts no longer silently fail when you start a new season.']]]};
+function showNews(){const U=UPDATE;
+  $('wnHead').innerHTML=`<svg class="big" viewBox="0 0 64 64" aria-hidden="true">${ICON.shard.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg><small>New update</small><h2>${U.name}</h2><p>${U.tag}</p>`;
+  $('wnBody').innerHTML=(gift?`<h3><span class="t-gift">GIFT</span>Welcome bonus</h3><ul><li>You caught ${gift} golden cog${gift>1?'s':''} before shards existed, so here ${gift>1?'are':'is'} <strong>${gift} golden shard${gift>1?'s':''}</strong> to start shopping.</li></ul>`:'')+
+    U.lines.map(([k,t,a])=>`<h3><span class="t-${k}">${k==='new'?'NEW':k==='bal'?'BALANCE':'FIXED'}</span>${t}</h3><ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('');
+  const box=$('wn').querySelector('.box');box.querySelectorAll('.cf').forEach(c=>c.remove());
+  if(!still)for(let i=0;i<46;i++){const c=document.createElement('i');c.className='cf';const cols=['#ffd23f','#21c3d4','#d7263d','#1a9c55','#f0b400','#ffffff','#1b5fc4'];
+    c.style.cssText=`left:${Math.random()*100}%;background:${cols[i%cols.length]};--d:${300+Math.random()*420}px;--r:${Math.random()*720-360}deg;animation-duration:${1.6+Math.random()*1.8}s;animation-delay:${Math.random()*.6}s`;box.appendChild(c)}
+  $('wn').classList.add('on');snd.fanfare();$('wnGo').focus();try{localStorage.setItem('cog-update-seen',U.id)}catch(e){}}
+const closeNews=()=>$('wn').classList.remove('on');
+$('wnOpen').onclick=()=>{$('set').classList.remove('on');showNews()};
+$('wnGo').onclick=()=>{snd.click(.4);closeNews()};$('wn').onclick=e=>{if(e.target===$('wn'))closeNews()};
+let newsPending=false;
+function maybeNews(){let seen='';try{seen=localStorage.getItem('cog-update-seen')||''}catch(e){}if(seen===UPDATE.id)return;
+  if(!(st.life>0)&&!gift){try{localStorage.setItem('cog-update-seen',UPDATE.id)}catch(e){}return}
+  if(awayRep||$('away').classList.contains('on'))newsPending=true;else setTimeout(showNews,500)}
 function peek(i){if(i===slot)return st;try{return JSON.parse(localStorage.getItem(SLOT_KEYS[i]))}catch(e){return null}}
 function renderStart(){const t=st.team;$('sTitle').textContent=t||'Cog Clicker';$('sTag').textContent=t?'Cog Clicker · an FTC BioBuzz fan game':'An FTC BioBuzz fan game';
   $('sCog').innerHTML=cogIcon(skinNow());const played=(st.life||0)>0;$('sPlay').textContent=played?'Continue':'Start';
@@ -1864,12 +2034,12 @@ function renderSlots(){save();
 function showSlots(on){$('sMain').hidden=on;$('sSlots').hidden=!on;if(on){renderSlots();$('sBack').focus()}else $('sSaves').focus()}
 function showStart(){startOn=true;renderStart();showSlots(false);$('start').classList.remove('off');$('sPlay').focus()}
 function hideStart(){if(!startOn)return;startOn=false;$('start').classList.add('off');sx.clearRect(0,0,9999,9999);sdrops.length=0;
-  if(awayRep)setTimeout(showAway,350);setTimeout(()=>$('cog').focus({preventScroll:true}),460)}
+  if(awayRep)setTimeout(showAway,350);maybeNews();setTimeout(()=>$('cog').focus({preventScroll:true}),460)}
 $('sPlay').onclick=()=>{snd.click(.6);hideStart()};$('sOpt').onclick=()=>{snd.click(.4);openSet()};$('sSaves').onclick=()=>{snd.click(.4);showSlots(true)};
 $('sBack').onclick=()=>{snd.click(.3);showSlots(false)};$('menuBtn').onclick=()=>{save();showStart()};
 tabDots();tick(0);newsNext();
 let skip=false;try{skip=!!sessionStorage.getItem('cog-skip');sessionStorage.removeItem('cog-skip')}catch(e){}
-if(skip){startOn=false;$('start').classList.add('off');if(awayRep)setTimeout(showAway,300);toast(`Playing save slot ${slot+1}.`)}else showStart();
+if(skip){startOn=false;$('start').classList.add('off');if(awayRep)setTimeout(showAway,300);maybeNews();toast(`Playing save slot ${slot+1}.`)}else showStart();
 }
 </script>
 <script>
