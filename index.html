@@ -82,6 +82,13 @@ background-position:0 0,0 0,14px 0,100% 0,100% 0,calc(100% - 14px) 0,0 0,0 0,0 0
 /* left: cog field */
 #field{position:relative;background:var(--cy);color:var(--dark);overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:24px 16px 18px;min-height:660px;
 background-image:radial-gradient(circle at 50% 55%,rgba(255,255,255,.28),transparent 55%),linear-gradient(rgba(15,30,34,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(15,30,34,.06) 1px,transparent 1px);background-size:100% 100%,48px 48px,48px 48px}
+#news{display:flex;align-items:center;gap:10px;width:100%;margin-top:auto;padding:8px 12px 8px 8px;border-radius:12px;border:2px solid #24363a;background:#081114;color:#bff6fc;cursor:pointer;text-align:left;min-height:48px;overflow:hidden;box-shadow:inset 0 0 18px rgba(33,195,212,.12)}
+#news .nl{flex:none;font-family:var(--hf);font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:#d7263d;color:#fff;padding:4px 7px;border-radius:6px}
+#news .nt{flex:1;font-size:14px;line-height:1.35;transition:opacity .35s,transform .35s}
+#news .nt.out{opacity:0;transform:translateY(8px)}
+#news:hover{border-color:#21c3d4}
+#field>#news{margin:0 0 12px;max-width:520px}
+@media (prefers-reduced-motion:reduce){#news .nt{transition:none}}
 #rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 #field>*:not(#rain){position:relative;z-index:1}
 #field>#aud{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;gap:6px;z-index:2}
@@ -256,6 +263,7 @@ footer{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;align-items:center}
 footer button{border:0;background:var(--soft);border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer;font-weight:500}
 footer p{flex-basis:100%;font-size:13px;color:var(--mute);margin:4px 0 0}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;z-index:30}
+@media(min-width:860px){#toast{bottom:96px}}
 #toast.on{opacity:1}
 .ov{position:fixed;inset:0;background:rgba(5,12,14,.6);display:none;place-items:center;padding:16px;z-index:20;overflow-y:auto}
 .ov.on{display:grid}
@@ -481,6 +489,7 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
     <svg id="rsvg" viewBox="0 0 400 400" role="img" aria-label="Robot built from the parts you own. Parts you have not bought show as dashed blueprint outlines."></svg>
     <div id="rlast">Every part you buy gets bolted on here. Add a Sonic Hub flywheel and the turret starts launching pollen and nectar.</div>
     <div id="pips"></div>
+    <button id="news" aria-live="polite" title="Tap for the next headline"><span class="nl">News</span><span class="nt" id="newsT"></span></button>
   </section>
   </div>
 
@@ -1790,6 +1799,54 @@ function srain(dt){const c=$('srain'),w=c.clientWidth,h=c.clientHeight;sAcc+=dt*
   sx.clearRect(0,0,w,h);
   for(let i=sdrops.length-1;i>=0;i--){const d=sdrops[i];d.y+=d.v*dt;d.x+=d.vx*dt;d.r+=d.vr*dt;if(d.y>h+30){sdrops.splice(i,1);continue}drawDrop(d,sx)}}
 const ago=t=>{const s=(Date.now()-t)/1000;return s<90?'just now':s<3600?`${Math.round(s/60)} min ago`:s<86400?`${Math.round(s/3600)} h ago`:`${Math.round(s/86400)} days ago`};
+// ---------- news ticker ----------
+const NEWS_ANY=[
+ 'Local mentor finds the 2.5mm hex key. It was in their pocket the whole time.',
+ 'Study: 9 out of 10 robots work fine until the judges walk over.',
+ 'Team discovers zip ties are not, in fact, a structural material. Uses more zip ties.',
+ 'Breaking: drive team swears the robot "did this perfectly in practice."',
+ 'Scientists confirm that bees do not need a robot to collect pollen. Robots disagree.',
+ 'Field reset crew reports record speed. Then someone drops a sample.',
+ 'Programmer adds one tiny change before the match. Everyone holds their breath.',
+ 'Poll: 72% of teams have a part labeled "DO NOT TOUCH". 100% of those parts have been touched.',
+ 'Battery labeled "GOOD" found to be at 11.9 volts. Investigation underway.',
+ 'Rookie asks what "gracious professionalism" means. Veteran hands them a spare motor.',
+ 'Team names their robot. Robot does not respond to its name.',
+ 'Pit area noise levels reach "drill press plus five speakers" for the third year running.',
+ 'CAD file named "final_final_v7_REAL" spotted on the team laptop.',
+ 'Inspector measures the robot. Robot measures 18.01 inches. Everyone stares at the 0.01.',
+ 'Hex shaft shortage reported after one team bought them all. That team was you.',
+ 'Mentor says "just one more hour" at 9 PM. It is now midnight.',
+ 'Alliance partner promises a 40-point autonomous. Robot drives into the wall at full speed.',
+ 'Weather report: 100% chance of pollen near the scoring zone.',
+ 'Driver practice canceled because the controller is "somewhere in the bin".',
+ 'Local cog spins for no reason. Experts say "that is just what cogs do".',
+ 'Team snack budget exceeds parts budget for the first time in recorded history.',
+ 'Referee confirms that loudly yelling "it was in!" does not change the score.',
+ 'Nectar launched so high it briefly entered orbit. Counted as a miss.',
+ 'New study shows robots work 30% better when nobody is filming.',
+];
+const NEWS_TIER=[
+ [()=>nParts()<10,['A new team joins the league with one robot, zero parts and big dreams.','Garage build begins. The garage owner has not been consulted.','Your first Standoff holds two plates apart. Critics call it "a start".']],
+ [()=>nParts()>=10&&nParts()<80,['Neighbors complain about late-night drilling sounds coming from your workshop.','Your robot now has more parts than the instructions. Nobody has seen the instructions.','Local hardware store adds an aisle named after your team.']],
+ [()=>nParts()>=80,['Your robot is now visible from the bleachers. Also from space.','Shipping company asks you to please stop ordering U-channel.','A second robot has been found hiding inside your first robot.','Engineers baffled: robot weighs more than the field it drives on.']],
+ [()=>own('sonic')>0,['Pollen launcher passes safety check. Mostly.','Spectators in row three now wear helmets during your matches.','Bees file a formal complaint about the launcher noise.']],
+ [()=>st.season>1,['Returning team shows up with trophies and absolutely no humility.','Veterans of last season explain the meta to anyone who will listen.','Rookie teams study your robot from a safe distance.']],
+ [()=>st.season>=4,['League officials consider a rule named after your team.','Your trophy shelf collapses under the weight. Engineers propose a stronger shelf.']],
+ [()=>pps()>1e9,['Economists struggle to describe your points per second without scientific notation.','Point inflation hits the league. Analysts blame your robot.']],
+ [()=>st.gold>=10,['Golden cogs report feeling "hunted" by your team.']],
+ [()=>(st.protos||0)>0,['Prototype bench smoke detector replaced for the fourth time.']],
+ [()=>st.lab.done.length>0,['Lab results confirm the robot is "fast, loud and probably fine".']],
+];
+const newsTeam=()=>{const t=st.team;return t?[`Exclusive interview: ${t} say the secret is "more zip ties".`,`Fans line up for ${t} autographs. Robot signs one by accident.`,`Rumor: ${t} have a secret autonomous routine. ${t} deny everything.`]:[]};
+let newsQ=[],newsLast='',newsTimer=0;
+function newsPool(){return [...NEWS_ANY,...NEWS_TIER.filter(([ok])=>ok()).flatMap(([,a])=>a),...newsTeam()]}
+function newsNext(){if(!newsQ.length){newsQ=newsPool().sort(()=>Math.random()-.5);if(newsQ[0]===newsLast)newsQ.push(newsQ.shift())}
+  const m=newsQ.shift();newsLast=m;const el=$('newsT');el.classList.add('out');
+  setTimeout(()=>{el.textContent=m;el.classList.remove('out')},still?0:350);
+  clearTimeout(newsTimer);newsTimer=setTimeout(newsNext,12000)}
+$('news').onclick=()=>{snd.click(.2);newsNext()};
+{const mq=matchMedia('(max-width:859px)'),place=()=>{const n=$('news');if(mq.matches)$('stats').after(n);else $('robot').appendChild(n)};place();mq.addEventListener('change',place)}
 function peek(i){if(i===slot)return st;try{return JSON.parse(localStorage.getItem(SLOT_KEYS[i]))}catch(e){return null}}
 function renderStart(){const t=st.team;$('sTitle').textContent=t||'Cog Clicker';$('sTag').textContent=t?'Cog Clicker · an FTC BioBuzz fan game':'An FTC BioBuzz fan game';
   $('sCog').innerHTML=cogIcon(skinNow());const played=(st.life||0)>0;$('sPlay').textContent=played?'Continue':'Start';
@@ -1810,7 +1867,7 @@ function hideStart(){if(!startOn)return;startOn=false;$('start').classList.add('
   if(awayRep)setTimeout(showAway,350);setTimeout(()=>$('cog').focus({preventScroll:true}),460)}
 $('sPlay').onclick=()=>{snd.click(.6);hideStart()};$('sOpt').onclick=()=>{snd.click(.4);openSet()};$('sSaves').onclick=()=>{snd.click(.4);showSlots(true)};
 $('sBack').onclick=()=>{snd.click(.3);showSlots(false)};$('menuBtn').onclick=()=>{save();showStart()};
-tabDots();tick(0);
+tabDots();tick(0);newsNext();
 let skip=false;try{skip=!!sessionStorage.getItem('cog-skip');sessionStorage.removeItem('cog-skip')}catch(e){}
 if(skip){startOn=false;$('start').classList.add('off');if(awayRep)setTimeout(showAway,300);toast(`Playing save slot ${slot+1}.`)}else showStart();
 }
