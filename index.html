@@ -59,6 +59,12 @@ background-position:0 0,0 0,14px 0,100% 0,100% 0,calc(100% - 14px) 0,0 0,0 0,0 0
 .rbtn button:hover{background:#24434a}
 .rbtn button:focus-visible{outline:3px solid #6fe6f3}
 .rbtn button>svg{width:20px;height:20px}
+.skc.sec svg{filter:brightness(0) opacity(.45)}
+.aw .q,#achInfo .q{display:grid;place-items:center;width:100%;height:100%;font:800 22px Inter,sans-serif;color:#7d9096}
+.cnav{display:flex;gap:6px;margin:12px 0 4px;flex-wrap:wrap}
+.cnav button{border:0;border-radius:999px;background:#1b3237;color:#cfe0e4;font:700 14px Inter,sans-serif;min-height:38px;padding:0 16px;cursor:pointer}
+.cnav button[aria-pressed=true]{background:#21c3d4;color:#0f1e22}
+.cnav button:focus-visible{outline:3px solid #ffd23f}
 .rbtn .mini{display:flex;gap:3px}
 .rbtn .mini i{width:22px;height:22px;border-radius:5px;background:#d3e1e4;padding:2px;display:block}
 .rbtn .mini i.e{background:none;border:1.5px dashed #3d5d63}
@@ -205,6 +211,9 @@ background-image:radial-gradient(circle at 50% 55%,rgba(255,255,255,.28),transpa
 .tabs{flex-wrap:wrap}
 .tabs button{font:700 15px var(--hf);padding:0 11px;min-height:40px}
 #buySeg button{padding:0 10px}
+.tabs button.fresh{animation:fresh 1.2s ease-in-out infinite;box-shadow:0 0 0 2px #ffd23f inset}
+@keyframes fresh{50%{background:#fff3c4}}
+@media(prefers-reduced-motion:reduce){.tabs button.fresh{animation:none}}
 .tabs .dot{display:inline-block;width:8px;height:8px;border-radius:4px;background:#d7263d;margin-left:5px;vertical-align:2px}
 .up .nw{position:absolute;left:3px;top:3px;background:#d7263d;color:#fff;font:700 9px/14px Inter,sans-serif;padding:0 4px;border-radius:4px}
 #achHead{margin:4px 0 10px;font-size:14px}
@@ -264,6 +273,9 @@ background-image:radial-gradient(circle at 50% 55%,rgba(255,255,255,.28),transpa
 footer{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;align-items:center}
 footer button{border:0;background:var(--soft);border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer;font-weight:500}
 footer p{flex-basis:100%;font-size:13px;color:var(--mute);margin:4px 0 0}
+[hidden]{display:none!important}
+#twist{margin:6px auto 0;max-width:340px;padding:6px 12px;border-radius:999px;background:#3a2480;color:#fff;font-size:13px;font-weight:600;text-align:center}
+#twist b{color:#ffd23f}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;z-index:30}
 @media(min-width:860px){#toast{bottom:96px}}
 #toast.on{opacity:1}
@@ -449,6 +461,8 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
 #tsvg .nd.lock .ico{opacity:.3}
 #tsvg .nd.sel polygon.h,#tsvg .nd:focus-visible polygon.h{stroke:#ffd23f;stroke-width:5;outline:none}
 #tsvg .nd:focus{outline:none}
+#tsvg .lv{fill:#ffd23f;stroke:#0f1e22;stroke-width:2}
+#tsvg .lvt{font:800 11px Inter,sans-serif;fill:#2a1c00;text-anchor:middle}
 #tsvg .cb{fill:#ffd23f}
 #tsvg .ct{font:700 12px var(--hf);fill:#0f1e22;text-anchor:middle}
 #tsvg .lbl{font:600 11px Inter,sans-serif;fill:#a8c0c5;text-anchor:middle;paint-order:stroke;stroke:#0f1e22;stroke-width:5px;stroke-linejoin:round}
@@ -494,7 +508,8 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
 /* ---------- phone navigation ---------- */
 #mnav{display:none}
 @media(max-width:859px){
- #mnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:12;background:rgba(15,30,34,.96);backdrop-filter:blur(8px);padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:4px;border-top:2px solid #24363a}
+ #mnav{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;left:0;right:0;bottom:0;z-index:12;background:rgba(15,30,34,.96);backdrop-filter:blur(8px);padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:4px;border-top:2px solid #24363a}
+ #mnav button[hidden]{display:none}
  #mnav button{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:#93a8ad;font-size:11px;font-weight:600;min-height:52px;border-radius:10px;cursor:pointer;padding:4px 0}
  #mnav button svg{width:24px;height:24px}
  #mnav button.on{color:#fff;background:#1c2c30}
@@ -512,7 +527,7 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
 #wn .box{position:relative;overflow:hidden;padding:0;width:min(100%,520px);border-radius:20px;background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.45)}
 #wn .wh{position:relative;padding:26px 22px 24px;text-align:center;color:var(--wi);background:var(--wbg)}
 #wn .wstripe{position:absolute;left:0;right:0;bottom:0;height:8px}
-#wn .wh small{display:inline-block;background:var(--tb);color:var(--tc);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+#wn .wh small{display:table;margin:10px auto 0;background:var(--tb);color:var(--tc);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 #wn .wh h2{font-size:clamp(26px,7vw,38px);margin:10px 0 2px;line-height:1.05;text-shadow:var(--ws)}
 #wn .wh p{margin:4px 0 0;font-weight:600;font-size:15px}
 #wn .wspin{display:inline-block;animation:wbob 2.4s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(120,70,0,.35))}
@@ -547,6 +562,12 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
 .gcl{display:grid;gap:10px}
 .agb{color:#9ff3a8!important;font-weight:700}
 #arcMenu{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:14px}
+.daily{display:flex;align-items:center;gap:12px;border-radius:14px;padding:12px;background:linear-gradient(135deg,#3a2480,#5a2fd6);color:#fff;border:2px solid #ffd23f}
+.daily.done{background:#1b3237;border-color:#2c4a50}
+.daily>span:nth-child(2){flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.daily small{color:#ffd23f;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:12px}.daily b{font-size:16px}.daily span span{font-size:13px;color:#e4dcff}
+.daily .ago{margin:0;min-height:40px;padding:0 18px;font-size:15px}.daily i{font-style:normal;font-size:26px;color:#9ff3a8;font-weight:800;padding:0 8px}
+#arcMenu .daily{grid-column:1/-1}
 .agc{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px solid #24434a;border-radius:14px;background:#14282d;color:#e8f3f5;padding:12px;cursor:pointer;font:inherit}
 .agc:hover,.agc:focus-visible{border-color:#7c4dff;background:#182f35;outline:none}
 .agi{flex:none;width:58px;height:58px;border-radius:12px;background:#0b1719;display:grid;place-items:center}
@@ -572,6 +593,30 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
 .ago:active{transform:translateY(2px);box-shadow:0 2px 0 #b8860b}
 .ago.alt{background:#2a4a52;color:#e8f3f5;box-shadow:0 4px 0 #142a2f}
 .abtn{display:flex;justify-content:center;flex-wrap:wrap}
+
+/* new season animation */
+#sfx{position:fixed;inset:0;z-index:40;display:grid;place-items:center;color:#fff;cursor:pointer;overflow:hidden}
+#sfx .sfx-bg{position:absolute;inset:0;background:repeating-linear-gradient(135deg,#0f1e22 0 40px,#14282d 40px 80px);animation:sfxWipe .5s cubic-bezier(.6,0,.2,1) both}
+#sfx .sfx-in{position:relative;z-index:1;text-align:center;padding:20px}
+#sfx .sfx-gear{width:170px;height:170px;margin:0 auto -10px;animation:sfxSpin 3s cubic-bezier(.2,.8,.2,1) .2s both}
+#sfx .sfx-gear svg{width:100%;height:100%;filter:drop-shadow(0 0 24px rgba(33,195,212,.6))}
+#sfx .sfx-k{font:800 15px Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#6fe6f3;animation:sfxUp .5s ease-out .45s both}
+#sfx .sfx-n{font-family:var(--hf);font-size:clamp(56px,14vw,110px);line-height:1;margin:4px 0;text-shadow:0 6px 0 #21c3d4;animation:sfxPop .6s cubic-bezier(.3,1.6,.5,1) .6s both}
+#sfx .sfx-t{font:700 18px Inter,sans-serif;color:#ffe27a;animation:sfxUp .5s ease-out 1s both}
+#sfx .sfx-card{display:inline-block;margin-top:18px;padding:12px 20px;border-radius:14px;background:#3a2480;border:2px solid #ffd23f;font:600 15px Inter,sans-serif;max-width:340px;animation:sfxFlip .7s cubic-bezier(.3,1.4,.5,1) 1.5s both}
+#sfx .sfx-card b{display:block;color:#ffd23f;font-family:var(--hf);font-size:20px;margin-bottom:2px}
+#sfx .sfx-card:empty{display:none}
+#sfx .sfx-skip{margin-top:22px;font:600 13px Inter,sans-serif;color:#9fb3b8;animation:sfxUp .4s ease-out 2.4s both}
+#sfx .sfx-tro{position:absolute;top:-40px;width:28px;height:28px;opacity:.85;animation:sfxFall linear both}
+#sfx.out{animation:sfxOut .45s ease-in both}
+@keyframes sfxWipe{from{clip-path:circle(0 at 50% 50%)}to{clip-path:circle(75% at 50% 50%)}}
+@keyframes sfxSpin{from{transform:rotate(-540deg) scale(.2);opacity:0}to{transform:none;opacity:1}}
+@keyframes sfxUp{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+@keyframes sfxPop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+@keyframes sfxFlip{from{transform:perspective(500px) rotateX(90deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes sfxFall{to{transform:translateY(calc(100vh + 80px)) rotate(var(--r))}}
+@keyframes sfxOut{to{opacity:0;transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){#sfx *,#sfx{animation-duration:.01s!important;animation-delay:0s!important}#sfx .sfx-tro{display:none}}
 </style>
 </head>
 <body>
@@ -582,13 +627,14 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
     <div id="aud">
       <button id="sfxBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/><path class="off" d="M16 9l5 6M21 9l-5 6"/></svg></button>
       <button id="musBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/><path class="off" d="M3 3l18 18"/></svg></button>
-      <button id="skinBtn" aria-label="Cog skins" title="Cog skins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2l2 3 3.5-.9.4 3.6 3.3 1.5-1.6 3.2 1.6 3.2-3.3 1.5-.4 3.6L14 19l-2 3-2-3-3.5.9-.4-3.6-3.3-1.5L4.4 12 2.8 8.8l3.3-1.5.4-3.6L10 5z"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg></button>
+      
       <button id="setBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg></button>
     </div>
     <h1 id="title"></h1>
     <div class="sub" id="subT">An FTC fan game</div>
     <div id="score"><div id="pts" class="num">0</div><div id="pps">0 points per second</div></div>
     <div id="rank"></div>
+    <div id="twist" hidden></div>
     <div id="cogWrap">
       <button id="cog" aria-label="Click the cog to earn points"></button>
       <svg id="combo" viewBox="0 0 100 100" aria-hidden="true"><circle class="tr" cx="50" cy="50" r="46"/><circle class="fg" cx="50" cy="50" r="46" pathLength="100" stroke-dasharray="0 100"/></svg>
@@ -602,7 +648,7 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
   </section>
 
   <section id="robot" aria-label="Your robot">
-    <div class="rh"><h2 id="rname">Your robot</h2><span class="rbtn"><button id="cfgBtn" hidden></button><button id="styleBtn" aria-label="Robot style: pick a season"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5M16 4v5"/></svg>Style</button><button id="paintBtn" aria-label="Paint shop: customize your robot's colors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="15" height="7" rx="2"/><path d="M18 6.5h2.5v6H11v3"/><rect x="9" y="15.5" width="4" height="6" rx="1" fill="currentColor"/></svg>Paint</button></span></div>
+    <div class="rh"><h2 id="rname">Your robot</h2><span class="rbtn"><button id="cfgBtn" hidden></button><button id="custBtn" aria-label="Customize your robot and cog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-1.5-1.2-1.6-1.2-3 0-1.1.9-2 2-2H17a4 4 0 0 0 4-4c0-3.9-4-7-9-7z"/><circle cx="7.5" cy="11" r="1.4" fill="currentColor"/><circle cx="10.5" cy="7" r="1.4" fill="currentColor"/><circle cx="15.5" cy="7.5" r="1.4" fill="currentColor"/></svg>Customize</button></span></div>
     <div id="rinfo"><span id="rcount"></span><span id="rshots"></span></div>
     <svg id="rsvg" viewBox="0 0 400 400" role="img" aria-label="Robot built from the parts you own. Parts you have not bought show as dashed blueprint outlines."></svg>
     <div id="rlast"></div>
@@ -618,7 +664,7 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
     <div id="upInfo"></div>
 
     <div class="hd bar">
-      <span class="seg tabs" role="tablist"><button id="tabParts" aria-pressed="true">Parts</button><button id="tabTools" aria-pressed="false">Toolbox</button><button id="tabLab" aria-pressed="false">Lab</button><button id="tabBench" aria-pressed="false">Bench</button><button id="tabGames" aria-pressed="false">Arcade</button></span>
+      <span class="seg tabs" role="tablist"><button id="tabParts" aria-pressed="true">Parts</button><button id="tabTools" aria-pressed="false" hidden>Toolbox</button><button id="tabLab" aria-pressed="false" hidden>Lab</button><button id="tabBench" aria-pressed="false" hidden>Bench</button><button id="tabGames" aria-pressed="false" hidden>Arcade</button></span>
       <span class="seg" id="buySeg" role="group" aria-label="Buy amount">
         <button data-n="1" aria-pressed="true">×1</button><button data-n="10" aria-pressed="false">×10</button><button data-n="max" aria-pressed="false">Max</button>
       </span>
@@ -661,7 +707,7 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
 
 <div id="tree" class="ov" role="dialog" aria-label="Skill tree"><div class="box dkbox">
   <header><div><h2>Skill tree</h2><div class="tro" id="troLine"></div></div><button class="x" id="treeX" aria-label="Close skill tree">×</button></header>
-  <svg id="tsvg" viewBox="0 0 440 930"></svg>
+  <svg id="tsvg" viewBox="0 0 440 1400"></svg>
   <div id="tinfo"></div>
   <div id="season"></div>
 </div></div>
@@ -711,12 +757,17 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
     <div class="astage"><svg id="arcSvg" viewBox="0 0 360 440" role="img" aria-label="Mini-game"></svg><div id="arcMsg"></div></div>
   </div>
 </div></div>
+<div id="sfx" aria-live="polite" hidden><div class="sfx-bg"></div><div class="sfx-in">
+  <div class="sfx-gear"></div><div class="sfx-k">New season</div><div class="sfx-n" id="sfxN"></div>
+  <div class="sfx-t" id="sfxT"></div><div class="sfx-card" id="sfxC"></div><div class="sfx-skip">Tap to continue</div></div></div>
 <div id="styles" class="ov" role="dialog" aria-label="Robot style"><div class="box dkbox">
   <header><div><h2>Robot style</h2><div class="tro">Pick the FTC season your robot is built for. It only changes the look and the game pieces, never your points.</div></div><button class="x" id="stylesX" aria-label="Close robot style">×</button></header>
+  <div class="cnav" role="tablist"><button data-c="styles" aria-pressed="true">Robot style</button><button data-c="paint" aria-pressed="false">Paint</button><button data-c="skins" aria-pressed="false">Cog skin</button></div>
   <div id="styleGrid"></div>
 </div></div>
 <div id="skins" class="ov" role="dialog" aria-label="Cog skins"><div class="box dkbox">
   <header><div><h2>Cog skins</h2><div class="tro">Skins are just for looks. Your click upgrades still count, whatever you pick.</div></div><button class="x" id="skinsX" aria-label="Close cog skins">×</button></header>
+  <div class="cnav" role="tablist"><button data-c="styles" aria-pressed="false">Robot style</button><button data-c="paint" aria-pressed="false">Paint</button><button data-c="skins" aria-pressed="true">Cog skin</button></div>
   <div id="skinGrid"></div>
 </div></div>
 <div id="away" class="ov" role="dialog" aria-label="While you were away"><div class="box dkbox">
@@ -726,6 +777,7 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
 </div></div>
 <div id="paint" class="ov" role="dialog" aria-label="Paint shop"><div class="box dkbox">
   <header><div><h2>Paint shop</h2><div class="tro">Free, forever. Every change shows up on your robot right away.</div></div><button class="x" id="paintX" aria-label="Close paint shop">×</button></header>
+  <div class="cnav" role="tablist"><button data-c="styles" aria-pressed="false">Robot style</button><button data-c="paint" aria-pressed="true">Paint</button><button data-c="skins" aria-pressed="false">Cog skin</button></div>
   <div class="pgrid"><svg id="psvg" viewBox="0 0 400 400" role="img" aria-label="Preview of your robot with every part installed"></svg><div id="pctl"></div></div>
 </div></div>
 <div id="set" class="ov" role="dialog" aria-label="Settings"><div class="box">
@@ -787,6 +839,12 @@ const SKINS={
  screw:{t:'url(#g-ti)',ts:'#3a4a50',d:'#8a99a0',r:'#3a4a50',h:'#ff9a3c',c:'#3a4a50',x:'#ffd23f',e:Array.from({length:8},(_,i)=>{const a=i*Math.PI/4+Math.PI/8,x=100+52*Math.cos(a),y=100+52*Math.sin(a);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="#c9d3d6" stroke="#3a4a50" stroke-width="1.5"/><polygon points="${hexPts(x,y,2.6)}" fill="#3a4a50"/>`}).join('')},
  sub:{t:'#2a3640',ts:'#0f1e22',d:'#1d4f7a',r:'#ffd23f',h:'#ffd23f',c:'#0f1e22',x:'#ffd23f',e:[[66,72,'#e63946'],[134,72,'#2f6fe4'],[66,128,'#2f6fe4'],[134,128,'#e63946'],[100,56,'#ffd23f'],[100,144,'#ffd23f']].map(([x,y,c])=>`<rect x="${x-9}" y="${y-5}" width="18" height="10" rx="2" fill="${c}" stroke="#0f1e22" stroke-width="1.5" transform="rotate(${(x-100)*.6} ${x} ${y})"/>`).join('')},
  arcade:{t:'#7c4dff',ts:'#2a1666',d:'#1a1036',r:'#ffd23f',h:'#2ec27e',c:'#e63946',x:'#ffffff',e:(()=>{let o='';for(let j=0;j<8;j++)for(let i=0;i<8;i++){const x=60+i*10,y=60+j*10;if((i+j)%2&&Math.hypot(x+5-100,y+5-100)<52)o+=`<rect x="${x}" y="${y}" width="10" height="10" fill="#3a2480"/>`}return o})()},
+ scrap:{t:'#7a6a58',ts:'#3e3226',d:'#9a8670',r:'#3e3226',h:'#c96a2a',c:'#3e3226',x:'#c96a2a',e:'<path d="M60 76l18 4-6 14M132 70l-14 10 12 8M70 128l16-6 2 14M128 128l-10-12 14-4" stroke="#3e3226" stroke-width="3" fill="none"/><circle cx="84" cy="62" r="4" fill="#c96a2a"/><circle cx="140" cy="108" r="3" fill="#c96a2a"/><circle cx="66" cy="112" r="3.5" fill="#c96a2a"/><rect x="108" y="132" width="14" height="8" fill="#c96a2a" transform="rotate(20 115 136)"/>'},
+ pixel:{t:'#2ec27e',ts:'#0f3d24',d:'#0f1e22',r:'#2ec27e',h:'#ffd23f',c:'#e63946',x:'#ffffff',e:(()=>{const P=['..XX..XX..','.XXXXXXXX.','XX.XXXX.XX','XXXXXXXXXX','.X......X.'];let o='';P.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch==='X')o+=`<rect x="${70+i*6}" y="${58+j*6}" width="6" height="6" fill="#2ec27e"/>`}));return o})()},
+ paper:{t:'#f1ede4',ts:'#3a3a3a',d:'#fbf8f1',r:'#3a3a3a',h:'#3a3a3a',c:'#3a3a3a',x:'#f1ede4',e:'<path d="M54 74h92M54 84h70M54 94h84M54 108h40M54 118h44M54 128h36M106 108h40M106 118h34M106 128h40" stroke="#8a8a8a" stroke-width="3"/>'},
+ midnight:{t:'#141a3a',ts:'#6f7cff',d:'#0b0f24',r:'#6f7cff',h:'#ffe9a0',c:'#0b0f24',x:'#ffe9a0',e:'<path d="M126 60a26 26 0 1 0 14 40 20 20 0 1 1-14-40z" fill="#ffe9a0"/>'+[[70,70],[86,126],[134,134],[62,104],[112,58]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.2" fill="#fff"/>`).join('')},
+ bolt:{t:'url(#g-gold)',ts:'#8a5a00',d:'#1b2a2e',r:'#ffd23f',h:'#ffd23f',c:'#1b2a2e',x:'#ffd23f',e:'<path d="M108 52L76 106h22l-8 42 34-58h-22z" fill="#ffd23f" stroke="#8a5a00" stroke-width="2.5" stroke-linejoin="round"/>'},
+ ghost:{t:'#e8eef7',ts:'#8b9bb4',d:'#cfd8e8',r:'#8b9bb4',h:'#ffffff',c:'#6b7a94',x:'#ffffff',e:'<path d="M78 138V96a22 22 0 0 1 44 0v42l-7-7-8 7-7-7-7 7-8-7z" fill="#fff" stroke="#8b9bb4" stroke-width="2.5" opacity=".92"/><circle cx="92" cy="98" r="4" fill="#1b2a2e"/><circle cx="108" cy="98" r="4" fill="#1b2a2e"/>'},
  dia:{t:'url(#g-dia)',ts:'#5ad0e0',d:'#d6f8fc',r:'#ffffff',h:'#0f1e22',c:'#5ad0e0',x:'#ffffff',e:'<path d="M60 70l40-30 40 30M60 130l40 30 40-30M50 100h100" stroke="#fff" stroke-width="3" opacity=".7" fill="none"/>'}
 };
 function cogBody(k){const sk=SKINS[k];
@@ -816,7 +874,13 @@ const SKIN_INFO=[
  ['pollen','Pollen Cog',achSkin('mg_pollen'),'Earn the Hive Tipper award in Pit Games.'],
  ['screw','Screw Plate Cog',achSkin('mg_screw'),'Earn the Torque Spec award in Pit Games.'],
  ['sub','Submersible Cog',achSkin('mg_hook'),'Earn the Specimen Hanger award in Pit Games.'],
- ['arcade','Arcade Cog',achSkin('mg_all'),'Earn the Pit Champion award in Pit Games.']];
+ ['arcade','Arcade Cog',achSkin('mg_all'),'Earn the Pit Champion award in Pit Games.'],
+ ['scrap','Scrap Cog',achSkin('sx_scrap'),'Secret: build something at the bench.',1],
+ ['pixel','Pixel Cog',achSkin('sx_coin'),'Secret: the arcade likes attention.',1],
+ ['paper','Newsprint Cog',achSkin('sx_news'),'Secret: catch up on the news.',1],
+ ['midnight','Midnight Cog',achSkin('sx_owl'),'Secret: some builders never sleep.',1],
+ ['bolt','Lightning Cog',achSkin('sx_quick'),'Secret: be faster than gold.',1],
+ ['ghost','Ghost Cog',achSkin('sx_boo'),'Secret: a spooky team name.',1]];
 const skinOk=k=>{const i=SKIN_INFO.find(x=>x[0]===k);return !!i&&i[2]()};
 const skinNow=()=>st.skin&&skinOk(st.skin)?st.skin:skinAuto();
 const GOLD=`<svg viewBox="0 0 100 100"><path d="${gearPath(50,50,48,38,10,12)}" fill="#ffd23f" fill-rule="evenodd" stroke="#8a5a00" stroke-width="3"/><circle cx="50" cy="50" r="22" fill="none" stroke="#fff3a6" stroke-width="3"/></svg>`;
@@ -997,8 +1061,28 @@ const SK=[
  {id:'f2',name:'Arcade Legends',cost:400,icon:'tcase',x:165,y:760,p:'e2',fx:{arcb:2},fl:'High score on every machine in the pit.'},
  {id:'f3',name:'Golden Era',cost:450,icon:'star',x:275,y:760,p:'e3',fx:{gf:1.5,gd:1.5},fl:'Golden cogs practically follow you around.'},
  {id:'f4',name:'Factory Floor',cost:400,icon:'mshop',x:385,y:760,p:'e4',fx:{prodx:2},fl:'Ten print farms and a forklift named Gary.'},
- {id:'cap2',name:'Dynasty',cost:1000,icon:'hq',x:220,y:870,ps:['f1','f2','f3','f4'],fx:{prodx:5,click:5,glob:2},fl:'Three world titles in a row. They named a robot part after you.'}
+ {id:'cap2',name:'Dynasty',cost:1000,icon:'hq',x:220,y:870,ps:['f1','f2','f3','f4'],fx:{prodx:5,click:5,glob:2},fl:'Three world titles in a row. They named a robot part after you.'},
+ // mastery tier: past Dynasty
+ {id:'g1',name:'Sponsor Summit',cost:2500,icon:'banner',x:55,y:990,p:'cap2',fx:{uc:.75},fl:'Forty sponsors, one conference room, free lunch.'},
+ {id:'g2',name:'Arcade Cabinet',cost:2500,icon:'pad',x:165,y:990,p:'cap2',fx:{arcx:2},fl:'A real cabinet in the pit, with your initials on every high score.'},
+ {id:'g3',name:'Shard Refinery',cost:3000,icon:'shard',x:275,y:990,p:'cap2',fx:{shx:.5},fl:'Golden dust in, golden shards out.'},
+ {id:'g4',name:'Lab Partners',cost:2500,icon:'flask',x:385,y:990,p:'cap2',fx:{labx:2},fl:'Two labs, one shared fridge, zero arguments. Mostly.'},
+ {id:'h1',name:'Overdrive Tuning',cost:6000,icon:'motor',x:55,y:1100,p:'g1',fx:{ovd:2},fl:'Squeeze every last RPM out of the drivetrain.'},
+ {id:'h2',name:'Combo King',cost:6000,icon:'hammer',x:165,y:1100,p:'g2',fx:{combo:.5},fl:'Your clicks have rhythm now.'},
+ {id:'h3',name:'Lucky Charm',cost:7000,icon:'star',x:275,y:1100,p:'g3',fx:{gf:1.5},fl:'A tiny golden cog on a keychain. It works.'},
+ {id:'h4',name:'Mega Factory',cost:6000,icon:'bot2',x:385,y:1100,p:'g4',fx:{prodx:3},fl:'An assembly line that builds assembly lines.'},
+ {id:'cap3',name:'Living Legend',cost:25000,icon:'flag',x:220,y:1210,ps:['h1','h2','h3','h4'],fx:{prodx:10,click:10},fl:'Rookies ask for your autograph at every event.'},
+ // repeatable: each level costs more than the last, so trophies always have somewhere to go
+ {id:'m1',name:'Production Mastery',icon:'gear',x:55,y:1340,p:'cap3',rep:{base:5000,g:1.5,max:0,each:'All production ×1.15',fx:l=>({prodx:1.15**l})},fx:{},fl:'There is always one more bolt to tighten.'},
+ {id:'m2',name:'Click Mastery',icon:'hexkey',x:165,y:1340,p:'cap3',rep:{base:5000,g:1.5,max:0,each:'Clicking ×1.2',fx:l=>({click:1.2**l})},fx:{},fl:'Your thumb has a training plan.'},
+ {id:'m3',name:'Golden Mastery',icon:'star',x:275,y:1340,p:'cap3',rep:{base:8000,g:1.6,max:20,each:'Golden cogs 5% more often',fx:l=>({gf:1.05**l})},fx:{},fl:'You can smell gold now.'},
+ {id:'m4',name:'Shard Mastery',icon:'shard',x:385,y:1340,p:'cap3',rep:{base:8000,g:1.6,max:20,each:'+10% golden shards',fx:l=>({shx:.1*l})},fx:{},fl:'Every shard counts twice. Well, 1.1 times.'}
 ];
+// mastery levels: cost of each level, total spent so far
+const skLv=id=>(st.skLv&&st.skLv[id])||0;
+const repCost=(s,l)=>Math.ceil(s.rep.base*s.rep.g**l);
+const repSpent=s=>{let t=0;for(let i=0;i<skLv(s.id);i++)t+=repCost(s,i);return t};
+const repMax=s=>s.rep.max&&skLv(s.id)>=s.rep.max;
 const parentsOf=s=>s.ps||(s.p?[s.p]:[]);
 
 // robot config: three slots, like a loadout. A module is strongest in Main and weaker in Support and Backup
@@ -1104,6 +1188,28 @@ const A=(id,name,desc,icon,ok)=>ACH.push({id,name,desc,icon,ok});
  A('mg_wire','Cable Manager','Win gold in Wire the Hub.','hub',md('wire'));
  A('mg_drone','Clear Skies','Win gold in Drone Launch.','star',md('drone'));
  A('mg_all','Pit Champion','Win gold in all six Pit Games.','trophy',()=>['pollen','screw','hook','sort','wire','drone'].every(k=>md(k)()))}
+// secret achievements hide their name and how-to until you earn them
+const AS_=(id,name,desc,icon,ok)=>{A(id,name,desc,icon,ok);ACH[ACH.length-1].secret=1};
+{const F=k=>()=>!!st.flags[k],AR=()=>st.arc||{},DS=()=>(st.arc&&st.arc.dDone)||0;
+ A('sty_all','Time Traveler','Build your robot for all eight FTC seasons.','mec',()=>STYLES.every(S=>S.id==='bio'||st.flags['sty_'+S.id]));
+ A('mg_25','Arcade Rat','Finish 25 Pit Games.','pad',()=>(AR().plays||0)>=25);
+ A('mg_100','High Score Hunter','Finish 100 Pit Games.','pad',()=>(AR().plays||0)>=100);
+ A('mg_med','Medal Collector','Win a medal in all six Pit Games.','star',()=>['pollen','screw','hook','sort','wire','drone'].every(k=>((AR().medal||{})[k]||0)>=1));
+ A('dc_1','Daily Driver','Beat a daily challenge.','pad',()=>DS()>=1);
+ A('dc_7','Regular','Beat 7 daily challenges.','pad',()=>DS()>=7);
+ A('dc_30','Season Ticket','Beat 30 daily challenges.','trophy',()=>DS()>=30);
+ A('sh_500','Shard Hoarder','Earn 500 golden shards in total.','shard',()=>(st.shardsAll||0)>=500);
+ A('twist','Plot Twist','Start a season with a season twist.','book',()=>st.season>1);
+ A('dyn','Dynasty','Unlock the Dynasty skill.','trophy',()=>st.skills.includes('cap2'));
+ A('skin25','Full Wardrobe','Unlock 25 cog skins.','sticker',()=>SKIN_INFO.filter(x=>x[2]()).length>=25);
+ A('cust','Makeover','Open the Customize panel.','brush',F('cust'));
+ AS_('sx_scrap','Scrap Heap','Build 3 prototypes at the bench.','cnc',()=>(st.protos||0)>=3);
+ AS_('sx_coin','Insert Coin','Tap the Arcade tab 10 times in a row.','pad',F('coin'));
+ AS_('sx_news','Breaking News','Tap the news ticker 15 times.','label',F('news15'));
+ AS_('sx_owl','Night Owl','Play between midnight and 4 AM.','battery',F('owl'));
+ AS_('sx_quick','Quick Draw','Catch a golden cog less than a second after it appears.','star',F('quick'));
+ AS_('sx_boo','Boo!','Name your team "Boo".','sticker',F('boo'));
+ AS_('sx_zero','Participation Trophy','Finish a Pit Game with 0 points.','trophy',F('zero'))}
 PARTS.forEach(p=>A('own_'+p.id,`Fifty ${plural(p.name)}`,`Own 50 ${plural(p.name)} at once.`,p.id,()=>own(p.id)>=50));
 A('full','Fully Assembled','Own at least one of every part at once.','crew',()=>PARTS.every(p=>own(p.id)>0));
 [[1,'Lucky Find'],[10,'Gold Rush'],[50,'Midas Mechanic'],[150,'Golden Age']].forEach(([n,nm],i)=>A('gold'+i,nm,`Catch ${n} golden cog${n>1?'s':''}.`,'star',()=>st.gold>=n));
@@ -1112,7 +1218,10 @@ A('tools','Fully Stocked','Own every tool in the Toolbox.','toolbox',()=>st.tool
 [[2,'Rookie No More'],[5,'Veteran Team'],[10,'Dynasty']].forEach(([n,nm],i)=>A('sea'+i,nm,`Reach season ${n}.`,'trophy',()=>st.season>=n));
 [[100,'First Shot'],[1000,'Sharpshooter'],[1e4,'Pollen Cannon'],[1e5,'Field Flooder']].forEach(([n,nm],i)=>A('shot'+i,nm,`Score ${fmt(n)} game pieces with your robot.`,'sonic',()=>(st.shots||0)>=n));
 [[1,'Challenge Accepted'],[5,'Overachiever']].forEach(([n,nm],i)=>A('goal'+i,nm,`Complete ${n} season goal${n>1?'s':''}.`,'grant',()=>st.goals>=n));
-A('tree','Skill Tree Topped','Unlock every skill in the skill tree.','bee',()=>st.skills.length>=SK.length);
+A('tree','Skill Tree Topped','Unlock every skill in the skill tree.','bee',()=>SK.every(x=>x.rep||st.skills.includes(x.id)));
+A('legend','Living Legend','Unlock the Living Legend skill.','flag',()=>st.skills.includes('cap3'));
+A('mast10','Master Builder','Reach level 10 in a mastery skill.','gear',()=>SK.some(x=>x.rep&&skLv(x.id)>=10));
+A('mast50','Grandmaster','Reach 50 mastery levels in total.','trophy',()=>SK.reduce((a,x)=>a+(x.rep?skLv(x.id):0),0)>=50);
 A('shard1','Shiny Things','Buy your first upgrade in the Shard Shop.','shard',()=>Object.keys(st.shop||{}).length>0);
 A('shard5','Solid Gold','Max out an upgrade in the Shard Shop.','shard',()=>Object.values(st.shop||{}).some(t=>t>=5));
 A('style','Fresh Look','Rebuild your robot for a different FTC season.','mec',()=>!!st.flags.style);
@@ -1157,7 +1266,7 @@ const SEASON_REQ=1e11;
 const SLOT_KEYS=['ftc-cog-clicker-v1','ftc-cog-clicker-s2','ftc-cog-clicker-s3'];
 let slot=0;try{slot=+localStorage.getItem('cog-slot')||0}catch(e){}if(!(slot>=0&&slot<3))slot=0;
 const KEY=SLOT_KEYS[slot];
-const fresh=()=>({pts:0,total:0,life:0,clicks:0,lclicks:0,sClick:0,lClick:0,owned:{},ups:[],tools:[],skills:[],trophies:0,btro:0,season:1,gold:0,sGold:0,shots:0,time:0,ltime:0,best:0,ach:[],goals:0,goalState:0,flags:{},cfg:{slots:[null,null,null],swaps:3,swapT:0},lab:{done:[],cur:null,end:0},paint:{},team:'',bench:{build:null,shelf:[]},protos:0,ods:0,deals:0,bought:0,shards:0,shardsAll:0,shop:{},style:'bio',skin:null,skinsGot:[],arc:{best:{},medal:{},next:{},plays:0},last:Date.now()});
+const fresh=()=>({pts:0,total:0,life:0,clicks:0,lclicks:0,sClick:0,lClick:0,owned:{},ups:[],tools:[],skills:[],trophies:0,btro:0,season:1,gold:0,sGold:0,shots:0,time:0,ltime:0,best:0,ach:[],goals:0,goalState:0,flags:{},cfg:{slots:[null,null,null],swaps:3,swapT:0},lab:{done:[],cur:null,end:0},paint:{},team:'',bench:{build:null,shelf:[]},protos:0,ods:0,deals:0,bought:0,shards:0,shardsAll:0,shop:{},style:'bio',skin:null,skinsGot:[],arc:{best:{},medal:{},next:{},plays:0},twist:null,skLv:{},last:Date.now()});
 let st=fresh();
 // fill in anything an older or hand-edited save is missing, so the game never trips over it
 function fixSave(o){const f=fresh();for(const k in f){const d=f[k],v=o[k];
@@ -1239,6 +1348,20 @@ const GSHOP=[
  {id:'token',name:'Arcade Tokens',icon:'pad',tx:t=>`Pit Games rewards come back ${pct(.1*t)} sooner`,fx:()=>({})},
  {id:'prize',name:'Prize Counter',icon:'trophy',tx:t=>`+${pct(.2*t)} points from Pit Games`,fx:()=>({})}
 ];
+// each season after the first gets a random twist; the first season stays plain
+const TWISTS=[
+ {id:'gold',name:'Golden Season',tx:'golden cogs appear twice as often',fx:()=>({gf:2})},
+ {id:'click',name:'Clicker Season',tx:'clicks are 3× as strong',fx:()=>({click:3})},
+ {id:'cheap',name:'Bargain Season',tx:'parts cost 15% less',fx:()=>({pc:.85})},
+ {id:'arc',name:'Arcade Season',tx:'Pit Games pay twice as many points',fx:()=>({arcx:2})},
+ {id:'lab',name:'Research Season',tx:'research runs twice as fast',fx:()=>({labx:2})},
+ {id:'strong',name:'Strong Start',tx:'+50% production',fx:()=>({glob:.5})},
+ {id:'night',name:'Night Shift',tx:'offline earnings are doubled',fx:()=>({offr:2})},
+ {id:'part',name:'Part of the Season',tx:null,fx:t=>({parts:{[t.p]:5}})}];
+function pickTwist(prev){const pool=TWISTS.filter(t=>t.id!==prev);const t=pool[Math.floor(Math.random()*pool.length)];
+  return t.id==='part'?{id:'part',p:PARTS[Math.floor(Math.random()*Math.min(PARTS.length,12))].id}:{id:t.id}}
+const twistOf=()=>st.season>1&&st.twist?TWISTS.find(t=>t.id===st.twist.id):null;
+const twistTxt=()=>{const t=twistOf();if(!t)return '';return t.id==='part'?`${plural(PN[st.twist.p].name)} make 5× as much`:t.tx};
 const gTier=id=>(st.shop&&st.shop[id])||0;
 function mods(){
   const m={click:1,cpct:0,glob:1,part:{},pc:1,uc:1,gf:1,off:0,kit:0,keep:0,tp:.01,prodx:1,auto:0,gd:1,nopen:0,achb:.01,achp:0,clickx:1,crit:0,combo:0,ovd:1,swapf:1,cfgs:0,critx:10,odx:3,labx:1,autox:1,offr:1,arcx:1,arcb:1,shx:0};
@@ -1249,9 +1372,11 @@ function mods(){
     if(f.clickx)m.clickx*=f.clickx;if(f.crit)m.crit+=f.crit;if(f.combo)m.combo+=f.combo;if(f.ovd)m.ovd*=f.ovd;if(f.swapf)m.swapf*=f.swapf;if(f.cfgs)m.cfgs=1;
     if(f.critx)m.critx=Math.max(m.critx,f.critx);if(f.odx)m.odx=Math.max(m.odx,f.odx);if(f.labx)m.labx*=f.labx;if(f.autox)m.autox*=f.autox;if(f.offr)m.offr*=f.offr;if(f.arcx)m.arcx*=f.arcx;if(f.arcb)m.arcb*=f.arcb;if(f.shx)m.shx+=f.shx};
   GSHOP.forEach(g=>{const t=gTier(g.id);if(t)add(g.fx(t))});
+  {const t=twistOf();if(t)add(t.fx(st.twist))}
   st.ups.forEach(id=>{const u=UPS.find(x=>x.id===id);if(u)add(u.fx)});
   st.tools.forEach(id=>{const t=TOOLS.find(x=>x.id===id);if(t)add(t.fx)});
   st.skills.forEach(id=>{const s=SK.find(x=>x.id===id);if(s)add(s.fx)});
+  SK.forEach(x=>{if(x.rep&&skLv(x.id))add(x.rep.fx(skLv(x.id)))});
   st.lab.done.forEach(id=>{const r=LAB.find(x=>x.id===id);if(r)add(r.fx)});
   const pw=m.cfgs?[1,.75,.4]:[1,.5,.25];
   st.cfg.slots.forEach((id,i)=>{const c=CFG.find(x=>x.id===id);if(c)add(c.fx(pw[i]))});
@@ -1311,7 +1436,7 @@ function setTab(t){tab=t;
   $('buySeg').hidden=t!=='parts';$('toolCount').hidden=t!=='tools';toolKey='';achKey='';labKey='';
   benchKey='';gpKey='';if(t==='lab'){labNew=0;tabDots()}
   tick(0)}
-$('tabParts').onclick=()=>setTab('parts');$('tabTools').onclick=()=>setTab('tools');$('tabLab').onclick=()=>setTab('lab');$('tabBench').onclick=()=>setTab('bench');$('tabGames').onclick=()=>setTab('games');
+$('tabParts').onclick=()=>setTab('parts');$('tabTools').onclick=()=>{seenNew('tools');setTab('tools')};$('tabLab').onclick=()=>{seenNew('lab');setTab('lab')};$('tabBench').onclick=()=>{seenNew('bench');setTab('bench')};$('tabGames').onclick=()=>{seenNew('games');arcTap();setTab('games')};
 // awards and stats live in their own window
 let book=null;
 function openBook(k){book=k;achKey='';statAcc=9;if(k==='ach'){achNew=0;tabDots()}
@@ -1424,12 +1549,13 @@ function sparks(x,y,n,dist,ring){
 const goldDelay=()=>(60000+Math.random()*90000)/M.gf;
 let goldT=setTimeout(spawnGold,goldDelay()),goldHide,twinkle;
 const goldCenter=()=>{const g=$('gold');return [g.offsetLeft+38,g.offsetTop+38]};
-function spawnGold(){const g=$('gold'),r=wrap.getBoundingClientRect();
+let goldAt=0;
+function spawnGold(){goldAt=performance.now();const g=$('gold'),r=wrap.getBoundingClientRect();
   g.style.left=(Math.random()*(r.width-80))+'px';g.style.top=(Math.random()*(r.height-80))+'px';g.style.display='block';
   sparks(...goldCenter(),12,50,true);
   twinkle=setInterval(()=>sparks(...goldCenter(),2,40),350);
   goldHide=setTimeout(()=>{clearInterval(twinkle);g.style.display='none';goldT=setTimeout(spawnGold,goldDelay())},13000)}
-$('gold').onclick=()=>{clearTimeout(goldHide);clearInterval(twinkle);sparks(...goldCenter(),28,130,true);$('gold').style.display='none';st.gold++;snd.sparkle();
+$('gold').onclick=()=>{if(performance.now()-goldAt<1000)st.flags.quick=1;clearTimeout(goldHide);clearInterval(twinkle);sparks(...goldCenter(),28,130,true);$('gold').style.display='none';st.gold++;snd.sparkle();
   st.sGold=(st.sGold||0)+1;
   const pool=GOLDFX.filter(x=>!(x.bad&&M.nopen));
   let r=Math.random()*pool.reduce((a,x)=>a+x.w,0),fx=pool[0];for(const x of pool){if((r-=x.w)<0){fx=x;break}}
@@ -1452,10 +1578,12 @@ function renderAch(){
   if(k===achKey)return;achKey=k;
   const per=(M.achb+M.achp)*100;
   $('achHead').innerHTML=`<b>${st.ach.length}</b> of ${ACH.length} achievements · <span class="c">+${Math.round(st.ach.length*per)}% production</span> <span class="empty">(each one adds +${+per.toFixed(1)}%)</span>`;
-  $('achGrid').innerHTML=ACH.map(a=>`<button class="aw ${st.ach.includes(a.id)?'got':'lock'}${achSel===a.id?' sel':''}" data-id="${a.id}" aria-label="${a.name}">${ICON[a.icon]}</button>`).join('');
+  $('achGrid').innerHTML=ACH.map(a=>{const got=st.ach.includes(a.id),hide=a.secret&&!got;return `<button class="aw ${got?'got':'lock'}${achSel===a.id?' sel':''}" data-id="${a.id}" aria-label="${hide?'Secret achievement':a.name}">${hide?'<b class="q">?</b>':ICON[a.icon]}</button>`}).join('');
   $('achGrid').querySelectorAll('.aw').forEach(b=>{b.onmouseenter=b.onfocus=b.onclick=()=>{achSel=b.dataset.id;achInfo()}});
   achInfo()}
 function achInfo(){const a=ACH.find(x=>x.id===achSel);
+  const hid=a&&a.secret&&!st.ach.includes(a.id);
+  if(hid){$('achInfo').innerHTML=`<span class="ic"><b class="q">?</b></span><span><b>Secret achievement</b> · <span class="empty">Locked</span><br>Keep exploring. Some awards only show up when you find them.</span>`;return}
   $('achInfo').innerHTML=a?`<span class="ic">${ICON[a.icon]}</span><span><b>${a.name}</b> · ${st.ach.includes(a.id)?'<span class="c">Unlocked</span>':'<span class="empty">Locked</span>'}<br>${a.desc}</span>`:'<span class="empty">Hover or tap an achievement to see how to get it.</span>'}
 
 // ---------- season goals ----------
@@ -1485,6 +1613,28 @@ function renderStats(){
 const TABS={parts:'parts',tools:'tools',lab:'labPane',bench:'benchPane',games:'gamesPane'};
 const DOT='<i class="dot" aria-label="new"></i>';
 function tabDots(){$('awBtn').innerHTML=ICON.trophy.replace('<svg ','<svg aria-hidden="true" ')+'Awards'+(achNew?DOT:'');$('awBtn').setAttribute('aria-label',achNew?`Awards, ${achNew} new`:'Awards');$('tabLab').innerHTML='Lab'+(labNew?DOT:'')}
+
+// progressive reveal: tabs and buttons appear once they are useful, with a short "new" pop
+const REVEAL=[
+ {k:'tools',el:['tabTools'],ok:()=>st.life>=150||st.tools.length>0||st.season>1,msg:'New: the Toolbox tab. Tools give permanent bonuses.'},
+ {k:'lab',el:['tabLab'],ok:()=>labOpen(),msg:'New: the Lab tab. Research runs even while you are away.'},
+ {k:'bench',el:['tabBench'],ok:()=>benchOpen(),msg:'New: the Bench tab. Combine parts into prototypes.'},
+ {k:'games',el:['tabGames','nvGames'],ok:()=>st.life>=500||st.season>1||(st.arc&&st.arc.plays>0),msg:'New: the Arcade tab. Play Pit Games for boosts and rewards.'},
+ {k:'shards',el:['shBtn','nvShard'],ok:()=>(st.shardsAll||0)>0||(st.gold||0)>0||st.season>1||Object.keys(st.shop||{}).length>0,msg:'New: golden shards! Spend them in the Shard Shop.'},
+ {k:'awards',el:['awBtn'],ok:()=>st.ach.length>0||st.season>1,msg:null},
+ {k:'season',el:['seasonBtn'],ok:()=>st.life>=1e6||st.season>1||st.trophies>0,msg:'New: the skill tree. Start a new season to earn trophies.'}];
+const RV_TAB={tools:'tabTools',lab:'tabLab',bench:'tabBench',games:'tabGames'};
+let rvKey='',rvBoot=true;
+function seenNew(k){if(st.flags['rvn_'+k]){delete st.flags['rvn_'+k];rvKey=''}}
+function revealCheck(){let k='';
+  for(const r of REVEAL){let on=!!st.flags['rv_'+r.k];
+    if(!on&&r.ok()){on=true;st.flags['rv_'+r.k]=1;if(!rvBoot&&r.msg){st.flags['rvn_'+r.k]=1;toast(r.msg);snd.chime()}}
+    k+=(on?1:0)+(st.flags['rvn_'+r.k]?'n':'')}
+  rvBoot=false;if(k===rvKey)return;rvKey=k;
+  for(const r of REVEAL){const on=!!st.flags['rv_'+r.k];r.el.forEach(id=>{const e=$(id);if(e)e.hidden=!on});
+    const t=RV_TAB[r.k];if(t)$(t).classList.toggle('fresh',!!st.flags['rvn_'+r.k])}
+  if(RV_TAB[tab]&&$(RV_TAB[tab]).hidden)setTab('parts');
+  tabDots();arcBtnKey='';navMark()}
 
 // ---------- prototype bench ----------
 let benchSel=[],benchKey='';
@@ -1626,7 +1776,7 @@ function openPaint(){const P=st.paint;
 function refreshPaint(){$('psvg').innerHTML=robotSVG(true).replace(/ id="[^"]*"/g,'');
   $('pctl').querySelectorAll('.sw button').forEach(b=>b.setAttribute('aria-pressed',paintOf(b.dataset.z)===b.dataset.c));
   $('pctl').querySelectorAll('input[type=color]').forEach(b=>{if(document.activeElement!==b)b.value=paintOf(b.dataset.z)})}
-$('paintBtn').onclick=openPaint;
+
 
 // ---------- team name: tap the title to rename ----------
 const PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>';
@@ -1640,7 +1790,7 @@ function editTeam(){const h=$('title');
   h.innerHTML=`<input id="teamIn" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Team name" aria-label="Team name" value="${esc(st.team||'')}">`;
   const i=$('teamIn');i.focus();i.select();let done=false;
   const end=keep=>{if(done)return;done=true;
-    if(keep){const v=i.value.replace(/\s+/g,' ').trim().slice(0,24);if(v!==(st.team||'')){st.team=v;save();snd.chime();toast(v?`Team name set: ${v}`:'Team name cleared.')}}
+    if(keep){const v=i.value.replace(/\s+/g,' ').trim().slice(0,24);if(v!==(st.team||'')){st.team=v;if(/^boo!*$/i.test(v)){st.flags.boo=1;setTimeout(checkAch,400)}save();snd.chime();toast(v?`Team name set: ${v}`:'Team name cleared.')}}
     teamShown=null;renderTeam();$('teamBtn').focus()};
   i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();end(true)}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();end(false)}};
   i.onblur=()=>end(true)}
@@ -1675,10 +1825,10 @@ function dealTick(){const el=$('deal');
 // ---------- cog skins ----------
 function renderSkins(){const cur=st.skin&&skinOk(st.skin)?st.skin:null;
   $('skinGrid').innerHTML=`<button class="skc${cur?'':' cur'}" data-k=""><svg viewBox="0 0 200 200">${cogBody(skinAuto())}</svg><b>Automatic</b><span>${cur?'Always shows your newest cog upgrade':'Selected · shows your newest cog upgrade'}</span></button>`+
-    SKIN_INFO.map(([k,n,ok,how])=>{const got=ok();return `<button class="skc${got?'':' lock'}${cur===k?' cur':''}" data-k="${k}"${got?'':' aria-disabled="true"'}>${cogIcon(k)}<b>${n}</b><span>${cur===k?'Selected':got?'Unlocked':how}</span></button>`}).join('');
+    SKIN_INFO.map(([k,n,ok,how,sec])=>{const got=ok(),hide=sec&&!got;return `<button class="skc${got?'':' lock'}${hide?' sec':''}${cur===k?' cur':''}" data-k="${k}"${got?'':' aria-disabled="true"'}>${cogIcon(k)}<b>${hide?'Secret cog':n}</b><span>${cur===k?'Selected':got?'Unlocked':how}</span></button>`}).join('');
   $('skinGrid').querySelectorAll('.skc').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k&&!skinOk(k)){snd.boop();return}
     st.skin=k||null;snd.click(.6);renderSkins();renderCog()})}
-$('skinBtn').onclick=()=>{renderSkins();$('skins').classList.add('on');$('skinsX').focus()};
+
 $('skinsX').onclick=()=>$('skins').classList.remove('on');
 $('skins').onclick=e=>{if(e.target===$('skins'))$('skins').classList.remove('on')};
 
@@ -1697,19 +1847,21 @@ $('paint').onclick=e=>{if(e.target===$('paint'))$('paint').classList.remove('on'
 
 // ---------- skill tree ----------
 let tsel=null,confirmSeason=false;
-const skState=s=>st.skills.includes(s.id)?'got':parentsOf(s).every(p=>st.skills.includes(p))?'av':'lock';
-const unspent=()=>troTotal()-st.skills.reduce((a,id)=>a+(SK.find(s=>s.id===id)?.cost||0),0);
+const skState=s=>s.rep?(!parentsOf(s).every(p=>st.skills.includes(p))?'lock':repMax(s)?'got':'av'):st.skills.includes(s.id)?'got':parentsOf(s).every(p=>st.skills.includes(p))?'av':'lock';
+const skCost=s=>s.rep?repCost(s,skLv(s.id)):s.cost;
+const unspent=()=>troTotal()-st.skills.reduce((a,id)=>a+(SK.find(s=>s.id===id)?.cost||0),0)-SK.reduce((a,s)=>a+(s.rep?repSpent(s):0),0);
 function drawTree(){
   const hexR=34;
-  let h=SK.flatMap(s=>parentsOf(s).map(pid=>{const p=SK.find(x=>x.id===pid);const on=st.skills.includes(s.id);
+  let h=SK.flatMap(s=>parentsOf(s).map(pid=>{const p=SK.find(x=>x.id===pid);const on=s.rep?skLv(s.id)>0:st.skills.includes(s.id);
     if(p.x===s.x)return `<line class="lk${on?' on':''}" x1="${p.x}" y1="${p.y}" x2="${s.x}" y2="${s.y}"/>`;
-    const my=p.id==='root'?110:p.id==='cap'?s.y-48:s.ps?s.y-44:(p.y+s.y)/2;
+    const my=p.id==='root'?110:['cap','cap2','cap3'].includes(p.id)?s.y-48:s.ps?s.y-44:(p.y+s.y)/2;
     return `<path class="lk${on?' on':''}" d="M${p.x} ${p.y}V${my}H${s.x}V${s.y}" fill="none"/>`})).join('');
   h+=SK.map(s=>{const k=skState(s);
     return `<g class="nd ${k}${tsel===s.id?' sel':''}" data-id="${s.id}" tabindex="0" role="button" aria-label="${s.name}">
     <polygon class="h" points="${hexPts(s.x,s.y,hexR,-Math.PI/2)}"/>
     <g class="ico">${ICON[s.icon].replace('<svg ',`<svg x="${s.x-17}" y="${s.y-17}" width="34" height="34" `)}</g>
-    ${k==='got'?'':`<circle class="cb" cx="${s.x+26}" cy="${s.y-22}" r="11"/><text class="ct" x="${s.x+26}" y="${s.y-18}">${s.cost}</text>`}
+    ${s.rep?`<rect class="lv" x="${s.x-22}" y="${s.y+18}" width="44" height="16" rx="8"/><text class="lvt" x="${s.x}" y="${s.y+30}">Lv ${skLv(s.id)}</text>`:''}
+    ${k==='got'?'':(()=>{const c=fmt(skCost(s)),w=Math.max(22,c.length*7+10);return `<rect class="cb" x="${s.x+26-w/2}" y="${s.y-33}" width="${w}" height="22" rx="11"/><text class="ct" x="${s.x+26}" y="${s.y-18}">${c}</text>`})()}
     <text class="lbl" x="${s.x}" y="${s.y+hexR+15}">${s.name}</text></g>`}).join('');
   $('tsvg').innerHTML=h;
   $('tsvg').querySelectorAll('.nd').forEach(g=>{const s=SK.find(x=>x.id===g.dataset.id);
@@ -1718,10 +1870,11 @@ function drawTree(){
   const u=unspent();
   $('troLine').textContent=`${troTotal()} trophies earned · ${u} to spend · +${Math.round((M.tro-1)*100)}% production from trophies`;
   const s=SK.find(x=>x.id===tsel);
-  if(!s)$('tinfo').innerHTML='<span class="fl">Pick a hexagon to see what it does. Each one costs trophies and needs the hexagon above it. World Champions is the endgame, and the legacy tier below it goes even further.</span>';
+  if(!s)$('tinfo').innerHTML='<span class="fl">Pick a hexagon to see what it does. Each one costs trophies and needs the hexagon above it. World Champions is the endgame. Below it are the legacy and mastery tiers, and the mastery skills at the very bottom can be leveled up forever.</span>';
   else{const k=skState(s);
-    $('tinfo').innerHTML=`<span style="flex:1 1 260px"><b>${s.name}</b><br>${fxText(s.fx)} <span class="fl">${s.fl}</span></span>`+
-      (k==='got'?'<span class="c" style="color:#6fe6f3">Unlocked</span>':k==='lock'?`<span class="fl">Unlock ${parentsOf(s).filter(p=>!st.skills.includes(p)).map(p=>SK.find(x=>x.id===p).name).join(' and ')} first</span>`:`<button class="btn" id="skBuy" ${u<s.cost?'disabled':''}>Unlock for ${s.cost} troph${s.cost>1?'ies':'y'}</button>`);
+    const c=skCost(s),L=skLv(s.id);
+    $('tinfo').innerHTML=`<span style="flex:1 1 260px"><b>${s.name}</b>${s.rep?` · Level ${L}${s.rep.max?` of ${s.rep.max}`:''}`:''}<br>${s.rep?`Each level: ${s.rep.each}. Mastery skills never run out${s.rep.max?' until the last level':''}, and each level costs more.`:fxText(s.fx)} <span class="fl">${s.fl}</span></span>`+
+      (k==='got'?`<span class="c" style="color:#6fe6f3">${s.rep?'Maxed out':'Unlocked'}</span>`:k==='lock'?`<span class="fl">Unlock ${parentsOf(s).filter(p=>!st.skills.includes(p)).map(p=>SK.find(x=>x.id===p).name).join(' and ')} first</span>`:`<button class="btn" id="skBuy" ${u<c?'disabled':''}>${s.rep?`Level up for ${fmt(c)}`:`Unlock for ${fmt(c)}`} troph${c>1?'ies':'y'}</button>`);
     const b=$('skBuy');if(b)b.onclick=()=>buySkill(s)}
   const g=trophyGain(),ready=st.total>=SEASON_REQ&&g>0;
   $('season').innerHTML=`<span style="flex:1 1 260px"><b>Start season ${st.season+1}</b>${ready?`Scrap this robot and start over with <span style="color:#ffd23f">+${g} troph${g>1?'ies':'y'}</span>. You keep trophies and skills; points, parts and upgrades reset${M.keep?'':', and so does the Toolbox'}.`:
@@ -1729,16 +1882,27 @@ function drawTree(){
     <button class="btn${confirmSeason?' warn':''}" id="goSeason" ${ready?'':'disabled'}>${confirmSeason?'Tap again to confirm':'New season'}</button>`;
   $('goSeason').onclick=()=>{if(!confirmSeason){confirmSeason=true;drawTree();return}newSeason()};
 }
-function buySkill(s){if(skState(s)!=='av')return drawTree();if(unspent()<s.cost){toast('Not enough trophies yet.');return}
+function buySkill(s){if(skState(s)!=='av')return drawTree();if(unspent()<skCost(s)){toast('Not enough trophies yet.');return}
+  if(s.rep){st.skLv=st.skLv||{};st.skLv[s.id]=skLv(s.id)+1;snd.ratchet();M=mods();toast(`${s.name} is now level ${skLv(s.id)}`);drawTree();tick(0);return}
   st.skills.push(s.id);snd.chime();M=mods();toast(`Skill unlocked: ${s.name}`);drawTree();tick(0)}
 function newSeason(){
   const g=trophyGain();if(st.total<SEASON_REQ||g<1)return;
   const keepTools=M.keep?st.tools:[];
   st.trophies+=g;st.season++;st.pts=0;st.total=0;st.clicks=0;st.sClick=0;st.sGold=0;st.time=0;st.goalState=0;st.owned={};st.ups=[];st.tools=keepTools;st.bench={build:null,shelf:[]};
-  buffs=[];deal=null;dealKey='';dealT=now()+90000;combo=0;odEnd=0;M=mods();
+  st.twist=pickTwist(st.twist&&st.twist.id);buffs=[];deal=null;dealKey='';dealT=now()+90000;combo=0;odEnd=0;M=mods();
   if(M.kit)st.owned={standoff:10,spacer:10,uch:10};
   {const t=gTier('kit');if(t){const o=st.owned;o.standoff=(o.standoff||0)+15*t;o.spacer=(o.spacer||0)+10*t;o.uch=(o.uch||0)+5*t}}
-  confirmSeason=false;upKey=null;toolKey='';save();snd.fanfare();drawTree();tick(0);toast(`Season ${st.season} begins with ${troTotal()} trophies.`)}
+  confirmSeason=false;upKey=null;toolKey='';save();snd.fanfare();drawTree();tick(0);$('tree').classList.remove('on');seasonFx(g)}
+function seasonFx(g){const el=$('sfx');if(!el)return;
+  el.querySelector('.sfx-gear').innerHTML=`<svg viewBox="0 0 200 200">${cogBody(skinNow())}</svg>`;
+  $('sfxN').textContent=`Season ${st.season}`;$('sfxT').textContent=`+${fmt(g)} troph${g===1?'y':'ies'} · ${fmt(troTotal())} in total`;
+  const t=twistOf();$('sfxC').innerHTML=t?`<b>${t.name}</b>${twistTxt()[0].toUpperCase()+twistTxt().slice(1)} this season.`:'';
+  el.querySelectorAll('.sfx-tro').forEach(x=>x.remove());
+  for(let i=0;i<18;i++){const d=document.createElement('span');d.className='sfx-tro';d.innerHTML=ICON.trophy;
+    d.style.left=Math.random()*100+'%';d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=(.3+Math.random()*1.4)+'s';d.style.setProperty('--r',(Math.random()*720-360)+'deg');el.appendChild(d)}
+  el.classList.remove('out');el.hidden=false;clearTimeout(el._t);
+  const close=()=>{if(el.hidden||el.classList.contains('out'))return;el.classList.add('out');setTimeout(()=>{el.hidden=true;el.classList.remove('out')},450)};
+  el.onclick=close;el._t=setTimeout(close,still?1800:5200)}
 function openTree(){confirmSeason=false;$('tree').classList.add('on');drawTree();$('treeX').focus()}
 $('seasonBtn').onclick=openTree;
 $('treeX').onclick=()=>$('tree').classList.remove('on');
@@ -1796,13 +1960,46 @@ const STYLES=[
    sonic:`<g id="fly"><path d="${gearPath(212,226,13,10,10,3.5)}" fill="${c.G}" stroke="${c.GD}" stroke-width="1.5" fill-rule="evenodd"/></g>`,
    slide:rails(244,236-H,H-40,c)+`<rect x="240" y="${222-H}" width="32" height="9" rx="3" fill="${c.GL}" stroke="${c.GD}" stroke-width="2"/>`,
    servo:`<rect x="198" y="${214-H}" width="50" height="8" rx="3" fill="${c.GL}" stroke="${c.GD}" stroke-width="2"/>`,
-   hinge:`<circle cx="202" cy="${222-H}" r="4" fill="${c.G}"/><path d="M202 ${222-H}l-8 15M202 ${222-H}l8 15" stroke="${c.G}" stroke-width="4" stroke-linecap="round"/>`}}}
+   hinge:`<circle cx="202" cy="${222-H}" r="4" fill="${c.G}"/><path d="M202 ${222-H}l-8 15M202 ${222-H}l8 15" stroke="${c.G}" stroke-width="4" stroke-linecap="round"/>`}}},
+ {id:'ug',name:'ULTIMATE GOAL',kind:'Ring shooter',desc:'A ramped flywheel shooter that fires orange rings, plus an arm for the wobble goal.',piece:'rings',verb:'launched',Verb:'Launch',
+  hint:'Add a Sonic Hub flywheel and the shooter starts firing rings.',fly:[250,158],cam:[0,-20],
+  shot:()=>({x:220,y:118,vx:-190-Math.random()*60,vy:-210-Math.random()*50,s:'o',r:8,c:'#ff8c1a'}),
+  draw:c=>({
+   motor:`<path d="M206 228V182l70-62h20q8 0 8 8v100z" fill="${c.PL}" stroke="${c.GD}" stroke-width="2.5" stroke-linejoin="round"/><path d="M214 186l62-54" stroke="${c.GD}" stroke-width="2" opacity=".5"/>`+Array.from({length:c.motors},(_,i)=>`<circle cx="${288}" cy="${150+i*34}" r="10" fill="#3a4a50" stroke="#56686e" stroke-width="2"/><circle cx="288" cy="${150+i*34}" r="4" fill="${c.CY}"/>`).join(''),
+   sonic:flyWheel(250,158,c),
+   gear:`<path d="M204 226l40-36" stroke="${c.GL}" stroke-width="10" stroke-linecap="round"/><path d="M204 226l40-36" stroke="${c.GD}" stroke-width="3" stroke-dasharray="4 4"/>`,
+   servo:`<path d="M300 214l46-18" stroke="${c.GL}" stroke-width="7" stroke-linecap="round"/><path d="M344 186v20l10-4" fill="none" stroke="${c.G}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,
+   hinge:`<circle cx="300" cy="214" r="6" fill="${c.G}" stroke="${c.GD}" stroke-width="2"/><circle cx="354" cy="230" r="10" fill="none" stroke="#2f6fe4" stroke-width="4"/><path d="M354 220v-26" stroke="#2f6fe4" stroke-width="3"/>`})},
+ {id:'ff',name:'FREIGHT FRENZY',kind:'Arm and carousel',desc:'A swinging arm that drops freight on the shipping hub, and a spinner for the duck carousel.',piece:'freight',verb:'delivered',Verb:'Deliver',
+  hint:'Add a Sonic Hub spinner and the arm starts delivering freight.',fly:[176,212],cam:[-96,40],
+  shot:()=>{const k=st.shots%4;return {x:318,y:120,vx:60+Math.random()*60,vy:-150-Math.random()*50,...(k===3?{s:'u',r:8,c:'#ffd23f'}:k===1?{s:'c',r:6,c:'#f4f7f8'}:{s:'s',r:7,c:'#f4a020'})}},
+  draw:c=>({
+   motor:`<rect x="216" y="166" width="44" height="62" rx="5" fill="${c.PL}" stroke="${c.GD}" stroke-width="2.5"/>`+Array.from({length:c.motors},(_,i)=>`<circle cx="238" cy="${210-i*24}" r="8" fill="#3a4a50" stroke="#56686e" stroke-width="2"/><circle cx="238" cy="${210-i*24}" r="3.5" fill="${c.CY}"/>`).join(''),
+   sonic:`<g id="fly"><circle cx="176" cy="212" r="20" fill="${c.DK}" stroke="#3a4a50" stroke-width="2"/><circle cx="176" cy="212" r="16" fill="none" stroke="${c.CY}" stroke-width="4" stroke-dasharray="5 4"/><circle cx="176" cy="212" r="5" fill="${c.SV}"/></g><path d="M196 214h20" stroke="${c.GL}" stroke-width="6"/>`,
+   slide:`<path d="M238 180L312 128" stroke="${c.GL}" stroke-width="12" stroke-linecap="round"/><path d="M238 180L312 128" stroke="${c.GD}" stroke-width="3" stroke-dasharray="5 5"/>`,
+   servo:`<path d="M300 110h34l-8 26h-20z" fill="${c.CY}" stroke="${c.ACD}" stroke-width="2" stroke-linejoin="round"/><path d="M306 118h22" stroke="${c.ACD}" stroke-width="1.5"/>`,
+   gear:`<ellipse cx="238" cy="234" rx="34" ry="6" fill="${c.GL}" stroke="${c.GD}" stroke-width="2"/>`,
+   hinge:`<circle cx="238" cy="180" r="7" fill="${c.G}" stroke="${c.GD}" stroke-width="2"/>`})},
+ {id:'sky',name:'SKYSTONE',kind:'Stone stacker',desc:'A vertical lift and a gripper that stack stones on the foundation, with the odd Skystone.',piece:'stones',verb:'stacked',Verb:'Stack',
+  hint:'Add a Sonic Hub spool and the gripper starts stacking stones.',fly:[304,212],cam:[-62,68],
+  shot:()=>{const H=itdH(own);return {x:196,y:214-H,vx:-40-Math.random()*40,vy:-110-Math.random()*40,s:'b',r:10,c:st.shots%6===5?'#1b2a2e':'#ffc61a'}},
+  draw:c=>{const H=itdH(c.o);return {
+   motor:slideBase(c),
+   sonic:spool(304,212,c)+`<path d="M304 199V${236-H}" stroke="#c9d3d6" stroke-width="1.5" opacity=".7"/>`,
+   slide:rails(236,240-H,H,c)+`<rect x="230" y="${224-H}" width="36" height="9" rx="3" fill="${c.GL}" stroke="${c.GD}" stroke-width="2"/>`,
+   servo:`<path d="M234 ${226-H}H192" stroke="${c.GL}" stroke-width="8" stroke-linecap="round"/><path d="M188 ${216-H}v20M204 ${216-H}v20" stroke="${c.G}" stroke-width="4" stroke-linecap="round"/>`,
+   gear:`<rect x="166" y="232" width="38" height="8" rx="2" fill="${c.GL}" stroke="${c.GD}" stroke-width="2"/><path d="M171 232v-8M199 232v-8" stroke="${c.G}" stroke-width="4" stroke-linecap="round"/>`,
+   hinge:`<circle cx="196" cy="${226-H}" r="5" fill="${c.G}" stroke="${c.GD}" stroke-width="2"/>`}}}
 ];
 const STY=id=>STYLES.find(s=>s.id===(id||st.style))||STYLES[0];
 function pieceSVG(b){const x=b.x.toFixed(1),y=b.y.toFixed(1),r=b.r,k='stroke="#0f1e22" stroke-width="1.5"';
   if(b.s==='r')return `<rect x="${(b.x-r).toFixed(1)}" y="${(b.y-r*.6).toFixed(1)}" width="${2*r}" height="${1.2*r}" rx="2" fill="${b.c}" ${k}/>`;
   if(b.s==='h')return `<polygon points="${hexPts(b.x,b.y,r,Math.PI/6)}" fill="${b.c}" ${k}/>`;
   if(b.s==='k')return `<path d="M${x} ${(b.y-r*1.4).toFixed(1)}L${(b.x+r*.8).toFixed(1)} ${(b.y+r*.7).toFixed(1)}H${(b.x-r*.8).toFixed(1)}z" fill="${b.c}" ${k} stroke-linejoin="round"/><rect x="${(b.x-r).toFixed(1)}" y="${(b.y+r*.7).toFixed(1)}" width="${2*r}" height="${r*.45}" fill="${b.c}" ${k}/>`;
+  if(b.s==='o')return `<circle cx="${x}" cy="${y}" r="${(r*.72).toFixed(1)}" fill="none" stroke="#0f1e22" stroke-width="${(r*.56+3).toFixed(1)}"/><circle cx="${x}" cy="${y}" r="${(r*.72).toFixed(1)}" fill="none" stroke="${b.c}" stroke-width="${(r*.56).toFixed(1)}"/>`;
+  if(b.s==='s')return `<rect x="${(b.x-r*.8).toFixed(1)}" y="${(b.y-r*.8).toFixed(1)}" width="${(1.6*r).toFixed(1)}" height="${(1.6*r).toFixed(1)}" rx="1.5" fill="${b.c}" ${k}/><path d="M${(b.x-r*.8).toFixed(1)} ${y}h${(1.6*r).toFixed(1)}" stroke="#0f1e22" stroke-width="1" opacity=".4"/>`;
+  if(b.s==='u')return `<ellipse cx="${x}" cy="${(b.y+r*.25).toFixed(1)}" rx="${r}" ry="${(r*.7).toFixed(1)}" fill="${b.c}" ${k}/><circle cx="${(b.x+r*.55).toFixed(1)}" cy="${(b.y-r*.6).toFixed(1)}" r="${(r*.5).toFixed(1)}" fill="${b.c}" ${k}/><path d="M${(b.x+r*1.02).toFixed(1)} ${(b.y-r*.62).toFixed(1)}l${(r*.5).toFixed(1)} ${(r*.15).toFixed(1)}-${(r*.5).toFixed(1)} ${(r*.2).toFixed(1)}z" fill="#ff8c1a"/>`;
+  if(b.s==='b')return `<rect x="${(b.x-r).toFixed(1)}" y="${(b.y-r*.5).toFixed(1)}" width="${2*r}" height="${r}" rx="1.5" fill="${b.c}" ${k}/><circle cx="${(b.x-r*.45).toFixed(1)}" cy="${y}" r="${(r*.2).toFixed(1)}" fill="#0f1e22" opacity=".45"/><circle cx="${(b.x+r*.45).toFixed(1)}" cy="${y}" r="${(r*.2).toFixed(1)}" fill="#0f1e22" opacity=".45"/>`;
   return `<circle cx="${x}" cy="${y}" r="${r}" fill="${b.c}" ${k}/>`}
 function robotSVG(full,sid){
   const o=full?()=>40:own,on=id=>full||o(id)>0;
@@ -2152,7 +2349,7 @@ function newsNext(){if(!newsQ.length){newsQ=newsPool().sort(()=>Math.random()-.5
   const m=newsQ.shift();newsLast=m;const el=$('newsT');el.classList.add('out');
   setTimeout(()=>{el.textContent=m;el.classList.remove('out')},still?0:350);
   clearTimeout(newsTimer);newsTimer=setTimeout(newsNext,12000)}
-$('news').onclick=()=>{snd.click(.2);newsNext()};
+let newsTaps=0;$('news').onclick=()=>{snd.click(.2);newsNext();if(++newsTaps>=15&&!st.flags.news15){st.flags.news15=1;checkAch()}};
 {const mq=matchMedia('(max-width:859px)'),place=()=>{const n=$('news');if(mq.matches)$('stats').after(n);else $('robot').appendChild(n)};place();mq.addEventListener('change',place)}
 // ---------- golden shards + shard shop ----------
 const SHARD_ICO=`<svg viewBox="0 0 64 64" aria-hidden="true">${ICON.shard.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`;
@@ -2174,7 +2371,8 @@ function renderShop(){const k=(st.shards||0)+'|'+JSON.stringify(st.shop||{});if(
       <button data-g="${g.id}" ${max?'disabled':''} class="${!max&&(st.shards||0)<c?'no':''}">${max?'Maxed out':`${SHARD_ICO}${c} · Buy tier ${t+1}`}</button></div>`}).join('');
   $('gsCards').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>buyG(GSHOP.find(x=>x.id===b.dataset.g)))}
 let shKey='';
-function renderShBtn(){const k=st.shards||0;if(k===shKey)return;shKey=k;$('shBtn').innerHTML=`${SHARD_ICO}${fmt(k)}`;$('shBtn').setAttribute('aria-label',`Shard Shop, ${k} golden shards`)}
+let twKey='';
+function renderShBtn(){revealCheck();{if(st.season>1&&!st.twist){st.twist=pickTwist();M=mods()}const k=st.season+JSON.stringify(st.twist||'');if(k!==twKey){twKey=k;const t=twistOf();$('twist').hidden=!t;if(t)$('twist').innerHTML=`<b>${t.name}:</b> ${twistTxt()}`}}const k=st.shards||0;if(k===shKey)return;shKey=k;$('shBtn').innerHTML=`${SHARD_ICO}${fmt(k)}`;$('shBtn').setAttribute('aria-label',`Shard Shop, ${k} golden shards`)}
 $('gsIco').innerHTML=SHARD_ICO;
 $('shBtn').onclick=()=>gsOn?closeShop():openShop();$('gsX').onclick=closeShop;
 addEventListener('resize',()=>{if(gsOn)placeShop()});
@@ -2197,6 +2395,25 @@ const shardSvg=s=>`<svg viewBox="0 0 64 64" width="${s}" height="${s}" aria-hidd
 const PIECES=[{s:'c',c:'#ffd23f',r:7},{s:'c',c:'#8b4fd6',r:9},{s:'c',c:'#2fbf71',r:9},{s:'r',c:'#2f6fe4',r:10},{s:'r',c:'#ffd23f',r:10},{s:'h',c:'#f4f7f8',r:10},{s:'k',c:'#e63946',r:10},{s:'c',c:'#e63946',r:9}];
 const pieceIcon=(p,sz)=>`<svg viewBox="0 0 30 30" width="${sz}" height="${sz}" aria-hidden="true">${pieceSVG({...p,x:15,y:16})}</svg>`;
 const UPDATES=[
+ {id:'hidden-gears',name:'Hidden Gears',tag:'A cleaner start, secret cogs and season twists',
+  theme:{bg:`radial-gradient(circle at 20% 30%,rgba(255,233,160,.25) 0 2px,transparent 3px),radial-gradient(circle at 70% 20%,rgba(255,255,255,.3) 0 1.5px,transparent 2.5px),radial-gradient(circle at 85% 70%,rgba(255,255,255,.25) 0 1.5px,transparent 2.5px),linear-gradient(160deg,#1c2350,#0b0f24 70%)`,ink:'#fff',shadow:'0 3px 0 #000',chip:'Secret update',chipBg:'#6f7cff',chipInk:'#fff',
+   stripe:'linear-gradient(90deg,#6f7cff,#ffe9a0,#6f7cff)',
+   goBg:'linear-gradient(160deg,#8f9bff,#5a66e6)',goInk:'#fff',goSh:'#2a3290',
+   icon:()=>`<span class="wpieces">${['midnight','ghost','bolt'].map(k=>`<svg viewBox="0 0 200 200" width="58" height="58">${cogBody(k)}</svg>`).join('')}<svg viewBox="0 0 200 200" width="58" height="58" style="filter:brightness(0) invert(.45)">${cogBody('pixel')}</svg></span>`,
+   conf:i=>i%3?'':`<svg viewBox="0 0 200 200" width="18" height="18">${cogBody(['midnight','ghost','bolt','scrap'][i%4])}</svg>`,confCols:['#6f7cff','#ffe9a0','#ffffff','#8f9bff']},
+  lines:[['new','What it adds',[
+   'A cleaner start: tabs and buttons now appear when you need them, with a little pop when something new unlocks.',
+   'Customize: robot style, paint and cog skins now live together behind one button.',
+   'Daily challenge in the Arcade: one game a day with a target to beat, for 5 golden shards and a production boost.',
+   'Three new robot styles: ULTIMATE GOAL (rings), FREIGHT FRENZY (boxes, balls and ducks) and SKYSTONE (stones and Skystones).',
+   'Six secret cog skins hidden behind secret achievements. No hints here, but tapping things is a good start.',
+   'Season twists: from season 2 on, every season gets a random twist, like Golden Season or Clicker Season. Your first season stays simple.',
+   'A mastery tier in the skill tree: nine new skills below Dynasty, ending with Living Legend.',
+   'Four Mastery skills you can level up forever, so late-season trophies always have somewhere to go.',
+   'A new animation when you start a season, showing your trophies and the season twist.',
+   'Twenty-two new achievements, seven of them secret.']],
+  ['bal','Balance changes',['Season twists boost one thing each season, so every run plays a little differently.','Mastery skills cost more with each level, so they stay a goal even with millions of trophies.','More achievements means more +1% production bonuses.']],
+  ['fix','Also changed',['The cog skin button moved into Customize.','The Standoff keeps its original icon.']]]},
  {id:'pit-games',name:'Pit Games',tag:'Six mini-games, ten new parts and five new cog skins',
   theme:{bg:`repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 2px,transparent 2px 14px),repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 2px,transparent 2px 14px),linear-gradient(160deg,#8c62ff,#5a2fd6 55%,#3a1a9a)`,ink:'#fff',shadow:'0 3px 0 #2a1070',chip:'Arcade update',chipBg:'#ffd23f',chipInk:'#2a1c00',
    stripe:'repeating-linear-gradient(90deg,#ffd23f 0 14px,#1b1036 14px 28px)',
@@ -2497,10 +2714,10 @@ function arcCards(){const a=arcSt();
    return `<button class="agc" data-g="${g.id}"><span class="agi">${arcIcon(g,52)}</span><span class="agt"><small>${g.season}</small><b>${g.name}</b><span>${g.desc}</span>
    <em>${b!=null?`Best ${fmt(b)} ${g.unit}`:'Not played yet'}${m?` · <i style="color:${MEDC[m]}">${MEDAL[m]}</i>`:''} · <i class="${r?'rdy':'cd'}" data-cd="${g.id}">${r?'Reward ready':'Reward in '+arcT(a.next[g.id]-Date.now())}</i></em><em class="agb">${arcBonusRange(g)}</em></span></button>`}).join('')}
 function bindCards(el){el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=GAMES.find(x=>x.id===b.dataset.g);if(!$('arc').classList.contains('on')){$('arc').classList.add('on');snd.chime()}arcIntro(g)})}
-function renderArcMenu(){$('arcSub').textContent=ARC_INFO;$('arcMenu').innerHTML=arcCards();bindCards($('arcMenu'))}
+function renderArcMenu(){$('arcSub').textContent=ARC_INFO;$('arcMenu').innerHTML=dailyHTML()+arcCards();bindCards($('arcMenu'))}
 let gpKey='';
-function renderGamesPane(){const a=arcSt(),k=GAMES.map(g=>(a.best[g.id]??'-')+'/'+(a.medal[g.id]||0)).join();if(k===gpKey)return;gpKey=k;
-  $('gpInfo').textContent=ARC_INFO;$('gpCards').innerHTML=arcCards();bindCards($('gpCards'))}
+function renderGamesPane(){const a=arcSt(),k=GAMES.map(g=>(a.best[g.id]??'-')+'/'+(a.medal[g.id]||0)).join()+daily().k+a.dDay;if(k===gpKey)return;gpKey=k;
+  $('gpInfo').textContent=ARC_INFO;$('gpCards').innerHTML=dailyHTML()+arcCards();bindCards($('gpCards'))}
 function arcShow(v){$('arcMenu').hidden=v!=='menu';$('arcPlay').hidden=v!=='play';}
 function openArc(){arcStop();arcShow('menu');$('arcH').textContent='Pit Games';renderArcMenu();$('arc').classList.add('on');snd.chime();setTimeout(()=>$('arcX').focus({preventScroll:true}),40)}
 function closeArc(){arcStop();$('arc').classList.remove('on');gpKey='';renderArcBtn();if(tab==='games')renderGamesPane()}
@@ -2508,7 +2725,7 @@ function arcIntro(g){arcStop();arcG=g;arcShow('play');$('arcH').textContent=g.na
   AS={g,score:0,t:0,fx:[],pops:[]};g.init(AS);$('arcSvg').innerHTML=g.draw(AS);arcHud();
   const r=arcReady(g),a=arcSt();
   $('arcMsg').innerHTML=`<div class="amc">${arcIcon(g,64)}<h3>${g.name}</h3><p>${g.how}</p><p class="amt">Bronze ${g.th[0]} · Silver ${g.th[1]} · Gold ${g.th[2]} ${g.unit}${g.time?` · ${g.time} seconds`:''}</p><p class="amb">Any medal: ${arcBonusRange(g)}, longer for better medals</p>
-   <p class="amr">${r?`Medal reward: up to <b>${fmt(arcReward(3))}</b> points and 2 golden shards`:`Practice run: rewards are back in ${arcT(a.next[g.id]-Date.now())}`}</p><button class="ago" id="arcGo">Start</button></div>`;
+   ${(()=>{const d=daily();return d.g===g&&!d.done?`<p class="amb">Daily challenge: reach ${d.target} ${g.unit} today for 5 golden shards</p>`:''})()}<p class="amr">${r?`Medal reward: up to <b>${fmt(arcReward(3))}</b> points and 2 golden shards`:`Practice run: rewards are back in ${arcT(a.next[g.id]-Date.now())}`}</p><button class="ago" id="arcGo">Start</button></div>`;
   $('arcMsg').hidden=false;$('arcGo').onclick=()=>arcStart(g);setTimeout(()=>$('arcGo').focus({preventScroll:true}),30)}
 function arcHud(){if(!AS)return;const g=AS.g;$('arcScore').textContent=`${fmt(AS.score)} ${un(g,AS.score)}`;$('arcTime').textContent=g.hud?g.hud(AS):`${Math.max(0,Math.ceil(g.time-AS.t))}s`}
 function arcStart(g){AS={g,score:0,t:0,fx:[],pops:[],run:true};g.init(AS);$('arcMsg').hidden=true;snd.click(.5);arcLast=performance.now();
@@ -2518,13 +2735,21 @@ function arcLoop(ts){if(!AS||!AS.run)return;const dt=Math.min(.05,(ts-arcLast)/1
   if((AS.g.time&&AS.t>=AS.g.time)||AS.done){arcEnd();return}
   arcRaf=requestAnimationFrame(arcLoop)}
 function arcStop(){cancelAnimationFrame(arcRaf);if(AS)AS.run=false}
+// daily challenge: one game a day with a target between silver and gold, same for everyone on that date
+const dayKey=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
+function daily(){const k=dayKey();let h=0;for(const ch of k)h=(h*31+ch.charCodeAt(0))>>>0;const g=GAMES[h%GAMES.length];
+  return {k,g,target:Math.round((g.th[1]+g.th[2])/2),done:arcSt().dDay===k}}
+const dailyHTML=()=>{const d=daily();return `<div class="daily${d.done?' done':''}"><span class="agi">${arcIcon(d.g,46)}</span><span><small>Daily challenge</small><b>${d.g.name}: reach ${d.target} ${d.g.unit}</b>
+  <span>${d.done?'Done for today. A new challenge comes tomorrow.':'Reward: 5 golden shards and production ×3 for 3 minutes.'}</span></span>${d.done?'<i>✓</i>':`<button class="ago" data-g="${d.g.id}">Play</button>`}</div>`};
 function arcEnd(){arcStop();const g=AS.g,s=Math.round(AS.score),a=arcSt(),m=medalOf(g,s),ready=arcReady(g),prevBest=a.best[g.id];
-  a.plays=(a.plays||0)+1;const nb=prevBest==null||s>prevBest;if(nb)a.best[g.id]=s;if(m>(a.medal[g.id]||0))a.medal[g.id]=m;
+  a.plays=(a.plays||0)+1;if(s===0)st.flags.zero=1;const nb=prevBest==null||s>prevBest;if(nb)a.best[g.id]=s;if(m>(a.medal[g.id]||0))a.medal[g.id]=m;
   let rw='';if(m&&ready){const v=arcReward(m),sh=m===3?2:m===2?1:0;earn(v);let got=0;if(sh)got=shardDrop(sh,0);a.next[g.id]=Date.now()+arcCD();
    rw=`<p class="amr">+<b>${fmt(v)}</b> points${got?` · +${got} golden shard${got>1?'s':''}`:''}</p>`}
   else if(m)rw=`<p class="amr">Practice run: rewards are back in ${arcT(a.next[g.id]-Date.now())}</p>`;
   else rw=`<p class="amr">Reach ${g.th[0]} ${g.unit} for a bronze medal.</p>`;
   let bz='';if(m){addBuff(arcBonus(g,m));bz=`<p class="amb">${arcBonusTxt(g,m)}</p>`}
+  {const d=daily();if(d.g===g&&!d.done&&s>=d.target){a.dDay=d.k;a.dDone=(a.dDone||0)+1;const n=shardDrop(5,0);addBuff({id:'daily',name:'Daily Champion',prod:3,secs:180});
+    bz+=`<p class="amb">Daily challenge beaten! +${n} golden shards and production ×3 for 3 minutes</p>`;gpKey=''}}
   if(m)snd.fanfare();else snd.boop();checkAch();save();
   $('arcMsg').innerHTML=`<div class="amc"><div class="amed" style="--mc:${MEDC[m]||'#56686e'}">${m?MEDAL[m]:'No medal'}</div><h3>${fmt(s)} ${un(g,s)}</h3>${nb&&prevBest!=null?'<p class="amt">New best!</p>':`<p class="amt">Best ${fmt(a.best[g.id])} ${g.unit}</p>`}${bz}${rw}
    <div class="abtn"><button class="ago" id="arcAgain">Play again</button><button class="ago alt" id="arcMenuB">Done</button></div></div>`;
@@ -2541,9 +2766,10 @@ function arcPt(e){const r=$('arcSvg').getBoundingClientRect();return {x:(e.clien
   if(AS&&AS.run&&AS.g.key&&['ArrowLeft','ArrowRight',' ','Enter','1','2','3','4','5'].includes(e.key)){e.preventDefault();AS.g.key(AS,e.key)}})}
 $('arcX').onclick=closeArc;$('arcQuit').onclick=()=>{arcStop();arcIntro(arcG)};
 
-let arcBtnKey='';
+let arcBtnKey='',coinN=0,coinT=0;
+function arcTap(){const t=Date.now();coinN=t-coinT<1500?coinN+1:1;coinT=t;if(coinN>=10&&!st.flags.coin){st.flags.coin=1;snd.sparkle();checkAch()}}
 function renderArcBtn(){const n=GAMES.filter(arcReady).length,k=''+n;if(k===arcBtnKey)return;arcBtnKey=k;$('nvGames').classList.toggle('rdy',n>0);$('tabGames').innerHTML='Arcade'+(n?DOT:'');$('tabGames').setAttribute('aria-label',n?`Arcade, ${n} reward${n>1?'s':''} ready`:'Arcade')}
-setInterval(()=>{renderArcBtn();if(($('arc').classList.contains('on')&&!$('arcMenu').hidden)||tab==='games'){const a=arcSt();
+setInterval(()=>{{const h=new Date().getHours();if(h<4&&!st.flags.owl&&!startOn){st.flags.owl=1;checkAch()}}renderArcBtn();if(($('arc').classList.contains('on')&&!$('arcMenu').hidden)||tab==='games'){const a=arcSt();
   document.querySelectorAll('[data-cd]').forEach(el=>{const ms=(a.next[el.dataset.cd]||0)-Date.now();if(ms<=0){el.textContent='Reward ready';el.className='rdy'}else el.textContent='Reward in '+arcT(ms)})}},1000);
 renderArcBtn();
 window._arc=()=>AS; // used by automated tests
@@ -2552,8 +2778,15 @@ window._arc=()=>AS; // used by automated tests
 function renderStyles(){$('styleGrid').innerHTML=STYLES.map(S=>{const cur=S.id===STY().id;
   return `<button class="stc${cur?' cur':''}" data-s="${S.id}" aria-pressed="${cur}"><svg viewBox="0 0 400 400" aria-hidden="true">${robotSVG(true,S.id).replace(/ id="[^"]*"/g,'')}</svg><small>${cur?'Your robot · ':''}${S.kind}</small><b>${S.name}</b><span>${S.desc}</span></button>`}).join('');
   $('styleGrid').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const id=b.dataset.s;if(id===STY().id)return;
-    st.style=id;st.flags.style=1;balls=[];robotKey='';renderRobot();renderStyles();snd.clank();toast(`Robot rebuilt for ${STY().name}.`);tick(0)})}
-$('styleBtn').onclick=()=>{renderStyles();$('styles').classList.add('on');$('stylesX').focus()};
+    st.style=id;st.flags.style=1;st.flags['sty_'+id]=1;balls=[];robotKey='';renderRobot();renderStyles();snd.clank();toast(`Robot rebuilt for ${STY().name}.`);tick(0)})}
+// Customize: robot style, paint and cog skin share one panel with three sections
+let custLast='styles';
+function openCust(k=custLast){custLast=k;['styles','paint','skins'].forEach(x=>{if(x!==k)$(x).classList.remove('on')});
+  if(k==='styles')renderStyles();if(k==='skins')renderSkins();if(k==='paint')openPaint();else $(k).classList.add('on');
+  $(k).querySelectorAll('.cnav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===k));
+  setTimeout(()=>$(k).querySelector(`.cnav [data-c="${k}"]`).focus({preventScroll:true}),30)}
+document.querySelectorAll('.cnav button').forEach(b=>b.onclick=()=>{snd.click(.3);openCust(b.dataset.c)});
+$('custBtn').onclick=()=>{st.flags.cust=1;openCust()};
 $('stylesX').onclick=()=>$('styles').classList.remove('on');
 $('styles').onclick=e=>{if(e.target===$('styles'))$('styles').classList.remove('on')};
 function peek(i){if(i===slot)return st;try{return JSON.parse(localStorage.getItem(SLOT_KEYS[i]))}catch(e){return null}}

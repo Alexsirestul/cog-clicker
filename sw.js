@@ -1,6 +1,6 @@
 // Offline support for the installed app. The game page is fetched fresh when online
 // (so updates show up right away) and served from the cache when offline.
-const V='cog-1797276385';
+const V='cog-1797323350';
 const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png','favicon-64.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=='cog-fonts').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
