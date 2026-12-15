@@ -461,6 +461,8 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
 #tsvg .nd.lock .ico{opacity:.3}
 #tsvg .nd.sel polygon.h,#tsvg .nd:focus-visible polygon.h{stroke:#ffd23f;stroke-width:5;outline:none}
 #tsvg .nd:focus{outline:none}
+#tsvg .lv{fill:#ffd23f;stroke:#0f1e22;stroke-width:2}
+#tsvg .lvt{font:800 11px Inter,sans-serif;fill:#2a1c00;text-anchor:middle}
 #tsvg .cb{fill:#ffd23f}
 #tsvg .ct{font:700 12px var(--hf);fill:#0f1e22;text-anchor:middle}
 #tsvg .lbl{font:600 11px Inter,sans-serif;fill:#a8c0c5;text-anchor:middle;paint-order:stroke;stroke:#0f1e22;stroke-width:5px;stroke-linejoin:round}
@@ -591,6 +593,30 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
 .ago:active{transform:translateY(2px);box-shadow:0 2px 0 #b8860b}
 .ago.alt{background:#2a4a52;color:#e8f3f5;box-shadow:0 4px 0 #142a2f}
 .abtn{display:flex;justify-content:center;flex-wrap:wrap}
+
+/* new season animation */
+#sfx{position:fixed;inset:0;z-index:40;display:grid;place-items:center;color:#fff;cursor:pointer;overflow:hidden}
+#sfx .sfx-bg{position:absolute;inset:0;background:repeating-linear-gradient(135deg,#0f1e22 0 40px,#14282d 40px 80px);animation:sfxWipe .5s cubic-bezier(.6,0,.2,1) both}
+#sfx .sfx-in{position:relative;z-index:1;text-align:center;padding:20px}
+#sfx .sfx-gear{width:170px;height:170px;margin:0 auto -10px;animation:sfxSpin 3s cubic-bezier(.2,.8,.2,1) .2s both}
+#sfx .sfx-gear svg{width:100%;height:100%;filter:drop-shadow(0 0 24px rgba(33,195,212,.6))}
+#sfx .sfx-k{font:800 15px Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#6fe6f3;animation:sfxUp .5s ease-out .45s both}
+#sfx .sfx-n{font-family:var(--hf);font-size:clamp(56px,14vw,110px);line-height:1;margin:4px 0;text-shadow:0 6px 0 #21c3d4;animation:sfxPop .6s cubic-bezier(.3,1.6,.5,1) .6s both}
+#sfx .sfx-t{font:700 18px Inter,sans-serif;color:#ffe27a;animation:sfxUp .5s ease-out 1s both}
+#sfx .sfx-card{display:inline-block;margin-top:18px;padding:12px 20px;border-radius:14px;background:#3a2480;border:2px solid #ffd23f;font:600 15px Inter,sans-serif;max-width:340px;animation:sfxFlip .7s cubic-bezier(.3,1.4,.5,1) 1.5s both}
+#sfx .sfx-card b{display:block;color:#ffd23f;font-family:var(--hf);font-size:20px;margin-bottom:2px}
+#sfx .sfx-card:empty{display:none}
+#sfx .sfx-skip{margin-top:22px;font:600 13px Inter,sans-serif;color:#9fb3b8;animation:sfxUp .4s ease-out 2.4s both}
+#sfx .sfx-tro{position:absolute;top:-40px;width:28px;height:28px;opacity:.85;animation:sfxFall linear both}
+#sfx.out{animation:sfxOut .45s ease-in both}
+@keyframes sfxWipe{from{clip-path:circle(0 at 50% 50%)}to{clip-path:circle(75% at 50% 50%)}}
+@keyframes sfxSpin{from{transform:rotate(-540deg) scale(.2);opacity:0}to{transform:none;opacity:1}}
+@keyframes sfxUp{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+@keyframes sfxPop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+@keyframes sfxFlip{from{transform:perspective(500px) rotateX(90deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes sfxFall{to{transform:translateY(calc(100vh + 80px)) rotate(var(--r))}}
+@keyframes sfxOut{to{opacity:0;transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){#sfx *,#sfx{animation-duration:.01s!important;animation-delay:0s!important}#sfx .sfx-tro{display:none}}
 </style>
 </head>
 <body>
@@ -681,7 +707,7 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
 
 <div id="tree" class="ov" role="dialog" aria-label="Skill tree"><div class="box dkbox">
   <header><div><h2>Skill tree</h2><div class="tro" id="troLine"></div></div><button class="x" id="treeX" aria-label="Close skill tree">×</button></header>
-  <svg id="tsvg" viewBox="0 0 440 930"></svg>
+  <svg id="tsvg" viewBox="0 0 440 1400"></svg>
   <div id="tinfo"></div>
   <div id="season"></div>
 </div></div>
@@ -731,6 +757,9 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
     <div class="astage"><svg id="arcSvg" viewBox="0 0 360 440" role="img" aria-label="Mini-game"></svg><div id="arcMsg"></div></div>
   </div>
 </div></div>
+<div id="sfx" aria-live="polite" hidden><div class="sfx-bg"></div><div class="sfx-in">
+  <div class="sfx-gear"></div><div class="sfx-k">New season</div><div class="sfx-n" id="sfxN"></div>
+  <div class="sfx-t" id="sfxT"></div><div class="sfx-card" id="sfxC"></div><div class="sfx-skip">Tap to continue</div></div></div>
 <div id="styles" class="ov" role="dialog" aria-label="Robot style"><div class="box dkbox">
   <header><div><h2>Robot style</h2><div class="tro">Pick the FTC season your robot is built for. It only changes the look and the game pieces, never your points.</div></div><button class="x" id="stylesX" aria-label="Close robot style">×</button></header>
   <div class="cnav" role="tablist"><button data-c="styles" aria-pressed="true">Robot style</button><button data-c="paint" aria-pressed="false">Paint</button><button data-c="skins" aria-pressed="false">Cog skin</button></div>
@@ -1032,8 +1061,28 @@ const SK=[
  {id:'f2',name:'Arcade Legends',cost:400,icon:'tcase',x:165,y:760,p:'e2',fx:{arcb:2},fl:'High score on every machine in the pit.'},
  {id:'f3',name:'Golden Era',cost:450,icon:'star',x:275,y:760,p:'e3',fx:{gf:1.5,gd:1.5},fl:'Golden cogs practically follow you around.'},
  {id:'f4',name:'Factory Floor',cost:400,icon:'mshop',x:385,y:760,p:'e4',fx:{prodx:2},fl:'Ten print farms and a forklift named Gary.'},
- {id:'cap2',name:'Dynasty',cost:1000,icon:'hq',x:220,y:870,ps:['f1','f2','f3','f4'],fx:{prodx:5,click:5,glob:2},fl:'Three world titles in a row. They named a robot part after you.'}
+ {id:'cap2',name:'Dynasty',cost:1000,icon:'hq',x:220,y:870,ps:['f1','f2','f3','f4'],fx:{prodx:5,click:5,glob:2},fl:'Three world titles in a row. They named a robot part after you.'},
+ // mastery tier: past Dynasty
+ {id:'g1',name:'Sponsor Summit',cost:2500,icon:'banner',x:55,y:990,p:'cap2',fx:{uc:.75},fl:'Forty sponsors, one conference room, free lunch.'},
+ {id:'g2',name:'Arcade Cabinet',cost:2500,icon:'pad',x:165,y:990,p:'cap2',fx:{arcx:2},fl:'A real cabinet in the pit, with your initials on every high score.'},
+ {id:'g3',name:'Shard Refinery',cost:3000,icon:'shard',x:275,y:990,p:'cap2',fx:{shx:.5},fl:'Golden dust in, golden shards out.'},
+ {id:'g4',name:'Lab Partners',cost:2500,icon:'flask',x:385,y:990,p:'cap2',fx:{labx:2},fl:'Two labs, one shared fridge, zero arguments. Mostly.'},
+ {id:'h1',name:'Overdrive Tuning',cost:6000,icon:'motor',x:55,y:1100,p:'g1',fx:{ovd:2},fl:'Squeeze every last RPM out of the drivetrain.'},
+ {id:'h2',name:'Combo King',cost:6000,icon:'hammer',x:165,y:1100,p:'g2',fx:{combo:.5},fl:'Your clicks have rhythm now.'},
+ {id:'h3',name:'Lucky Charm',cost:7000,icon:'star',x:275,y:1100,p:'g3',fx:{gf:1.5},fl:'A tiny golden cog on a keychain. It works.'},
+ {id:'h4',name:'Mega Factory',cost:6000,icon:'bot2',x:385,y:1100,p:'g4',fx:{prodx:3},fl:'An assembly line that builds assembly lines.'},
+ {id:'cap3',name:'Living Legend',cost:25000,icon:'flag',x:220,y:1210,ps:['h1','h2','h3','h4'],fx:{prodx:10,click:10},fl:'Rookies ask for your autograph at every event.'},
+ // repeatable: each level costs more than the last, so trophies always have somewhere to go
+ {id:'m1',name:'Production Mastery',icon:'gear',x:55,y:1340,p:'cap3',rep:{base:5000,g:1.5,max:0,each:'All production ×1.15',fx:l=>({prodx:1.15**l})},fx:{},fl:'There is always one more bolt to tighten.'},
+ {id:'m2',name:'Click Mastery',icon:'hexkey',x:165,y:1340,p:'cap3',rep:{base:5000,g:1.5,max:0,each:'Clicking ×1.2',fx:l=>({click:1.2**l})},fx:{},fl:'Your thumb has a training plan.'},
+ {id:'m3',name:'Golden Mastery',icon:'star',x:275,y:1340,p:'cap3',rep:{base:8000,g:1.6,max:20,each:'Golden cogs 5% more often',fx:l=>({gf:1.05**l})},fx:{},fl:'You can smell gold now.'},
+ {id:'m4',name:'Shard Mastery',icon:'shard',x:385,y:1340,p:'cap3',rep:{base:8000,g:1.6,max:20,each:'+10% golden shards',fx:l=>({shx:.1*l})},fx:{},fl:'Every shard counts twice. Well, 1.1 times.'}
 ];
+// mastery levels: cost of each level, total spent so far
+const skLv=id=>(st.skLv&&st.skLv[id])||0;
+const repCost=(s,l)=>Math.ceil(s.rep.base*s.rep.g**l);
+const repSpent=s=>{let t=0;for(let i=0;i<skLv(s.id);i++)t+=repCost(s,i);return t};
+const repMax=s=>s.rep.max&&skLv(s.id)>=s.rep.max;
 const parentsOf=s=>s.ps||(s.p?[s.p]:[]);
 
 // robot config: three slots, like a loadout. A module is strongest in Main and weaker in Support and Backup
@@ -1169,7 +1218,10 @@ A('tools','Fully Stocked','Own every tool in the Toolbox.','toolbox',()=>st.tool
 [[2,'Rookie No More'],[5,'Veteran Team'],[10,'Dynasty']].forEach(([n,nm],i)=>A('sea'+i,nm,`Reach season ${n}.`,'trophy',()=>st.season>=n));
 [[100,'First Shot'],[1000,'Sharpshooter'],[1e4,'Pollen Cannon'],[1e5,'Field Flooder']].forEach(([n,nm],i)=>A('shot'+i,nm,`Score ${fmt(n)} game pieces with your robot.`,'sonic',()=>(st.shots||0)>=n));
 [[1,'Challenge Accepted'],[5,'Overachiever']].forEach(([n,nm],i)=>A('goal'+i,nm,`Complete ${n} season goal${n>1?'s':''}.`,'grant',()=>st.goals>=n));
-A('tree','Skill Tree Topped','Unlock every skill in the skill tree.','bee',()=>st.skills.length>=SK.length);
+A('tree','Skill Tree Topped','Unlock every skill in the skill tree.','bee',()=>SK.every(x=>x.rep||st.skills.includes(x.id)));
+A('legend','Living Legend','Unlock the Living Legend skill.','flag',()=>st.skills.includes('cap3'));
+A('mast10','Master Builder','Reach level 10 in a mastery skill.','gear',()=>SK.some(x=>x.rep&&skLv(x.id)>=10));
+A('mast50','Grandmaster','Reach 50 mastery levels in total.','trophy',()=>SK.reduce((a,x)=>a+(x.rep?skLv(x.id):0),0)>=50);
 A('shard1','Shiny Things','Buy your first upgrade in the Shard Shop.','shard',()=>Object.keys(st.shop||{}).length>0);
 A('shard5','Solid Gold','Max out an upgrade in the Shard Shop.','shard',()=>Object.values(st.shop||{}).some(t=>t>=5));
 A('style','Fresh Look','Rebuild your robot for a different FTC season.','mec',()=>!!st.flags.style);
@@ -1214,7 +1266,7 @@ const SEASON_REQ=1e11;
 const SLOT_KEYS=['ftc-cog-clicker-v1','ftc-cog-clicker-s2','ftc-cog-clicker-s3'];
 let slot=0;try{slot=+localStorage.getItem('cog-slot')||0}catch(e){}if(!(slot>=0&&slot<3))slot=0;
 const KEY=SLOT_KEYS[slot];
-const fresh=()=>({pts:0,total:0,life:0,clicks:0,lclicks:0,sClick:0,lClick:0,owned:{},ups:[],tools:[],skills:[],trophies:0,btro:0,season:1,gold:0,sGold:0,shots:0,time:0,ltime:0,best:0,ach:[],goals:0,goalState:0,flags:{},cfg:{slots:[null,null,null],swaps:3,swapT:0},lab:{done:[],cur:null,end:0},paint:{},team:'',bench:{build:null,shelf:[]},protos:0,ods:0,deals:0,bought:0,shards:0,shardsAll:0,shop:{},style:'bio',skin:null,skinsGot:[],arc:{best:{},medal:{},next:{},plays:0},twist:null,last:Date.now()});
+const fresh=()=>({pts:0,total:0,life:0,clicks:0,lclicks:0,sClick:0,lClick:0,owned:{},ups:[],tools:[],skills:[],trophies:0,btro:0,season:1,gold:0,sGold:0,shots:0,time:0,ltime:0,best:0,ach:[],goals:0,goalState:0,flags:{},cfg:{slots:[null,null,null],swaps:3,swapT:0},lab:{done:[],cur:null,end:0},paint:{},team:'',bench:{build:null,shelf:[]},protos:0,ods:0,deals:0,bought:0,shards:0,shardsAll:0,shop:{},style:'bio',skin:null,skinsGot:[],arc:{best:{},medal:{},next:{},plays:0},twist:null,skLv:{},last:Date.now()});
 let st=fresh();
 // fill in anything an older or hand-edited save is missing, so the game never trips over it
 function fixSave(o){const f=fresh();for(const k in f){const d=f[k],v=o[k];
@@ -1324,6 +1376,7 @@ function mods(){
   st.ups.forEach(id=>{const u=UPS.find(x=>x.id===id);if(u)add(u.fx)});
   st.tools.forEach(id=>{const t=TOOLS.find(x=>x.id===id);if(t)add(t.fx)});
   st.skills.forEach(id=>{const s=SK.find(x=>x.id===id);if(s)add(s.fx)});
+  SK.forEach(x=>{if(x.rep&&skLv(x.id))add(x.rep.fx(skLv(x.id)))});
   st.lab.done.forEach(id=>{const r=LAB.find(x=>x.id===id);if(r)add(r.fx)});
   const pw=m.cfgs?[1,.75,.4]:[1,.5,.25];
   st.cfg.slots.forEach((id,i)=>{const c=CFG.find(x=>x.id===id);if(c)add(c.fx(pw[i]))});
@@ -1794,19 +1847,21 @@ $('paint').onclick=e=>{if(e.target===$('paint'))$('paint').classList.remove('on'
 
 // ---------- skill tree ----------
 let tsel=null,confirmSeason=false;
-const skState=s=>st.skills.includes(s.id)?'got':parentsOf(s).every(p=>st.skills.includes(p))?'av':'lock';
-const unspent=()=>troTotal()-st.skills.reduce((a,id)=>a+(SK.find(s=>s.id===id)?.cost||0),0);
+const skState=s=>s.rep?(!parentsOf(s).every(p=>st.skills.includes(p))?'lock':repMax(s)?'got':'av'):st.skills.includes(s.id)?'got':parentsOf(s).every(p=>st.skills.includes(p))?'av':'lock';
+const skCost=s=>s.rep?repCost(s,skLv(s.id)):s.cost;
+const unspent=()=>troTotal()-st.skills.reduce((a,id)=>a+(SK.find(s=>s.id===id)?.cost||0),0)-SK.reduce((a,s)=>a+(s.rep?repSpent(s):0),0);
 function drawTree(){
   const hexR=34;
-  let h=SK.flatMap(s=>parentsOf(s).map(pid=>{const p=SK.find(x=>x.id===pid);const on=st.skills.includes(s.id);
+  let h=SK.flatMap(s=>parentsOf(s).map(pid=>{const p=SK.find(x=>x.id===pid);const on=s.rep?skLv(s.id)>0:st.skills.includes(s.id);
     if(p.x===s.x)return `<line class="lk${on?' on':''}" x1="${p.x}" y1="${p.y}" x2="${s.x}" y2="${s.y}"/>`;
-    const my=p.id==='root'?110:p.id==='cap'?s.y-48:s.ps?s.y-44:(p.y+s.y)/2;
+    const my=p.id==='root'?110:['cap','cap2','cap3'].includes(p.id)?s.y-48:s.ps?s.y-44:(p.y+s.y)/2;
     return `<path class="lk${on?' on':''}" d="M${p.x} ${p.y}V${my}H${s.x}V${s.y}" fill="none"/>`})).join('');
   h+=SK.map(s=>{const k=skState(s);
     return `<g class="nd ${k}${tsel===s.id?' sel':''}" data-id="${s.id}" tabindex="0" role="button" aria-label="${s.name}">
     <polygon class="h" points="${hexPts(s.x,s.y,hexR,-Math.PI/2)}"/>
     <g class="ico">${ICON[s.icon].replace('<svg ',`<svg x="${s.x-17}" y="${s.y-17}" width="34" height="34" `)}</g>
-    ${k==='got'?'':`<circle class="cb" cx="${s.x+26}" cy="${s.y-22}" r="11"/><text class="ct" x="${s.x+26}" y="${s.y-18}">${s.cost}</text>`}
+    ${s.rep?`<rect class="lv" x="${s.x-22}" y="${s.y+18}" width="44" height="16" rx="8"/><text class="lvt" x="${s.x}" y="${s.y+30}">Lv ${skLv(s.id)}</text>`:''}
+    ${k==='got'?'':(()=>{const c=fmt(skCost(s)),w=Math.max(22,c.length*7+10);return `<rect class="cb" x="${s.x+26-w/2}" y="${s.y-33}" width="${w}" height="22" rx="11"/><text class="ct" x="${s.x+26}" y="${s.y-18}">${c}</text>`})()}
     <text class="lbl" x="${s.x}" y="${s.y+hexR+15}">${s.name}</text></g>`}).join('');
   $('tsvg').innerHTML=h;
   $('tsvg').querySelectorAll('.nd').forEach(g=>{const s=SK.find(x=>x.id===g.dataset.id);
@@ -1815,10 +1870,11 @@ function drawTree(){
   const u=unspent();
   $('troLine').textContent=`${troTotal()} trophies earned · ${u} to spend · +${Math.round((M.tro-1)*100)}% production from trophies`;
   const s=SK.find(x=>x.id===tsel);
-  if(!s)$('tinfo').innerHTML='<span class="fl">Pick a hexagon to see what it does. Each one costs trophies and needs the hexagon above it. World Champions is the endgame, and the legacy tier below it goes even further.</span>';
+  if(!s)$('tinfo').innerHTML='<span class="fl">Pick a hexagon to see what it does. Each one costs trophies and needs the hexagon above it. World Champions is the endgame. Below it are the legacy and mastery tiers, and the mastery skills at the very bottom can be leveled up forever.</span>';
   else{const k=skState(s);
-    $('tinfo').innerHTML=`<span style="flex:1 1 260px"><b>${s.name}</b><br>${fxText(s.fx)} <span class="fl">${s.fl}</span></span>`+
-      (k==='got'?'<span class="c" style="color:#6fe6f3">Unlocked</span>':k==='lock'?`<span class="fl">Unlock ${parentsOf(s).filter(p=>!st.skills.includes(p)).map(p=>SK.find(x=>x.id===p).name).join(' and ')} first</span>`:`<button class="btn" id="skBuy" ${u<s.cost?'disabled':''}>Unlock for ${s.cost} troph${s.cost>1?'ies':'y'}</button>`);
+    const c=skCost(s),L=skLv(s.id);
+    $('tinfo').innerHTML=`<span style="flex:1 1 260px"><b>${s.name}</b>${s.rep?` · Level ${L}${s.rep.max?` of ${s.rep.max}`:''}`:''}<br>${s.rep?`Each level: ${s.rep.each}. Mastery skills never run out${s.rep.max?' until the last level':''}, and each level costs more.`:fxText(s.fx)} <span class="fl">${s.fl}</span></span>`+
+      (k==='got'?`<span class="c" style="color:#6fe6f3">${s.rep?'Maxed out':'Unlocked'}</span>`:k==='lock'?`<span class="fl">Unlock ${parentsOf(s).filter(p=>!st.skills.includes(p)).map(p=>SK.find(x=>x.id===p).name).join(' and ')} first</span>`:`<button class="btn" id="skBuy" ${u<c?'disabled':''}>${s.rep?`Level up for ${fmt(c)}`:`Unlock for ${fmt(c)}`} troph${c>1?'ies':'y'}</button>`);
     const b=$('skBuy');if(b)b.onclick=()=>buySkill(s)}
   const g=trophyGain(),ready=st.total>=SEASON_REQ&&g>0;
   $('season').innerHTML=`<span style="flex:1 1 260px"><b>Start season ${st.season+1}</b>${ready?`Scrap this robot and start over with <span style="color:#ffd23f">+${g} troph${g>1?'ies':'y'}</span>. You keep trophies and skills; points, parts and upgrades reset${M.keep?'':', and so does the Toolbox'}.`:
@@ -1826,7 +1882,8 @@ function drawTree(){
     <button class="btn${confirmSeason?' warn':''}" id="goSeason" ${ready?'':'disabled'}>${confirmSeason?'Tap again to confirm':'New season'}</button>`;
   $('goSeason').onclick=()=>{if(!confirmSeason){confirmSeason=true;drawTree();return}newSeason()};
 }
-function buySkill(s){if(skState(s)!=='av')return drawTree();if(unspent()<s.cost){toast('Not enough trophies yet.');return}
+function buySkill(s){if(skState(s)!=='av')return drawTree();if(unspent()<skCost(s)){toast('Not enough trophies yet.');return}
+  if(s.rep){st.skLv=st.skLv||{};st.skLv[s.id]=skLv(s.id)+1;snd.ratchet();M=mods();toast(`${s.name} is now level ${skLv(s.id)}`);drawTree();tick(0);return}
   st.skills.push(s.id);snd.chime();M=mods();toast(`Skill unlocked: ${s.name}`);drawTree();tick(0)}
 function newSeason(){
   const g=trophyGain();if(st.total<SEASON_REQ||g<1)return;
@@ -1835,7 +1892,17 @@ function newSeason(){
   st.twist=pickTwist(st.twist&&st.twist.id);buffs=[];deal=null;dealKey='';dealT=now()+90000;combo=0;odEnd=0;M=mods();
   if(M.kit)st.owned={standoff:10,spacer:10,uch:10};
   {const t=gTier('kit');if(t){const o=st.owned;o.standoff=(o.standoff||0)+15*t;o.spacer=(o.spacer||0)+10*t;o.uch=(o.uch||0)+5*t}}
-  confirmSeason=false;upKey=null;toolKey='';save();snd.fanfare();drawTree();tick(0);toast(`Season ${st.season} begins! Season twist: ${twistOf().name}.`)}
+  confirmSeason=false;upKey=null;toolKey='';save();snd.fanfare();drawTree();tick(0);$('tree').classList.remove('on');seasonFx(g)}
+function seasonFx(g){const el=$('sfx');if(!el)return;
+  el.querySelector('.sfx-gear').innerHTML=`<svg viewBox="0 0 200 200">${cogBody(skinNow())}</svg>`;
+  $('sfxN').textContent=`Season ${st.season}`;$('sfxT').textContent=`+${fmt(g)} troph${g===1?'y':'ies'} · ${fmt(troTotal())} in total`;
+  const t=twistOf();$('sfxC').innerHTML=t?`<b>${t.name}</b>${twistTxt()[0].toUpperCase()+twistTxt().slice(1)} this season.`:'';
+  el.querySelectorAll('.sfx-tro').forEach(x=>x.remove());
+  for(let i=0;i<18;i++){const d=document.createElement('span');d.className='sfx-tro';d.innerHTML=ICON.trophy;
+    d.style.left=Math.random()*100+'%';d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=(.3+Math.random()*1.4)+'s';d.style.setProperty('--r',(Math.random()*720-360)+'deg');el.appendChild(d)}
+  el.classList.remove('out');el.hidden=false;clearTimeout(el._t);
+  const close=()=>{if(el.hidden||el.classList.contains('out'))return;el.classList.add('out');setTimeout(()=>{el.hidden=true;el.classList.remove('out')},450)};
+  el.onclick=close;el._t=setTimeout(close,still?1800:5200)}
 function openTree(){confirmSeason=false;$('tree').classList.add('on');drawTree();$('treeX').focus()}
 $('seasonBtn').onclick=openTree;
 $('treeX').onclick=()=>$('tree').classList.remove('on');
@@ -2341,8 +2408,11 @@ const UPDATES=[
    'Three new robot styles: ULTIMATE GOAL (rings), FREIGHT FRENZY (boxes, balls and ducks) and SKYSTONE (stones and Skystones).',
    'Six secret cog skins hidden behind secret achievements. No hints here, but tapping things is a good start.',
    'Season twists: from season 2 on, every season gets a random twist, like Golden Season or Clicker Season. Your first season stays simple.',
-   'Nineteen new achievements, seven of them secret.']],
-  ['bal','Balance changes',['Season twists boost one thing each season, so every run plays a little differently.','More achievements means more +1% production bonuses.']],
+   'A mastery tier in the skill tree: nine new skills below Dynasty, ending with Living Legend.',
+   'Four Mastery skills you can level up forever, so late-season trophies always have somewhere to go.',
+   'A new animation when you start a season, showing your trophies and the season twist.',
+   'Twenty-two new achievements, seven of them secret.']],
+  ['bal','Balance changes',['Season twists boost one thing each season, so every run plays a little differently.','Mastery skills cost more with each level, so they stay a goal even with millions of trophies.','More achievements means more +1% production bonuses.']],
   ['fix','Also changed',['The cog skin button moved into Customize.','The Standoff keeps its original icon.']]]},
  {id:'pit-games',name:'Pit Games',tag:'Six mini-games, ten new parts and five new cog skins',
   theme:{bg:`repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 2px,transparent 2px 14px),repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 2px,transparent 2px 14px),linear-gradient(160deg,#8c62ff,#5a2fd6 55%,#3a1a9a)`,ink:'#fff',shadow:'0 3px 0 #2a1070',chip:'Arcade update',chipBg:'#ffd23f',chipInk:'#2a1c00',
