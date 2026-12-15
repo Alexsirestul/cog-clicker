@@ -276,7 +276,7 @@ footer p{flex-basis:100%;font-size:13px;color:var(--mute);margin:4px 0 0}
 [hidden]{display:none!important}
 #twist{margin:6px auto 0;max-width:340px;padding:6px 12px;border-radius:999px;background:#3a2480;color:#fff;font-size:13px;font-weight:600;text-align:center}
 #twist b{color:#ffd23f}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;z-index:30}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;width:max-content;max-width:90vw;text-align:center;z-index:30}
 @media(min-width:860px){#toast{bottom:96px}}
 #toast.on{opacity:1}
 .ov{position:fixed;inset:0;background:rgba(5,12,14,.6);display:none;place-items:center;padding:16px;z-index:20;overflow-y:auto}
@@ -523,6 +523,28 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
  #toast{bottom:calc(84px + env(safe-area-inset-bottom))}
  #gshop{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 }
+/* ---------- phone polish ---------- */
+@media(max-width:859px){
+ #tabGames{display:none!important}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .tabs::-webkit-scrollbar{display:none}
+ .tabs button{flex:1 0 auto;white-space:nowrap}
+ .cnav{flex-wrap:nowrap}
+ .cnav button{flex:1;padding:0 8px;font-size:13px;white-space:nowrap}
+}
+@media(max-width:440px){
+ .daily{flex-wrap:wrap}
+ .daily>span:nth-child(2){flex:1 1 150px}
+ .daily b{font-size:14px;line-height:1.25}
+ .daily .ago{flex:1 0 100%}
+ .tabs button{font-size:13px;padding:0 8px}
+}
+@media(max-width:400px){
+ #field h1{font-size:24px}
+ .dkbox h2{font-size:22px}
+ #gshop .gh h2{font-size:20px}
+ #set h2{font-size:22px}
+}
 /* ---------- what's new ---------- */
 #wn .box{position:relative;overflow:hidden;padding:0;width:min(100%,520px);border-radius:20px;background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.45)}
 #wn .wh{position:relative;padding:26px 22px 24px;text-align:center;color:var(--wi);background:var(--wbg)}
@@ -601,7 +623,7 @@ background-image:linear-gradient(rgba(111,230,243,.07) 1px,transparent 1px),line
 #sfx .sfx-gear{width:170px;height:170px;margin:0 auto -10px;animation:sfxSpin 3s cubic-bezier(.2,.8,.2,1) .2s both}
 #sfx .sfx-gear svg{width:100%;height:100%;filter:drop-shadow(0 0 24px rgba(33,195,212,.6))}
 #sfx .sfx-k{font:800 15px Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#6fe6f3;animation:sfxUp .5s ease-out .45s both}
-#sfx .sfx-n{font-family:var(--hf);font-size:clamp(56px,14vw,110px);line-height:1;margin:4px 0;text-shadow:0 6px 0 #21c3d4;animation:sfxPop .6s cubic-bezier(.3,1.6,.5,1) .6s both}
+#sfx .sfx-n{font-family:var(--hf);font-size:clamp(38px,13vw,110px);line-height:1;margin:4px 0;text-shadow:0 6px 0 #21c3d4;white-space:nowrap;animation:sfxPop .6s cubic-bezier(.3,1.6,.5,1) .6s both}
 #sfx .sfx-t{font:700 18px Inter,sans-serif;color:#ffe27a;animation:sfxUp .5s ease-out 1s both}
 #sfx .sfx-card{display:inline-block;margin-top:18px;padding:12px 20px;border-radius:14px;background:#3a2480;border:2px solid #ffd23f;font:600 15px Inter,sans-serif;max-width:340px;animation:sfxFlip .7s cubic-bezier(.3,1.4,.5,1) 1.5s both}
 #sfx .sfx-card b{display:block;color:#ffd23f;font-family:var(--hf);font-size:20px;margin-bottom:2px}
@@ -1604,7 +1626,7 @@ function renderStats(){
   const cards=[['Points this season',fmt(st.total)],['Points in total',fmt(st.life)],['Best points per second',fmt(st.best||0)],
    ['Time this season',dur(st.time||0)],['Time played',dur(st.ltime||0)],['Seasons',st.season],
    ['Clicks this season',fmt(st.clicks)],['Clicks in total',fmt(st.lclicks||0)],['Points from clicking',fmt(st.lClick||0)],
-   ['Golden cogs caught',fmt(st.gold||0)],['Golden shards earned',fmt(st.shardsAll||0)],['Game pieces scored',fmt(st.shots||0)],['Trophies',troTotal()],
+   ['Golden cogs caught',fmt(st.gold||0)],['Golden shards earned',fmt(st.shardsAll||0)],['Game pieces scored',fmt(st.shots||0)],['Trophies',fmt(troTotal())],
    ['Achievements',`${st.ach.length} of ${ACH.length}`],['Upgrades installed',`${st.ups.length} of ${UPS.length}`],['Season goals done',st.goals||0],['Overdrives',fmt(st.ods||0)],['Research done',`${st.lab.done.length} of ${LAB.length}`],['Contracts completed',st.deals||0],['Prototypes built',st.protos||0]];
   $('statsPane').innerHTML=`<div class="sgrid">${cards.map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>
    <h3>Where your points come from</h3>`+(rows.length?rows.map(({p,v})=>`<div class="brk"><span>${p.name}</span><span class="bt"><i style="width:${Math.max(.5,v/tot*100).toFixed(1)}%"></i></span><span>${(v/tot*100).toFixed(1)}%</span></div>`).join(''):'<p class="empty">Buy a part to start producing points.</p>')}
@@ -1868,7 +1890,7 @@ function drawTree(){
     g.onclick=()=>{if(tsel===s.id)buySkill(s);else{tsel=s.id;drawTree()}};
     g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.onclick();$('tsvg').querySelector(`[data-id="${s.id}"]`)?.focus()}}});
   const u=unspent();
-  $('troLine').textContent=`${troTotal()} trophies earned · ${u} to spend · +${Math.round((M.tro-1)*100)}% production from trophies`;
+  $('troLine').textContent=`${fmt(troTotal())} trophies earned · ${fmt(u)} to spend · +${fmt(Math.round((M.tro-1)*100))}% production from trophies`;
   const s=SK.find(x=>x.id===tsel);
   if(!s)$('tinfo').innerHTML='<span class="fl">Pick a hexagon to see what it does. Each one costs trophies and needs the hexagon above it. World Champions is the endgame. Below it are the legacy and mastery tiers, and the mastery skills at the very bottom can be leveled up forever.</span>';
   else{const k=skState(s);
@@ -1877,7 +1899,7 @@ function drawTree(){
       (k==='got'?`<span class="c" style="color:#6fe6f3">${s.rep?'Maxed out':'Unlocked'}</span>`:k==='lock'?`<span class="fl">Unlock ${parentsOf(s).filter(p=>!st.skills.includes(p)).map(p=>SK.find(x=>x.id===p).name).join(' and ')} first</span>`:`<button class="btn" id="skBuy" ${u<c?'disabled':''}>${s.rep?`Level up for ${fmt(c)}`:`Unlock for ${fmt(c)}`} troph${c>1?'ies':'y'}</button>`);
     const b=$('skBuy');if(b)b.onclick=()=>buySkill(s)}
   const g=trophyGain(),ready=st.total>=SEASON_REQ&&g>0;
-  $('season').innerHTML=`<span style="flex:1 1 260px"><b>Start season ${st.season+1}</b>${ready?`Scrap this robot and start over with <span style="color:#ffd23f">+${g} troph${g>1?'ies':'y'}</span>. You keep trophies and skills; points, parts and upgrades reset${M.keep?'':', and so does the Toolbox'}.`:
+  $('season').innerHTML=`<span style="flex:1 1 260px"><b>Start season ${st.season+1}</b>${ready?`Scrap this robot and start over with <span style="color:#ffd23f">+${fmt(g)} troph${g>1?'ies':'y'}</span>. You keep trophies and skills; points, parts and upgrades reset${M.keep?'':', and so does the Toolbox'}.`:
     st.total<SEASON_REQ?`Earn ${fmt(SEASON_REQ)} points this season to qualify (${fmt(st.total)} so far). That's roughly when the Servo shows up.`:`Earn more points to win your next trophy (${fmt(((st.trophies+1)**3)*1e9)} lifetime needed).`}</span>
     <button class="btn${confirmSeason?' warn':''}" id="goSeason" ${ready?'':'disabled'}>${confirmSeason?'Tap again to confirm':'New season'}</button>`;
   $('goSeason').onclick=()=>{if(!confirmSeason){confirmSeason=true;drawTree();return}newSeason()};
@@ -2114,7 +2136,7 @@ function tick(dt){
   const g=trophyGain(),ready=st.total>=SEASON_REQ&&g>0,prog=Math.min(1,st.total/SEASON_REQ);
   const sk=`${ready}|${g}|${Math.floor(prog*100)}|${unspent()}`;
   if(sk!==lastSeason){lastSeason=sk;
-    $('seasonBtn').innerHTML=ICON.trophy+`<span style="flex:1"><b>${ready?'New season ready':'Skill tree'}</b><small>${ready?`Start over for +${g} troph${g>1?'ies':'y'}`:troTotal()?`${unspent()} trophies to spend · next season at ${Math.floor(prog*100)}%`:`Next season unlocks at ${fmt(SEASON_REQ)} points · ${Math.floor(prog*100)}%`}</small>${ready?'':`<span class="bar"><i style="width:${prog*100}%"></i></span>`}</span>`}
+    $('seasonBtn').innerHTML=ICON.trophy+`<span style="flex:1"><b>${ready?'New season ready':'Skill tree'}</b><small>${ready?`Start over for +${fmt(g)} troph${g>1?'ies':'y'}`:troTotal()?`${fmt(unspent())} trophies to spend · next season at ${Math.floor(prog*100)}%`:`Next season unlocks at ${fmt(SEASON_REQ)} points · ${Math.floor(prog*100)}%`}</small>${ready?'':`<span class="bar"><i style="width:${prog*100}%"></i></span>`}</span>`}
   if(tab==='parts'){
     let shown=0;
     PARTS.forEach((p,i)=>{const el=$('p-'+p.id),o=own(p.id);
@@ -2383,7 +2405,7 @@ function navMark(){const ids=['field','robot','shop'];let cur='field';
 document.querySelectorAll('#mnav [data-go]').forEach(b=>b.onclick=()=>{closeShop();snd.click(.2);const el=$(b.dataset.go);
   if(b.dataset.go==='field')scrollTo({top:0,behavior:still?'auto':'smooth'});else el.scrollIntoView({behavior:still?'auto':'smooth'})});
 $('nvShard').onclick=()=>gsOn?closeShop():openShop();
-$('nvGames').onclick=()=>{closeShop();snd.click(.2);setTab('games');$('tabGames').scrollIntoView({behavior:still?'auto':'smooth',block:'start'});setTimeout(navMark,50)};
+$('nvGames').onclick=()=>{closeShop();snd.click(.2);setTab('games');$('tabGames').parentNode.scrollIntoView({behavior:still?'auto':'smooth',block:'start'});setTimeout(navMark,50)};
 addEventListener('scroll',navMark,{passive:true});navMark();
 // older saves: one shard for every golden cog caught before shards existed
 let gift=0;if(!st.flags.sog){st.flags.sog=1;gift=Math.min(st.gold||0,150);if(gift){st.shards=(st.shards||0)+gift;st.shardsAll=(st.shardsAll||0)+gift}}
